@@ -1,0 +1,51 @@
+<div class="nav__menu w-full h-screen scale-y-0 bg-black/50 fixed top-0 left-0 z-50 transition-all duration-200">
+    <div class="max-w-screen-2xl w-full h-full mx-auto bg-beige-light">
+        <div class="flex flex-col py-4 bg-beige-light w-full h-full max-w-screen-xl mx-auto">
+            <div class="pb-2 px-6 flex justify-between">
+                <a href="{{relLangURL ""}}">
+                    <img src="/icons/yivi-logo.svg" alt="The Yivi logo" class="w-32">
+                </a>
+                <div class="flex gap-4 items-center">
+                    <ul>
+                        {{ range $.Translations}} 
+                        {{if ne .Lang site.Language.Lang}}
+                        <li><a class="underline-animation" title="{{ .Language.LanguageName }}" href="{{ .Permalink }}">{{ .Language.LanguageName }}</a></li>
+                        {{end}} 
+                        {{end}}
+                    </ul>
+                    <button class="nav__menu-button flex gap-1 items-center hover:text-yivi font-bold">
+                        <p>{{i18n "close"}}</p>
+                        <img src="/icons/xmark.svg" alt="close menu icon">
+                    </button>
+                </div>
+            </div>
+            <hr>
+            <div class="grid lg:grid-cols-3 py-8 px-6 gap-12 overflow-y-auto h-full">
+                <div class="flex flex-col">
+                    <h3 class="py-4">{{i18n "download"}}</h3>
+                    {{partial "appstores.html" .}}
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="{{ relLangURL "my_yivi_account"}}"><h3>{{i18n "account"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "how_yivi_works"}}"><h3>{{i18n "how-yivi-works"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "storing_and_sharing"}}"><h3>{{i18n "what-to-store"}}</h3></a></li>
+                        <!-- <li><a href="{{ relLangURL "yivi_providers"}}"><h3>{{i18n "where-to-use"}}</h3></a></li> -->
+                        <li><a href="{{ relLangURL "privacy_and_security"}}"><h3>{{i18n "privacy-and-security"}}</h3></a></li>
+                    </ul>
+                </nav>
+                <nav>
+                    <ul>
+                        <li><a href="{{ relLangURL "about_yivi"}}"><h3>{{i18n "about-yivi"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "more_about_yivi"}}"><h3>{{i18n "more-about-yivi"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "yivi_ecosystem"}}"><h3>{{i18n "ecosystem"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "meetings"}}"><h3>Meetings</h3></a></li>
+                        <li><a href="{{ relLangURL "for_developers"}}"><h3>{{i18n "developers"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "faq"}}"><h3>{{i18n "faq"}}</h3></a></li>
+                        <li><a href="{{ relLangURL "vacancy"}}"><h3>{{i18n "vacancies"}}</h3></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

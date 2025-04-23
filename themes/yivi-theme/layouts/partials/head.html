@@ -1,0 +1,14 @@
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        {{block "title" .}} {{- .Site.Title -}} {{- if .IsHome -}} {{ else }} - {{ if eq .Lang "en" -}} {{- .Title | humanize -}} {{- else -}} {{ range .RegularPagesRecursive }} {{ .Title
+        -}} {{- end -}} {{- end -}} {{- end -}} {{- end }}
+    </title>
+
+    <!-- resources.Get "style.css" will fetch the style.css file. 
+        It will not work if you mention the exact location like "./assets/style.css".-->
+    {{- $style := resources.Get "style.css" -}}
+    <link rel="stylesheet" href="{{ $style.Permalink }}" />
+    <script type="text/javascript" src="/js/main.js" defer></script>
+</head>

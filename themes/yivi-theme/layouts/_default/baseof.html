@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html
+    lang="{{ or site.Language.LanguageCode site.Language.Lang }}"
+    dir="{{ or site.Language.LanguageDirection `ltr` }}"
+>
+    <head>
+        {{ partial "head.html" . }}
+    </head>
+    <body
+        class="max-w-screen-2xl flex flex-col mx-auto min-h-dvh relative bg-beige"
+    >
+        <header>{{ partial "header.html" . }}</header>
+        <main class="bg-white overflow-hidden flex-1">
+            {{ block "main" . }}{{ end }}
+        </main>
+        <footer>{{ partial "footer.html" . }}</footer>
+    </body>
+</html>

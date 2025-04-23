@@ -1,0 +1,17 @@
+{
+    "name": "yivi-website",
+    "version": "1.0.0",
+    "description": "Yivi website",
+    "main": "main.js",
+    "scripts": {
+        "hugo": "hugo server --disableFastRender",
+        "tailwind": "npx tailwindcss -i ./assets/main.css -o ./assets/style.css --watch",
+        "decap": "npx netlify-cms-proxy-server",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "Muhammet Temizkan",
+    "license": "ISC",
+    "devDependencies": {
+        "tailwindcss": "^3.4.3"
+    }
+}

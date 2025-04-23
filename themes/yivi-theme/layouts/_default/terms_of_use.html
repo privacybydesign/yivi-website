@@ -1,0 +1,19 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/terms_of_use" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}} {{ $content := $pagecontent}}
+<section>
+    <div class="container-col">
+        <h1>{{$content.title}}</h1>
+        <p class="font-bold">{{$content.subtitle}}</p>
+        <div class="flex flex-col">
+            <h2>{{$content.title_one}}</h2>
+            <div class="container-markdown">{{$content.content_one | markdownify}}</div>
+        </div>
+        <div class="flex flex-col">
+            <h2>{{$content.title_two}}</h2>
+            <div class="container-markdown">{{$content.content_two | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{ end }}

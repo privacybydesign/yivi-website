@@ -1,0 +1,50 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/eidas2" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.eidas2}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue md:p-16">
+    <div class="container-row mx-auto flex flex-col md:flex-row items-center gap-6">
+        <img 
+            class="rounded-l-md"
+            style="height: 100px"
+            src="{{$content.image}}" 
+            alt="{{$content.imageAltText}}" 
+        />
+        <div class="flex flex-col items-start">
+            <h1 class="text-black text-2xl font-bold">{{$content.title}}</h1></br>
+            <div class="container-markdown mt-4">{{$content.content | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.future_proof}} {{if eq $content.visibility true}}
+
+<section class="pb-16">
+    <div class="container-col p-8 md:pl-0 2xl:pr-40 max-w-full items-center">
+        <div class="grid gap-4">
+            <h2>{{$content.title}}</h2>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+            <div class="flex flex-col items-center">
+            <img 
+                class="rounded-l-md"
+                style="height: 300px"
+                src="{{$content.image}}" 
+                alt="{{$content.imageAltText}}" 
+            />
+            </div>
+        </div>
+    </div>
+{{end}} {{ $content := $pagecontent.crypto_agility}} {{if eq $content.visibility true}}
+    <div class="container-col p-8 md:pl-0 2xl:pr-40 max-w-full items-center">
+        <div class="grid gap-4">
+            <h2>{{$content.title}}</h2>
+            <div class="container-markdown">{{$content.intro | markdownify}}</div>
+            <div class="container-markdown">{{$content.protocols | markdownify}}</div>
+            <div class="container-markdown">{{$content.schemes | markdownify}}</div>
+            <div class="container-markdown">{{$content.formats | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}} {{ end }}

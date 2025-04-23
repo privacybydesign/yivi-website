@@ -1,0 +1,55 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/storing_and_sharing" }} {{
+range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.personal_data}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="container-col items-center text-center">
+        <h1 class="text-black text-5xl">{{$content.title}}</h1>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.overview_storing_and_sharing}} {{if eq
+$content.visibility true}}
+<section>
+    <div class="container-col">
+        <h2>{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.description}}</div>
+        <div class="flex flex-col gap-6">
+            {{range $content.personal_datas}} {{ with .data }}
+            <div
+                class="bg-beige-light flex flex-col p-8 gap-6 max-w-screen-2xl"
+            >
+                <h2 class="break-words">{{.title}}</h2>
+                <p>{{.description}}</p>
+                <div class="flex font-bold">
+                    <a
+                        href="{{.label_website_link}}"
+                        target="_blank"
+                        class="w-full hover:text-yivi hover:fill-yivi"
+                    >
+                        <div class="flex gap-4 justify-between bg-white p-6">
+                            <div>
+                                {{with .logo}}
+                                <img src="{{.}}" alt="" class="w-8" />
+                                {{end}}
+                                <p>{{.label}}</p>
+                            </div>
+                            <img
+                                src="/icons/link.svg"
+                                alt="link icon"
+                                class="-rotate-45"
+                            />
+                        </div>
+                    </a>
+                    <!-- <a href=""><p class="hover:text-yivi underline p-6 text-nowrap">More information</p></a> -->
+                </div>
+            </div>
+            {{end}} {{end}}
+        </div>
+    </div>
+</section>
+{{end}} {{ end }}

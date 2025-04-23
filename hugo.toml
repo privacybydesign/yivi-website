@@ -1,0 +1,17 @@
+baseURL = 'https://www.yivi.app/'
+title = 'Yivi'
+theme = "yivi-theme"
+defaultContentLanguage = 'nl'
+defaultContentLanguageInSubdir = false
+pluralizeListTitles = false
+[languages]
+  [languages.nl]
+    languageCode = 'nl-NL'
+    languageDirection = 'ltr'
+    languageName = 'Nederlands'
+    weight = 1
+  [languages.en]
+    languageCode = 'en-US'
+    languageDirection = 'ltr'
+    languageName = 'English'
+    weight = 2

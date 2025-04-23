@@ -1,0 +1,31 @@
+{{ define "main" }}
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/vacancy" }} {{ range first
+1 .Pages }} {{ $pagecontent = .Params.vacancies }} {{end}} {{end}}
+
+<section class="container-col">
+    <div class="mb-16 flex flex-col gap-8 text-center items-center">
+        <h1>{{i18n "vacancies"}}</h1>
+
+        {{ .Scratch.Set "counted" 0 }} {{ with $pagecontent}}
+        <ul class="flex flex-wrap gap-4 justify-center">
+            {{range . }} {{if not .vacancy.archive}}
+            <a
+                href="{{.vacancy.content}}"
+                target="_blank"
+                class="underline-animation"
+            >
+                <li
+                    class="p-6 truncate overflow-hidden border-2 border-black hover:border-yivi"
+                >
+                    {{.vacancy.title}}
+                </li>
+            </a>
+            {{ $.Scratch.Add "counted" 1 }} {{end}} {{end}}
+        </ul>
+        {{end}} {{ if lt (.Scratch.Get "counted") 1 }}
+        <p>{{i18n "soon-vacancies"}}</p>
+        {{end}}
+    </div>
+</section>
+{{ end }}
