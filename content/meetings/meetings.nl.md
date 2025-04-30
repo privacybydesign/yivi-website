@@ -15,7 +15,19 @@ description: >-
 meetingsList:
   - title: Yivi meeting vrijdag middag 4 juli 2025, bij SURF
     program:
-      - content: Programma volgt later
+      - content: 13:30 Opening, welkom.
+      - content: 13:30 - 14:00 Niek Jan van den Hout (De Haagse Hogeschool   en Radboud
+          Universiteit), "Toegankelijkheidsuitdagingen bij het gebruik  van
+          Europese eID middelen"
+      - content: 14:00 - 14:30 Jeroen de Beer (Anoigo), "Evolutie vs Revolutie, een
+          realitycheck voor Identity Wallets
+      - content: '14:30 - 15:00 Koen de Jonge (Procolix) , "De Fediverse: kansen en
+          bedreigingen voor Yivi"'
+      - content: 15:00 - 15:30 Koffie/thee
+      - content: 15:30 - 16:00 Yong Yong Hu (Radboud Universiteit), "Identity wallets
+          vanuit juridisch perspectief"
+      - content: 16:00 - 16:30 Dibran Mulder (Caesar Groep), "Yivi ontwikkelingen"
+      - content: 16:30 - 17:30 borrel, aangeboden door SURF
   - title: Yivi meeting vrijdag middag 7 feb. 2025, bij SURF
     program:
       - content: 13:30 Opening, welkom.
