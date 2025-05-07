@@ -21,17 +21,37 @@ sections:
       - data:
           more_information_link: /more_information_on_data_retrieval_municipality
           title: Persoons- en adresgegevens via de Gemeente
-          description: Vul je Yivi-app met je naam, geboortedatum, adres, postcode, plaats
+          description: Vul je Yivi app met je naam, geboortedatum, adres, postcode, plaats
             en BSN.
-          label: Voeg je gegevens uit de BRP - Gemeente toe (Gemeente Nijmegen doet dit
-            voor heel Nederland)
-          label_website_link: https://services.nijmegen.nl/irma/gemeente/start
+          label_website_links:
+            - link:
+                label: Voeg je gegevens uit de BRP - Gemeente toe (Gemeente Nijmegen doet dit voor heel Nederland)
+                url: https://services.nijmegen.nl/irma/gemeente/start
           imageAltText: ""
       - data:
           title: Data via iDIN
-          label: Voeg je gegevens uit iDIN toe
-          description: Vul je Yivi.app met je initialen, achternaam, geboortedatum,
+          description: Vul je Yivi app met je initialen, achternaam, geboortedatum,
             geslacht, adres, postcode, plaats.
-          label_website_link: https://privacybydesign.foundation/uitgifte/idin/
+          label_website_links:
+            - link:
+                label: Voeg je gegevens uit iDIN toe
+                url: https://idin-issuer.yivi.app/
           more_information_link: /more_information_on_data_retrieval_idin
+      - data:
+          title: Contact informatie
+          description: Vul je Yivi app met je telefoonnummer en e-mailadres.
+          label_website_links:
+            - link:
+                label: Voeg je e-mailadres toe
+                url: https://email-issuer.yivi.app/nl/
+            - link:
+                label: Voeg je telefoonnummer toe
+                url: https://sms-issuer.yivi.app/nl/
+      - data:
+          title: Bankrekening informatie
+          description: Vul je Yivi app met je IBAN bankrekening gegevens.
+          label_website_links:
+            - link:
+                label: Voeg je IBAN bankrekening toe
+                url: https://iban-issuer.yivi.app/nl/
 ---

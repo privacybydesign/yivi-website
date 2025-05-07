@@ -24,14 +24,35 @@ sections:
           title: Personal and address data through the Municipality
           description: Fill your Yivi app with your name, date of birth, address,
             postcode, city and BSN.
-          label: Add your data from the BRP - Municipality
-          label_website_link: https://services.nijmegen.nl/irma/gemeente/start
+          label_website_links:
+            - link:
+                label: Add your data from the BRP - Municipality
+                url: https://services.nijmegen.nl/irma/gemeente/start
           imageAltText: ""
       - data:
           title: Data via iDIN
-          description: Fill your Yivi.app with your initials, surname, date of birth,
+          description: Fill your Yivi app with your initials, surname, date of birth,
             gender, address, postcode, city.
-          label: Add your data from iDIN
-          label_website_link: https://privacybydesign.foundation/uitgifte/idin/
+          label_website_links:
+            - link:
+                label: Add your data from iDIN
+                url: https://idin-issuer.yivi.app/
           more_information_link: /more_information_on_data_retrieval_idin
+      - data:
+          title: Contact information
+          description: Fill your Yivi app with your phonenumber and e-mailaddress.
+          label_website_links:
+            - link:
+                label: Add your e-mailaddress
+                url: https://email-issuer.yivi.app/en/
+            - link:
+                label: Add your mobile phonenumber
+                url: https://sms-issuer.yivi.app/en/
+      - data:
+          title: Bank account information
+          description: Fill your Yivi app with your IBAN bank account information.
+          label_website_links:
+            - link:
+                label: Add your IBAN bank account(s)
+                url: https://iban-issuer.yivi.app/en/
 ---

@@ -9,7 +9,6 @@ sections:
     content: >-
       Yivi stands for 'Your digital life' and you pronounce it as Yivi.
 
-
       There are two organisations behind Yivi that closely collaborate for Yivi adoption:. The [Privacy by Design Foundation](https://privacybydesign.foundation/en/) o[](<>)wns the Yivi brand rights. The Dutch company [Caesar Groep](https://caesar.nl/yivi/) [](<>)is responsible for the further development and management of Yivi. The cooperation guarantees, by contract,  the privacy-friendly character of the Yivi app, the opnness of its source code, the free use for end-users, and the proper, secure working.
     imageAltText: Yivi logo
   development:

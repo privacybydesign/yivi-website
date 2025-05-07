@@ -25,9 +25,10 @@ $content.visibility true}}
             >
                 <h2 class="break-words">{{.title}}</h2>
                 <p>{{.description}}</p>
+                {{range .label_website_links}} {{ with .link }}
                 <div class="flex font-bold">
                     <a
-                        href="{{.label_website_link}}"
+                        href="{{.url}}"
                         target="_blank"
                         class="w-full hover:text-yivi hover:fill-yivi"
                     >
@@ -47,6 +48,7 @@ $content.visibility true}}
                     </a>
                     <!-- <a href=""><p class="hover:text-yivi underline p-6 text-nowrap">More information</p></a> -->
                 </div>
+                {{end}} {{end}}
             </div>
             {{end}} {{end}}
         </div>
