@@ -80,7 +80,7 @@ meetingsList:
             file: /img/dirk-doesburg-diyivi.pdf
       - content: 15:00 - 15:30 pauze
       - content: 15:30 - 16:00, Sietse Ringers, *(Cryptographic) developments in EUDI
-          wallets*[](https://privacybydesign.foundation/meeting-slides/slides-11-10-2024/sietse-ringers-eudi-wallets.pdf)
+          wallets*
         files:
           - filename: "[ slides ]"
             file: /img/sietse-ringers-eudi-wallets.pdf

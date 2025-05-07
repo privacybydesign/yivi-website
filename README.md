@@ -3,6 +3,7 @@
 Yivi is an identity app that lets you log in easily and securely, share data and prove who you are. Without sharing too much about yourself. With Yivi, you take control of your data.
 
 ## Local development
+Before running a server, make sure you have [installed `hugo`](https://gohugo.io/installation/) on your machine.
 
 For local development, run the following commands from the root directory in seperate terminals.
 
