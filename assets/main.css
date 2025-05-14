@@ -159,7 +159,16 @@
     .button {
         @apply bg-black hover:bg-yivi truncate transition-all ease-in-out text-white font-bold rounded-md h-12 w-fit px-6 flex items-center;
     }
+
+    .button-white {
+        @apply bg-white hover:bg-yivi truncate transition-all ease-in-out text-black font-bold rounded-md h-12 w-fit px-6 flex items-center;
+    }
 }
 
 @layer utilities {
+}
+
+.product-image {
+  height: 100px;
+  object-fit: contain; /* Maintains aspect ratio */
 }

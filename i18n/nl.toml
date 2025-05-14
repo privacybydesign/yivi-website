@@ -1,4 +1,5 @@
 how-yivi-works='Hoe Yivi werkt'
+
 privacy-and-security='Privacy en veiligheid'
 account='Mijn Yivi'
 about-yivi='Meer over Yivi'
@@ -28,3 +29,9 @@ under-construction='Onder constructie'
 404-old-link='Wellicht heb je het adress verkeerd ingetoetst of je hebt een oude link gebruikt.'
 back-to-home='terug naar de homepagina'
 to-top='Naar boven'
+
+products="Producten"
+industries="Industrieën"
+open-source="Open source"
+eidas2="eIDAS 2.0"
+try-it-now="Probeer het nu"
