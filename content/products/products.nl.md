@@ -39,5 +39,19 @@ sections:
         * Communiceer met anderen zonder centrale tracking
         * Gemaakt voor onderwijs, overheid, zorg en burgerparticipatie
         * Privacy-first ontwerp: geen profielen, geen advertenties
+    yivi:
+      title: Digitale identiteit met Yivi
+      image: /img/yivi_logo.webp
+      imageAltText: Digitale identiteit met Yivi
+      content: |
+        Yivi is een privacyvriendelijk platform voor digitale identiteit, inclusief een toekomstige EUDI-wallet, 
+        waarmee gebruikers op een gecontroleerde manier geverifieerde attributen kunnen delen zonder meer prijs te geven dan nodig is.
+
+        **Belangrijkste kenmerken:**
+        * Selectief delen van identiteitskenmerken
+        * Ondersteunt authenticatie, autorisatie en gegevensdeling
+        * Volledig privacy-by-design: geen centrale opslag van persoonsgegevens
+        * Open source en onafhankelijk verifieerbaar
+        * Toepasbaar in zowel publieke als private sector
     visibility: true
 ---

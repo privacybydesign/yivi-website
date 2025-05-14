@@ -3,45 +3,32 @@ layout: edias2
 title: eIDAS 2.0
 sections:
   eidas2:
-    title: De nieuwe standaard voor digitale identiteit in Europa
+    title: The new standard for digital identity in Europe
     content: >-
-      Europa begeeft zich in een nieuwe fase waarin zowel de wet- en regelgeving als de technische keuzes rondom digitale identiteit steeds stabieler worden.
+      Europe is entering a new phase where both legislation and technical decisions around digital identity are becoming increasingly stable.
 
-      De European Digital Identity Wallet (EUDI-wallet), onderdeel van de herziene eIDAS 2.0-verordening, vormt het hart van deze ontwikkeling. Met deze wallets kunnen burgers zich digitaal identificeren, inloggen bij overheden en bedrijven, en op een veilige manier persoonlijke gegevens delen.
+      The European Digital Identity Wallet (EUDI Wallet), part of the revised eIDAS 2.0 regulation, is at the heart of this development. With these wallets, citizens can digitally identify themselves, log in to government and business services, and securely share personal data.
 
-      Bij Yivi zijn we ervan overtuigd dat deze digitale toekomst niet alleen gebruiksvriendelijk, maar ook fundamenteel privacyvriendelijk moet zijn. Daarom richten we ons volledig op compatibiliteit met de EUDI-wallet, zonder concessies te doen aan onze kernwaarden: **open source**, **ethisch gebruik** en **privacy-by-design**.
+      At Yivi, we believe this digital future must not only be user-friendly but also fundamentally privacy-friendly. That’s why we fully focus on compatibility with the EUDI Wallet, without compromising our core values: **open source**, **ethical use**, and **privacy-by-design**.
     visibility: true
     image: /img/eu_trust_mark_logo_eidas.png
     imageAltText: The EU trust mark
   future_proof:
     visibility: true
-    title: "Onze visie"
+    title: "Our Vision"
     content: >-
-      Yivi is gebouwd met één doel voor ogen: jou volledige controle geven over je eigen data – zonder centrale opslag, zonder tracking, zonder verrassingen. Met Yivi kies jij zelf welke informatie je deelt, met wie, en wanneer. De komst van de EUDI-wallet biedt grote kansen, maar stelt ons ook voor belangrijke keuzes: Yivi kiest steevast voor de meest privacyvriendelijke benadering, maar dat brengt ook eisen met zich mee. Sommige technische keuzes van Yivi – zoals onze focus op geavanceerde privacybescherming via zogenaamde 'unlinkability' – sluiten nog niet naadloos aan op het huidige Europese kader. Toch zien wij het als onze missie om een brug te slaan tussen privacy en interoperabiliteit.
+      Yivi was built with one goal in mind: to give you full control over your own data – without central storage, without tracking, without surprises. With Yivi, you choose what information to share, with whom, and when. The arrival of the EUDI Wallet presents great opportunities but also poses important choices: Yivi consistently opts for the most privacy-friendly approach, but that also comes with requirements. Some of Yivi’s technical choices – such as our focus on advanced privacy protection through so-called 'unlinkability' – do not yet fully align with the current European framework. Still, we see it as our mission to build a bridge between privacy and interoperability.
     image: /img/vision.png
     imageAltText: Yivi's vision
   crypto_agility:
     visibility: true
     title: Crypto Agility
     intro: >-
-      Digitale identiteit is een kerncomponent van onze moderne informatiesamenleving. Steeds vaker vertrouwen burgers en organisaties op veilige, privacyvriendelijke oplossingen voor authenticatie, identificatie en het delen van data. Yivi speelt hierin een sleutelrol. Maar om duurzaam waarde te bieden, moet Yivi flexibel en toekomstbestendig zijn. Dat betekent: crypto-agile, compatibel met opkomende standaarden zoals OpenID4VP, en geschikt voor diverse trust schemes en credentialformaten. Daarnaast biedt crypto agility ons ook de kans om samen met academia te innoveren op onder andere Post Quantum Zero Knowledge Proof credential schemes.
+      Digital identity is a core component of our modern information society. Citizens and organizations increasingly rely on secure, privacy-friendly solutions for authentication, identification, and data sharing. Yivi plays a key role in this. But to provide lasting value, Yivi must be flexible and future-proof. This means: crypto-agile, compatible with emerging standards like OpenID4VP, and suitable for various trust schemes and credential formats. Additionally, crypto agility offers us the opportunity to innovate alongside academia in areas such as Post Quantum Zero Knowledge Proof credential schemes.
     protocols: >-
-      **Interoperabiliteit**: De interoperabiliteit met
-      Europese en internationale standaarden wordt steeds belangrijker, zeker in
-      het kader van de European Digital Identity Wallet (EUDI Wallet). Yivi
-      stelt gebruikers al in staat om privacy vriendelijke attributen te beheren
-      en te delen op basis van het selective-disclosure principle.
-      Deze attributen kunnen naast ons privacy vriendelijke IRMA-protocol, ook via gestandaardiseerde protocollen, zoals
-      OpenID for Verifiable Presentations (OpenID4VP), kunnen worden opgehaald en gedeeld.
-      Door Yivi compatibel te maken met gestandaardiseerde protocollen, verlagen we de drempel voor organisaties om Yivi-gegevens te accepteren zonder dat zij zich aan hoeven te passen aan een specifiek Yivi-protocol. Zo maken we privacy by design beschikbaar voor een breder ecosysteem.
+      **Interoperability**: Interoperability with European and international standards is becoming increasingly important, especially in the context of the European Digital Identity Wallet (EUDI Wallet). Yivi already allows users to manage and share privacy-friendly attributes based on the selective-disclosure principle. These attributes can be retrieved and shared not only via our privacy-friendly IRMA protocol but also through standardized protocols like OpenID for Verifiable Presentations (OpenID4VP). By making Yivi compatible with standardized protocols, we lower the barrier for organizations to accept Yivi data without having to adapt to a specific Yivi protocol. This makes privacy by design available to a broader ecosystem.
     schemes: >-
-      **Integratie met meerdere trust schemes**: Een ander belangrijk aspect van
-      toekomstbestendige identiteit is de ondersteuning van meerdere
-      vertrouwensketens. Yivi moet flexibel genoeg zijn om met uiteenlopende
-      trust schemes te werken – zoals het Nederlandse EDI-stelsel (Elektronische
-      gegevensuitwisseling) of sectorale stelsels in de zorg, overheid of
-      onderwijs. Door Yivi uit te rusten met multi-trust-scheme support, kunnen gebruikers officiële brongegevens (zoals Person Identification Data, PID) toevoegen aan hun wallet, afkomstig van gecertificeerde instanties. Dit opent de deur naar toepassingen waarbij betrouwbaarheid en herkomst van gegevens essentieel zijn – van onboarding bij financiële instellingen tot toegang tot overheidsdiensten.
+      **Integration with multiple trust schemes**: Another important aspect of future-proof identity is supporting multiple chains of trust. Yivi must be flexible enough to work with various trust schemes – such as the Dutch EDI system (Electronic Data Exchange) or sector-specific systems in healthcare, government, or education. By equipping Yivi with multi-trust-scheme support, users can add official source data (such as Personal Identification Data, PID) to their wallet from certified institutions. This opens the door to applications where reliability and data origin are essential – from onboarding at financial institutions to accessing government services.
     formats: >-
-      **Ondersteuning van meerdere credential formaten**: Niet elk ecosysteem werkt met dezelfde structuur of semantiek voor digitale credentials.Terwijl Yivi van oorsprong werkt met IRMA-credentials (gebouwd op het
-      Idemix-protocol), breiden we het platform uit met ondersteuning voor andere veelgebruikte credential formaten, zoals SD-JWT VC en ISO mDL standaarden. Door Yivi multi-format compatibel te maken, kunnen gebruikers credentials uit uiteenlopende bronnen – zoals overheid, onderwijs, zorg en commercie – beheren in één wallet. Dit vergroot niet alleen de interoperabiliteit, maar ook de bruikbaarheid van Yivi in een Europese of zelfs mondiale context.
+      **Support for multiple credential formats**: Not every ecosystem works with the same structure or semantics for digital credentials. While Yivi originally works with IRMA credentials (built on the Idemix protocol), we are expanding the platform to support other commonly used credential formats, such as SD-JWT VC and ISO mDL standards. By making Yivi multi-format compatible, users can manage credentials from diverse sources – including government, education, healthcare, and commerce – in one wallet. This not only increases interoperability but also enhances the usability of Yivi in a European or even global context.
 ---

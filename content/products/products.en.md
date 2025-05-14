@@ -39,6 +39,19 @@ sections:
         * Communicate with others without centralized tracking
         * Designed for education, government, healthcare, and civic participation
         * Privacy-first design: no profiles, no ads
-    visibility: true
+    yivi:
+      title: Digital identity with Yivi
+      image: /img/yivi_logo.webp
+      imageAltText: Digital identity with Yivi
+      content: |
+        Yivi is a privacy-friendly digital identity platform including a, soon to become, EUDI-wallet that allows users to 
+        selectively disclose verified attributes without revealing more than necessary.
 
+        **Key features:**
+        * Selective disclosure of identity attributes
+        * Supports authentication, authorization, and data sharing
+        * Fully privacy-by-design: no central storage of personal data
+        * Open source and independently verifiable
+        * Usable in both public and private sector applications
+    visibility: true
 ---

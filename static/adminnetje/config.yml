@@ -2749,6 +2749,40 @@ collections:
                                   minimal: true,
                               }
 
+    - label: "Industries"
+      name: "industries"
+      folder: "content/industries"
+      i18n: true
+      create: true
+      slug: "{{title}}"
+      preview: false
+      fields:
+        - { label: "Page Layout", name: "layout", widget: "hidden", default: "industries", i18n: true }
+        - { label: "Site title", name: "title", widget: "string", i18n: true }
+        - label: "Industry sections"
+          name: sections
+          widget: object
+          i18n: true
+          fields:
+            - label: "Industries"
+              name: industries
+              widget: object
+              i18n: true
+              fields:
+                - { label: "Show on website", name: visibility, widget: boolean, default: true, i18n: true }
+                - { label: "Title", name: title, widget: string, i18n: true }
+                - { label: "Content", name: content, widget: markdown, i18n: true, minimal: true }
+            - label: "Industry List"
+              name: industrylist
+              widget: object
+              i18n: true
+              fields:
+                - { label: "Show on website", name: visibility, widget: boolean, default: true, i18n: true }
+                - { label: "Energy", name: energy, widget: object, i18n: true, fields: [...] }
+                - { label: "Insurance", name: insurance, widget: object, i18n: true, fields: [...] }
+                - { label: "Government", name: government, widget: object, i18n: true, fields: [...] }
+                - { label: "Health", name: health, widget: object, i18n: true, fields: [...] }
+
     # ####################### #
     #         EXAMPLE         #
     # ####################### #

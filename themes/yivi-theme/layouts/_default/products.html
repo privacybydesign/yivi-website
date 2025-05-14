@@ -15,6 +15,18 @@
     <div class="grid">
         <h2 class="text-5xl text-black max-w-72 md:max-w-none mx-auto">{{$content.title}}</h2>
         <div class="container-row gap-4 mx-auto">
+            {{ $yivi := $content.yivi}}
+            <div class="flex flex-col bg-white">
+                <img src="{{$yivi.image}}" alt="{{$yivi.imageAltText}}" class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8">
+                    <h3>{{$yivi.title}}</h3>
+                    {{$yivi.content | markdownify}}
+                </div>
+                <div class="flex justify-center">
+                    <a href="https://demos.yivi.app" class="button">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+
             {{ $postguard := $content.postguard}}
             <div class="flex flex-col bg-white">
                 <img src="{{$postguard.image}}" alt="{{$postguard.imageAltText}}" class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
