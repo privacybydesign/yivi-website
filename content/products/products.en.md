@@ -4,9 +4,7 @@ title: Products
 sections:
   products:
     content: >-
-       There are various products and services that closely integrate with Yivi to enable 
-       privacy-friendly and secure digital interactions. These products use Yivi for 
-       authentication and data sharing in a way that keeps the user in control.
+       There are various products and services that closely integrate with Yivi to enable privacy-friendly and secure digital interactions. These products use Yivi for authentication and data sharing in a way that keeps the user in control.
     title: Products
     visibility: true
   productlist:
@@ -15,10 +13,8 @@ sections:
       imageAltText: Log in Yivi with mobile
       title: Share files with PostGuard
       content: |
-        PostGuard is a free and privacy-friendly alternative to platforms like WeTransfer. 
-        It integrates with Yivi to enable secure file transfers without storing or 
-        sharing sensitive personal data.
-
+        PostGuard is a free and privacy-friendly alternative to platforms like WeTransfer. It integrates with Yivi to enable secure file transfers without storing or sharing sensitive personal data.
+      keyfeatures: |
         **Key features:**
         - No account needed, use Yivi for identification
         - Encrypted file transfers
@@ -30,10 +26,8 @@ sections:
       image: /img/pubhubs.svg
       imageAltText: Secure communication with PubHubs
       content: |
-        PubHubs is a new social network that offers users privacy and autonomy. 
-        Through Yivi, users can identify themselves and communicate without their identity 
-        or behavior being commercially exploited.
-
+        PubHubs is a new social network that offers users privacy and autonomy. Through Yivi, users can identify themselves and communicate without their identity or behavior being commercially exploited.
+      keyfeatures: |
         **Key features:**
         * Use Yivi to safely and selectively show your identity
         * Communicate with others without centralized tracking
@@ -44,9 +38,8 @@ sections:
       image: /img/yivi_logo.webp
       imageAltText: Digital identity with Yivi
       content: |
-        Yivi is a privacy-friendly digital identity platform including a, soon to become, EUDI-wallet that allows users to 
-        selectively disclose verified attributes without revealing more than necessary.
-
+        Yivi is a privacy-friendly digital identity platform including a, soon to become, EUDI-wallet that allows users to selectively disclose verified attributes without revealing more than necessary.
+      keyfeatures: |
         **Key features:**
         * Selective disclosure of identity attributes
         * Supports authentication, authorization, and data sharing

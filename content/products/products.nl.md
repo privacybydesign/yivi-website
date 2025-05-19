@@ -15,9 +15,7 @@ sections:
       imageAltText: Log in Yivi with mobile
       title: Bestanden delen met PostGuard
       content: |
-        PostGuard is een gratis en privacyvriendelijk alternatief voor platforms zoals WeTransfer. 
-        Het integreert met Yivi om veilige overdracht van bestanden mogelijk te maken zonder 
-        dat gevoelige persoonsgegevens worden opgeslagen of gedeeld.
+        PostGuard is een gratis en privacyvriendelijk alternatief voor platforms zoals WeTransfer. Het integreert met Yivi om veilige overdracht van bestanden mogelijk te maken zonder dat gevoelige persoonsgegevens worden opgeslagen of gedeeld.
 
         **Belangrijkste kenmerken:**
         - Geen account nodig, gebruik Yivi voor identificatie

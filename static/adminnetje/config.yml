@@ -2668,7 +2668,7 @@ collections:
                             i18n: true,
                             minimal: true,
                         }
-                - label: "Everyday uses"
+                - label: "Productlist"
                   name: productlist
                   widget: object
                   i18n: true
@@ -2717,6 +2717,13 @@ collections:
                                   i18n: true,
                                   minimal: true,
                               }
+                            - {
+                                  label: "Keyfeatures",
+                                  name: "keyfeatures",
+                                  widget: "markdown",
+                                  i18n: true,
+                                  minimal: true,
+                              }
                       - label: "Pubhubs"
                         name: pubhubs
                         widget: object
@@ -2744,6 +2751,13 @@ collections:
                             - {
                                   label: "Content",
                                   name: "content",
+                                  widget: "markdown",
+                                  i18n: true,
+                                  minimal: true,
+                              }
+                            - {
+                                  label: "Keyfeatures",
+                                  name: "keyfeatures",
                                   widget: "markdown",
                                   i18n: true,
                                   minimal: true,
