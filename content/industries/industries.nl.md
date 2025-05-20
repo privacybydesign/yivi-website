@@ -14,7 +14,7 @@ sections:
       imageAltText: Energie sector
       content: |
         In de energiesector ondersteunt Yivi bij het veilig identificeren van betrokkenen, zoals aannemers bij netbeheerders of bewoners bij aansluitingstrajecten. Door koppelingen met registerhouders wordt de datakwaliteit verhoogd, terwijl de privacy van betrokkenen gewaarborgd blijft.
-
+      usecases: |
         **Toepassingen:**
         - Identificatie van personen in de keten (aannemers, bewoners)
         - Koppeling aansluitingen en bewoners
@@ -26,7 +26,7 @@ sections:
       imageAltText: Verzekeringssector
       content: |
         Yivi biedt verzekeraars de mogelijkheid om klanten te authenticeren en gegevens uit te wisselen zonder dat gevoelige data wordt blootgelegd. In domeinen waar geen BSN gebruikt mag worden, maakt Yivi self-sovereign identity mogelijk, waarmee klanten zelf controle houden over hun gegevens.
-
+      usecases: |
         **Toepassingen:**
         - Privacyvriendelijke klantonboarding in het niet-BSN-domein
         - Gebruik van self-sovereign identity in plaats van iDIN
@@ -38,7 +38,7 @@ sections:
       imageAltText: Overheidssector
       content: |
         Binnen gemeenten biedt Yivi veilige en toegankelijke digitale dienstverlening. Naast publieke diensten ondersteunt Yivi ook private-rechtelijke toepassingen zoals stadspassen, voordeelregelingen en participatieprojecten, met behoud van privacy en regie voor de burger.
-
+      usecases: |
         **Toepassingen:**
         - Authenticatie bij gemeentelijke én private-regelingen (zoals meedoenregelingen)
         - Digitale stadspassen en voordeelregelingen zonder overmatige gegevensverzameling
@@ -50,7 +50,7 @@ sections:
       imageAltText: Zorgsector
       content: |
         In de zorgsector maakt Yivi veilige toegang tot medische data mogelijk door gebruik van attributen zoals AGB-codes en BIG-registraties. Binnen het Dezi-stelsel en toestemmingsmechanismen biedt Yivi ondersteuning voor het verantwoord delen van medische gegevens.
-
+      usecases: |
         **Toepassingen:**
         - Toegang tot zorgportalen via AGB/BIG-verificatie
         - Toestemmingsprocessen voor medische datadeling met geïnformeerde keuze

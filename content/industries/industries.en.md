@@ -14,7 +14,7 @@ sections:
       imageAltText: Energy sector
       content: |
         In the energy sector, Yivi supports the secure identification of stakeholders, such as contractors at grid operators or residents during connection processes. By linking to official registries, data quality is improved while safeguarding the privacy of those involved.
-
+      usecases: |
         **Use cases:**
         - Identification of individuals in the chain (contractors, residents)
         - Linking connections and residents
@@ -26,7 +26,7 @@ sections:
       imageAltText: Insurance sector
       content: |
         Yivi enables insurers to authenticate customers and exchange information without exposing sensitive data. In domains where the use of citizen service numbers (BSN) is prohibited, Yivi enables self-sovereign identity, allowing customers to retain control over their data.
-
+      usecases: |
         **Use cases:**
         - Privacy-friendly customer onboarding in non-BSN domains
         - Using self-sovereign identity instead of iDIN
@@ -50,7 +50,7 @@ sections:
       imageAltText: Healthcare sector
       content: |
         In the healthcare sector, Yivi enables secure access to medical data using attributes such as AGB codes and BIG registrations. Within the Dezi framework and consent mechanisms, Yivi supports responsible sharing of medical information.
-
+      usecases: |
         **Use cases:**
         - Access to healthcare portals via AGB/BIG verification
         - Consent processes for medical data sharing with informed choice
