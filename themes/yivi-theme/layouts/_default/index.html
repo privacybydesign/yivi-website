@@ -11,7 +11,7 @@
         <h1 class="mb-4">{{$content.title}}</h1>
         <h3>{{$content.subtitle}}</h3>
         <div class="container-markdown">{{$content.content | markdownify}}</div>
-        <a href="#meer-over-yivi" class="button w-fit">{{i18n "about-yivi"}}</a>
+        <a href="{{ relLangURL "how_yivi_works"}}" class="button w-fit">{{i18n "how-yivi-works"}}</a>
     </div>
 </section>
 {{end}}
