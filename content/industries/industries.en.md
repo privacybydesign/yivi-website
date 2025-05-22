@@ -19,7 +19,7 @@ sections:
         - Identification of individuals in the chain (contractors, residents)
         - Linking connections and residents
         - Improving data quality at grid operators without oversharing
-        - Self-sovereign identity within the value chain
+        - Self-sovereign identity within the sector
     insurance:
       title: Insurance
       image: /img/insurance.webp
@@ -38,7 +38,7 @@ sections:
       imageAltText: Government sector
       content: |
         Within municipalities, Yivi provides secure and accessible digital services. In addition to public services, Yivi also supports private-law applications such as city passes, benefit schemes, and participation projects, all while preserving privacy and citizen autonomy.
-
+      usecases: |
         **Use cases:**
         - Authentication for both municipal and private schemes (e.g., participation programs)
         - Digital city passes and benefit schemes without excessive data collection
