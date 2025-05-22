@@ -116,7 +116,7 @@ informationList:
       eigen PIN hebben.
 
 
-      Attributen die voor u gelden kunt u downloaden in uw Yivi app op uw telefoon. Dat kan binnen de app zelf. De organisatie die attributen uitgeeft heet een *attribuut uitgever* of gewoon een *uitgever* (in het engels: *issuer*). Er zouden verschillende attribuut uitgevers kunnen zijn, zoals:
+      Attributen die voor u gelden kunt u downloaden in uw Yivi app op uw telefoon. Dat kan binnen de app zelf, of via [onze website](/storing_and_sharing). De organisatie die attributen uitgeeft heet een *attribuut uitgever* of gewoon een *uitgever* (in het engels: *issuer*). Er zouden verschillende attribuut uitgevers kunnen zijn, zoals:
 
 
       * de nationale overheid, of een gemeente, voor attributen als: naam, adres, geboortedatum, BSN, rijbevoegdheid, categorie van inkomen, etc.
@@ -146,7 +146,7 @@ informationList:
       * etc.
 
 
-      Yivi attributen zijn beschikbaar uit verschillende bronnen – maar nog niet uit alle hierboven genoemde. De stichting Privacy by Design onderhoudt een [publiek register](https://privacybydesign.foundation/attribute-index/en) van alle beschikbare Yivi credentials (verzameling van attributen).
+      Yivi attributen zijn beschikbaar uit verschillende bronnen – maar nog niet uit alle hierboven genoemde. De stichting Privacy by Design onderhoudt een [publiek register](https://attribute-index.yivi.app/) van alle beschikbare Yivi credentials (verzameling van attributen).
 
 
       Als u als Yivi gebruiker een attribuut wilt ontvangen van zo’n uitgever moet u zich eerst op een of andere wijze authenticeren (bewijzen wie u bent). Vervolgens kan de uitgever bij u horende attributen in het eigen systeem opzoeken en aan uw Yivi app geven, voorzien van een digitale handtekening. Bijvoorbeeld: om de attributen van de overheid in uw Yivi app te krijgen moet u eerst inloggen bij de overheid (met DigiD).

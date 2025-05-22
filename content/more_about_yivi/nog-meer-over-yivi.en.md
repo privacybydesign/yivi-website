@@ -117,7 +117,7 @@ informationList:
       PIN, just like various apps from mobile banking have their own PIN.
 
 
-      Attributes that hold for you can be downloaded to your Yivi app on your phone. Typically this is done via the [web](https://privacybydesign.foundation/issuance), but it is also possible to do this in a face-to-face scenario at a counter. An organization that provides attributes is called an *attribute issuer*, or simply an *issuer*. There may be several issuers of attributes, such as:
+      Attributes that hold for you can be downloaded to your Yivi app on your phone. Typically this is done via the [web](/en/storing_and_sharing/), but it is also possible to do this in a face-to-face scenario at a counter. An organization that provides attributes is called an *attribute issuer*, or simply an *issuer*. There may be several issuers of attributes, such as:
 
 
       * national or local (government) authorities, for attributes like: name, address, date of birth, national citizen numbers, categories of income, etc.
@@ -147,7 +147,7 @@ informationList:
       * etc.
 
 
-      Yivi attributes are available from several sources – but not from all of the ones listed above. The Privacy by Design foundation keeps a [public register](https://privacybydesign.foundation/attribute-index/en) of all available Yivi credentials (sets of attributes).
+      Yivi attributes are available from several sources – but not from all of the ones listed above. The Privacy by Design foundation keeps a [public register](https://attribute-index.yivi.app/en/) of all available Yivi credentials (sets of attributes).
 
 
       If you wish to obtain certain attributes from such an issuer you first have to authenticate (prove who you are) to this issuer. Subsequently, this issuer can look up in its own database which attributes it knows about you, and you can choose from the available attributes which ones to download to your Yivi app on your phone, digitally signed by the issuer. For instance, in order to obtain attributes from the government, you have to log into the government first. This is precisely what happens in The Netherlands (via DigiD).
