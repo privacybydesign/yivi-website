@@ -22,26 +22,25 @@
 {{end}} {{ $content := $pagecontent.crypto_agility}} {{if eq $content.visibility true}}
 
 <section class="pb-16">
-    <div class="container-col p-8 md:pl-0 2xl:pr-40 max-w-full items-center">
-        <div class="grid gap-4">
-            <div class="flex flex-col items-center">
-                <img 
-                    class="rounded-l-md"
-                    style="height: 300px"
-                    src="{{$content.image}}" 
-                    alt="{{$content.imageAltText}}" 
-                />
-            </div>
+    <div class="flex flex-col items-center">
+        <img 
+            class="rounded-l-md"
+            style="height: 300px"
+            src="{{$content.image}}" 
+            alt="{{$content.imageAltText}}" 
+        />
+    </div>
+    <div class="container-col p-8 md:pl-0 max-w-full items-center">
+        <div class="grid gap-4"></div>
             <h2>{{$content.title}}</h2>
             <div class="container-markdown">{{$content.intro | markdownify}}</div>
             <div class="container-markdown">{{$content.agile | markdownify}}</div>
             <div class="container-markdown">{{$content.features | markdownify}}</div>
             <div class="container-markdown">{{$content.outro | markdownify}}</div>
-            
         </div>
     </div>
 {{end}} {{ $content := $pagecontent.privacy}} {{if eq $content.visibility true}}
-    <div class="container-col p-8 md:pl-0 2xl:pr-40 max-w-full items-center">
+    <div class="container-col p-8 md:pl-0 max-w-full items-center">
         <div class="grid gap-4">
             <h2>{{$content.title}}</h2>
             <div class="container-markdown">{{$content.intro | markdownify}}</div>
@@ -49,9 +48,8 @@
             <div class="container-markdown">{{$content.outro | markdownify}}</div>
         </div>
     </div>
-</section>
 {{end}} {{ $content := $pagecontent.call_to_action}} {{if eq $content.visibility true}}
-    <div class="container-col p-8 md:pl-0 2xl:pr-40 max-w-full items-center">
+    <div class="container-col p-8 md:pl-0 max-w-full items-center">
         <div class="grid gap-4">
             <h2>{{$content.title}}</h2>
             <div class="container-markdown">{{$content.intro | markdownify}}</div>
