@@ -1,6 +1,6 @@
 ---
 layout: more_about_yivi
-title: More about Yivi
+title: About Yivi
 description: This page explains the ideas behind the identity platform Yivi. It
   also explains how the system works and has been designed. The following topics
   will be discussed.
