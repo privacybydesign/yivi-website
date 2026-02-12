@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html
+    lang="{{ or site.Language.LanguageCode site.Language.Lang }}"
+    dir="{{ or site.Language.LanguageDirection `ltr` }}"
+>
+    <head>
+        {{ partial "head.html" . }}
+    </head>
+    <body
+        class="max-w-screen-2xl flex flex-col mx-auto min-h-dvh relative bg-beige"
+    >
+    <!-- Warning Header -->
+        <!-- <div class="w-full warning text-white text-center p-2">
+            ⚠️ Yivi is currenty experiencing issues with the onboarding of new Yivi users and/or issuing credentials. We are actively working to resolve the issue.
+        </div> -->
+
+        <header>{{ partial "header.html" . }}</header>
+        <main class="bg-white overflow-hidden flex-1">
+            {{ block "main" . }}{{ end }}
+        </main>
+        <footer>{{ partial "footer.html" . }}</footer>
+    </body>
+</html>

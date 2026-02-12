@@ -1,0 +1,147 @@
+{{ define "main" }}
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/products" }} {{ range first 1 .Pages }} {{ $pagecontent =
+.Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.products}} {{if eq $content.visibility true}}
+<section class="md:p-16 max-w-full bg-yivi-blue">
+    <div class="container-col items-center">
+        <h1 class="text-black">{{$content.title}}</h1>
+        <div class="container-markdown text-center">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.productlist}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="grid">
+        <h2 class="text-5xl text-black max-w-72 md:max-w-none mx-auto">{{$content.title}}</h2>
+        <div class="container-row gap-4 mx-auto">
+            {{ $yivi := $content.yivi}}
+            <div class="flex flex-col bg-white">
+                <img src="{{$yivi.image}}" alt="{{$yivi.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8">
+                    <h3>{{$yivi.title}}</h3>
+                    {{$yivi.content | markdownify}}
+                    <div class="mt-8">
+                    {{$yivi.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <a href="https://demos.yivi.app" target="_blank" class="button">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+
+            {{ $postguard := $content.postguard}}
+            <div class="flex flex-col bg-white">
+                <img src="{{$postguard.image}}" alt="{{$postguard.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8">
+                    <h3>{{$postguard.title}}</h3>
+                    {{$postguard.content | markdownify}}
+                    <div class="mt-8">
+                    {{$postguard.keyfeatures | markdownify}}
+                    </div>
+                    <div class="mt-8">
+                    {{$postguard.notes | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://postguard.eu/#filesharing" target="_blank" class="button">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+
+            {{ $pubhubs := $content.pubhubs}}
+            <div class="flex flex-col" style="background-color: rgb(0, 18, 66);">
+                <img src="{{$pubhubs.image}}" alt="{{$pubhubs.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8 text-white">
+                    <h3 class="text-white">{{$pubhubs.title}}</h3>
+                    {{$pubhubs.content | markdownify}}
+                    <div class="mt-8">
+                    {{$pubhubs.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://pubhubs.net" target="_blank" class="button-white">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+            {{ $ageverification := $content.ageverification}}
+            <div class="flex flex-col" style="background-color: rgb(0, 18, 66);">
+                <img src="{{$ageverification.image}}" alt="{{$ageverification.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8 text-white">
+                    <h3 class="text-white">{{$ageverification.title}}</h3>
+                    {{$ageverification.content | markdownify}}
+                    <div class="mt-8">
+                    {{$ageverification.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://casino-demo.yivi.app/" target="_blank" class="button-white">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+            {{ $signing := $content.signing}}
+            <div class="flex flex-col bg-white">
+                <img src="{{$signing.image}}" alt="{{$signing.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8">
+                    <h3>{{$signing.title}}</h3>
+                    {{$signing.content | markdownify}}
+                    <div class="mt-8">
+                    {{$signing.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://zynyo.com/en/yivi/" target="_blank" class="button">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+            {{ $verid := $content.verid}}
+            <div class="flex flex-col bg-white">
+                <img src="{{$verid.image}}" alt="{{$verid.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8">
+                    <h3>{{$verid.title}}</h3>
+                    {{$verid.content | markdownify}}
+                    <div class="mt-8">
+                    {{$verid.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://docs.ver.id/overview/apps/yivi" target="_blank" class="button">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+            {{ $signicat := $content.signicat}}
+            <div class="flex flex-col" style="background-color: rgb(0, 18, 66);">
+                <img src="{{$signicat.image}}" alt="{{$signicat.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8 text-white">
+                    <h3 class="text-white">{{$signicat.title}}</h3>
+                    {{$signicat.content | markdownify}}
+                    <div class="mt-8">
+                    {{$signicat.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://developer.signicat.com/broker/knowledgebase/eid-overview/about-yivi.html" target="_blank" class="button-white">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+            {{ $anoigo := $content.anoigo}}
+            <div class="flex flex-col" style="background-color: rgb(0, 18, 66);">
+                <img src="{{$anoigo.image}}" alt="{{$anoigo.imageAltText}}"
+                    class="w-[100px] h-[100px] object-contain mx-auto mt-8" />
+                <div class="container-markdown p-8 text-white">
+                    <h3 class="text-white">{{$anoigo.title}}</h3>
+                    {{$anoigo.content | markdownify}}
+                    <div class="mt-8">
+                    {{$anoigo.keyfeatures | markdownify}}
+                    </div>
+                </div>
+                <div class="flex p-8 justify-center">
+                    <a href="https://www.anoigo.nl/identity-wallets-paws/" target="_blank" class="button-white">{{i18n "try-it-now"}}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{end}} {{ end }}

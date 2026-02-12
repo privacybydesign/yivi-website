@@ -1,0 +1,77 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/for_developers" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.explanation}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full">
+        <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="lg:order-last rounded-l-md min-h-[500px] h-fit my-auto" />
+        <div class="flex flex-col gap-8 self-center">
+            <h1 class="text-5xl">{{$content.title}}</h1>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.how_yivi_works}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="container-row gap-8 px-8 md:pl-0 2xl:pr-40 max-w-full">
+        <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="rounded-r-md min-h-[500px] h-fit my-auto" />
+        <div class="flex flex-col gap-8 self-center">
+            <h2 class="text-black">{{$content.title}}</h2>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.role_of_parties}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="container-col items-center text-center">
+        <h2 class="text-black">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+        <div class="grid md:grid-cols-2 gap-12 md:gap-4 text-start">
+            <div class="bg-beige flex flex-col">
+                <img src="{{$content.image_issuer}}" alt="{{$content.imagealttext_issuer}}" />
+                <div class="flex flex-col gap-4 p-8">
+                    <h3>{{$content.title_issuer}}</h3>
+                    <p class="italic">{{$content.subtitle_issuer}}</p>
+                    <div class="container-markdown">{{$content.content_issuer | markdownify}}</div>
+                </div>
+            </div>
+            <div class="bg-beige flex flex-col">
+                <img src="{{$content.image_verifier}}" alt="{{$content.imagealttext_verifier}}" />
+                <div class="flex flex-col gap-4 p-8">
+                    <h3>{{$content.title_verifier}}</h3>
+                    <p class="italic">{{$content.subtitle_verifier}}</p>
+                    <div class="container-markdown">{{$content.content_verifier | markdownify}}</div>
+                </div>
+            </div>
+        </div>
+        <a href="{{ relLangURL "yivi_ecosystem"}}" class="button">{{i18n "ecosystem"}}</a>
+    </div>
+</section>
+{{ end }} 
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.wiki}} {{if eq $content.visibility true}}
+<section>
+{{range $content.list_of_links}}
+
+<div class="container-row bg-white even:bg-beige">
+    <img src="{{.devlink.image}}" alt="{{.devlink.imageAltText}}" class="object-contain">
+    <div class="flex flex-col gap-6">
+        <p class="font-bold">{{.devlink.subtitle}}</p>
+        <h2>{{.devlink.title}}</h2>
+        <div class="container-markdown">{{.devlink.content | markdownify}}</div>
+        <a href="{{.devlink.link}}" class="button"><p>{{.devlink.link_text}}</p></a>
+    </div>
+</div>
+{{ end }}
+</section>
+{{ end }}
+{{ end }}

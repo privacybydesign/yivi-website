@@ -1,0 +1,22 @@
+{{ $pagesWithDownloadSections := slice "/how_yivi_works/" "/privacy_and_security/" "/" "/en/how_yivi_works/" "/en/privacy_and_security/" "/en/" }}
+{{ $hasDownloadSection := false }}
+{{ range $pagesWithDownloadSections }}
+<!-- Check if the current given context matches with any of the pages -->
+    {{if eq (strings.ToLower $.RelPermalink) .}}
+    {{ $hasDownloadSection = true }}
+    {{break}}
+    {{ end }}
+{{ end }}
+
+{{.Scratch.Set "downloadPath" ""}}
+{{ $downloadPath := "/"  }}
+{{if $hasDownloadSection}}
+    {{.Scratch.Add "downloadPath" "#download"}}
+{{else if eq .Lang "nl"}}
+    {{.Scratch.Add "downloadPath" "/#download"}}
+{{else}}
+{{.Scratch.Add "downloadPath" "/"}}
+{{.Scratch.Add "downloadPath" .Lang }}
+{{.Scratch.Add "downloadPath" "/#download"}}
+{{end}}
+<a href="{{ .Scratch.Get "downloadPath"}}" class="button">{{i18n "download"}}</a>

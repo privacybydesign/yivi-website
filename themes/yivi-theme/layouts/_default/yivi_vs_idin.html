@@ -1,0 +1,21 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/yivi_vs_idin" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}} {{ $content := $pagecontent}}
+<section>
+    <div class="container-col">
+        <h1>{{$content.title}}</h1>
+        <p>{{$content.text}}</p>
+        {{ $content = $pagecontent.sections }}
+        <div class="flex flex-col gap-12">
+            {{range $content}}
+            <div class="flex flex-col gap-4">
+                <h3>{{.section.title}}</h3>
+                <div class="container-markdown idin">{{.section.content | markdownify}}</div>
+                
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{ end }}

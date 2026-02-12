@@ -1,0 +1,58 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/eidas2" }} {{ range first 1 .Pages }} {{ $pagecontent =
+.Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.eidas2}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue md:p-16">
+    <div class="container-row mx-auto flex flex-col md:flex-row items-center gap-6">
+        <img class="rounded-l-md" style="height: 100px" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        <div class="flex flex-col items-start">
+            <h1 class="text-black font-bold">{{$content.title}}</h1></br>
+            <div class="container-col mt-4">{{$content.content | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.crypto_agility}} {{if eq $content.visibility true}}
+
+<section>
+    <div class="container-col">
+        <div class="flex flex-col items-center">
+            <img class="rounded-l-md" style="height: 300px" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        </div>
+        <h2>{{$content.title}}</h2>
+        <div>{{$content.intro | markdownify}}</div>
+        <div>{{$content.agile | markdownify}}</div>
+        <div>{{$content.features | markdownify}}</div>
+        <div>{{$content.outro | markdownify}}</div>
+    </div>
+
+{{end}} {{ $content := $pagecontent.privacy}} {{if eq $content.visibility true}}
+
+    <div class="container-col">
+        <h2>{{$content.title}}</h2>
+        <div>{{$content.intro | markdownify}}</div>
+        <div>{{$content.features | markdownify}}</div>
+        <div>{{$content.outro | markdownify}}</div>
+    </div>
+
+{{end}} {{ $content := $pagecontent.call_to_action}} {{if eq $content.visibility true}}
+
+    <div class="container-col">
+        <div class="grid gap-4">
+            <h2>{{$content.title}}</h2>
+            <div>{{$content.intro | markdownify}}</div>
+            <div>
+                {{$content.book_a_call | markdownify}}
+            </div>
+            <div>{{$content.start_open_source | markdownify}}
+                <a href="https://docs.yivi.app/getting-started" class="button">{{i18n "getting-started"}}</a>
+            </div>
+
+            <div>{{$content.outro | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{end}} {{ end }}

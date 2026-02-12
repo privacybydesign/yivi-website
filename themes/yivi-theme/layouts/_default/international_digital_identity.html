@@ -1,0 +1,277 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/international_digital_identity" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}} {{ $content := $pagecontent}}
+
+<section>
+    <div class="container-col">
+        <h1>{{$content.title}}</h1>
+
+        <!-- Introduction Section -->
+        {{ if $content.introduction }}
+        <div class="container-markdown my-8">
+            {{$content.introduction | markdownify}}
+        </div>
+        {{ end }}
+
+        <!-- How it Works Section with Carousel -->
+        {{ if $content.how_it_works }}
+        <div class="my-12">
+            <h2 class="text-3xl font-bold mb-6">{{$content.how_it_works.title}}</h2>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-track" id="passportCarouselTrack">
+                        {{ range $content.how_it_works.steps }}
+                        <img src="{{.image}}" alt="{{.title}}" />
+                        {{ end }}
+                    </div>
+                    <button class="carousel-btn carousel-prev" id="passportPrevBtn" aria-label="Previous image">‹</button>
+                    <button class="carousel-btn carousel-next" id="passportNextBtn" aria-label="Next image">›</button>
+                </div>
+
+                <!-- Carousel Info -->
+                <div class="carousel-info" id="carouselInfo">
+                    {{ range $index, $step := $content.how_it_works.steps }}
+                    <div class="carousel-step {{ if eq $index 0 }}active{{ end }}" data-step="{{$index}}">
+                        <h3 class="text-xl font-semibold mb-2">{{$step.title}}</h3>
+                        <p class="text-gray-700">{{$step.description}}</p>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+        {{ end }}
+
+        <!-- Coverage Table -->
+        {{ if $content.coverage }}
+        <div class="my-12">
+            <h2 class="text-3xl font-bold mb-6">{{$content.coverage.title}}</h2>
+
+            {{ if $content.coverage.introduction }}
+            <div class="container-markdown mb-6">
+                {{$content.coverage.introduction | markdownify}}
+            </div>
+            {{ end }}
+
+            <!-- Desktop Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse bg-white shadow-sm">
+                    <thead>
+                        <tr class="bg-yivi-blue">
+                            <th class="border border-gray-300 px-4 py-3 text-left font-semibold text-black">{{$content.coverage.table.headers.country}}</th>
+                            {{ range $content.coverage.table.headers.documents }}
+                            <th class="border border-gray-300 px-4 py-3 text-center font-semibold text-black">{{.name}}</th>
+                            {{ end }}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ range $content.coverage.countries }}
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="flex items-center gap-2">
+                                    <span class="text-2xl">{{.flag}}</span>
+                                    <span>{{.name}}</span>
+                                </span>
+                            </td>
+                            {{ range .documents }}
+                            <td class="border border-gray-300 px-4 py-3">
+                                <div class="flex items-center justify-center">
+                                    {{ if eq .status "verified" }}
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="{{$content.coverage.statuses.verified}}">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke="#10b981"></path>
+                                        </svg>
+                                    {{ else if eq .status "test" }}
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="{{$content.coverage.statuses.test}}">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke="#3b82f6"></path>
+                                        </svg>
+                                    {{ else }}
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="{{$content.coverage.statuses.not_supported}}">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" stroke="#9ca3af"></path>
+                                        </svg>
+                                    {{ end }}
+                                </div>
+                            </td>
+                            {{ end }}
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Accordion (hidden, table shows on all screens) -->
+            <div class="hidden space-y-4">
+                {{ range $content.coverage.countries }}
+                <details class="bg-white border border-gray-300 rounded-lg">
+                    <summary class="px-4 py-3 font-semibold cursor-pointer hover:bg-gray-50">{{.name}}</summary>
+                    <div class="px-4 py-3 space-y-2 border-t border-gray-300">
+                        {{ range $index, $doc := .documents }}
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">{{(index $.Params.coverage.table.headers.documents $index).name}}</span>
+                            {{ if eq $doc.status "tested" }}
+                                <span class="inline-flex items-center justify-center w-6 h-6 bg-green-500 text-white rounded-full">✓</span>
+                            {{ else if eq $doc.status "in_development" }}
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">{{$.Params.coverage.statuses.in_development}}</span>
+                            {{ else if eq $doc.status "test" }}
+                                <span class="inline-flex items-center justify-center px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs">{{$.Params.coverage.statuses.test}}</span>
+                            {{ else }}
+                                <span class="text-gray-400">—</span>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </details>
+                {{ end }}
+            </div>
+
+        </div>
+        {{ end }}
+
+        <!-- Additional Information -->
+        {{ if $content.additional_info }}
+        <div class="my-12">
+            {{ range $content.additional_info }}
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold mb-4">{{.title}}</h3>
+                <div class="container-markdown">{{.content | markdownify}}</div>
+            </div>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+</section>
+
+<style>
+    .carousel-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .carousel {
+        flex: 1;
+        max-width: 600px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
+    }
+
+    .carousel img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 24px;
+        transition: background 0.3s ease;
+        z-index: 10;
+    }
+
+    .carousel-btn:hover {
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .carousel-prev {
+        left: 10px;
+    }
+
+    .carousel-next {
+        right: 10px;
+    }
+
+    .carousel-info {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .carousel-step {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .carousel-step.active {
+        display: block;
+        opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+        .carousel-container {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .carousel {
+            max-width: 100%;
+        }
+
+        .carousel-btn {
+            padding: 8px 16px;
+            font-size: 20px;
+        }
+
+        .carousel-info {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        const track = document.getElementById('passportCarouselTrack');
+        const images = Array.from(track.children);
+        const prevBtn = document.getElementById('passportPrevBtn');
+        const nextBtn = document.getElementById('passportNextBtn');
+        const steps = document.querySelectorAll('.carousel-step');
+
+        let index = 0;
+
+        function updateCarousel() {
+            const width = images[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${index * width}px)`;
+
+            // Update active step info
+            steps.forEach((step, i) => {
+                if (i === index) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        nextBtn.addEventListener('click', function() {
+            index = (index + 1) % images.length;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', function() {
+            index = (index - 1 + images.length) % images.length;
+            updateCarousel();
+        });
+
+        window.addEventListener('resize', updateCarousel);
+    })();
+</script>
+
+{{ end }}

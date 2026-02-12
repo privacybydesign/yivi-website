@@ -1,0 +1,49 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/my_yivi_account" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.my_yivi}}{{if eq $content.visibility true}}
+<section>
+    <div class="container-row">
+        <div class="grid gap-12">
+            <h1>{{$content.title}}</h1>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+
+            {{if eq .Lang "en"}}
+            <a href="https://my.yivi.app/" target="_blank" class="button">{{i18n "Login"}}</a>
+            {{else}}
+            <a href="https://my.yivi.app/{{.Lang}}" target="_blank" class="button">{{i18n "Login"}}</a>
+            {{end}}
+        </div>
+        <img src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+    </div>
+</section>
+{{ end }} {{ $content := $pagecontent.privacy_and_security}}{{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="grid md:grid-cols-2 items-center">
+        <img class="rounded-r-md" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        <div class="grid gap-8 p-16">
+            <h2 class="text-5xl text-black">{{$content.title}}</h2>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+        </div>
+    </div>
+</section>
+{{ end }} {{ $content := $pagecontent.change_or_block}}{{if eq $content.visibility true}}
+<section>
+    <div class="container-col gap-14">
+        <h2>{{$content.title}}</h2>
+        {{range $content.list}}
+        <div class="container-markdown">
+            <h3>{{.item.title}}</h3>
+            <p>{{.item.content | markdownify}}</p>
+        </div>
+        {{end}} {{if eq .Lang "en"}}
+        <a href="https://my.yivi.app/" target="_blank" class="button mx-auto">{{i18n "Login"}}</a>
+        {{else}}
+        <a href="https://my.yivi.app/{{.Lang}}" target="_blank" class="button mx-auto">{{i18n "Login"}}</a>
+        {{end}}
+    </div>
+</section>
+{{ end }} {{ end }}

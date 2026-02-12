@@ -1,0 +1,49 @@
+{{ define "main" }}
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} 
+{{ with site.GetPage "/industries" }} 
+  {{ range first 1 .Pages }} 
+    {{ $pagecontent = .Params.sections }} 
+  {{ end }} 
+{{ end }}
+
+<!-- Top content section -->
+{{ $content := $pagecontent.industries }} 
+{{ if eq $content.visibility true }}
+<section class="md:p-16 max-w-full bg-yivi-blue">
+  <div class="container-col items-center">
+    <h1 class="text-black text-center">{{ $content.title }}</h1>
+    <p class="container-markdown text-center">{{ $content.content | markdownify }}</p>
+  </div>
+</section>
+{{ end }}
+
+<!-- Industry cards -->
+{{ $industries := $pagecontent.industrylist }} 
+{{ if eq $industries.visibility true }}
+<section class="bg-beige-light py-16">
+  <div class="container-col gap-12">
+    <!-- Loop through industries -->
+    {{ $items := slice $industries.energy $industries.insurance $industries.government $industries.health }}
+    <div class="grid md:grid-cols-2 gap-8">
+      {{ range $items }}
+      <div class="flex flex-col bg-white rounded-2xl shadow-lg overflow-hidden">
+        <img 
+          src="{{ .image }}" 
+          alt="{{ .imageAltText }}" 
+          class="w-full h-[200px] object-cover object-center"
+        />
+        <div class="container-markdown p-8">
+          <h3 class="text-2xl font-semibold mb-4">{{ .title }}</h3>
+          {{ .content | markdownify }}
+          <div class="mt-8">
+          {{ .usecases | markdownify }}
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,7 @@
+User-agent: *
+{{ range .Pages }}
+Allow: {{ .RelPermalink }}
+{{ end }}
+
+Sitemap: https://yivi.app/nl/sitemap.xml
+Sitemap: https://yivi.app/en/sitemap.xml
