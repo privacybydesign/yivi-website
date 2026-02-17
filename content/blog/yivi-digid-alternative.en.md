@@ -38,9 +38,9 @@ The best proof that Yivi works is that it's already being used in production. Th
 
 ![Login options at mijn.nijmegen.nl showing DigiD, Yivi, and eHerkenning](/img/blog/mijn-nijmegen-login.png)
 
-Nijmegen selected Yivi to achieve two key objectives from their 2022-2026 coalition agreement: enhancing citizen control over personal data and implementing data minimization in municipal processes.
+Nijmegen selected Yivi based on their ambition to give residents more control over their personal data, as outlined in their [2022-2026 coalition agreement](https://www.nijmegen.nl/over-de-gemeente/burgemeester-en-wethouders/coalitieakkoord/). Additionally, the municipality aims to be a transparent government and help residents navigate the internet safely, as described in the [Open and Resilient Nijmegen manifest](https://app4.nijmegen.nl/rto/index/Opendata/Manifest-wij-zijn-open-en-weerbaar/manifest.pdf).
 
-The municipality explicitly states their goal: *"We only ask for personal data that is necessary for the established purpose."* This prevents unnecessary data sharing and protects the privacy of residents as much as possible.
+The municipality explicitly states their goal: *"We only ask for personal data that is necessary for the established purpose."* This is an ambition that Nijmegen is working toward. Yivi is an important step in that direction, as it enables data minimization and gives residents control over which data they share.
 
 Nijmegen's experience with Yivi goes back years. The municipality previously facilitated access to the Basic Registration of Personal Data (BRP) through the app, allowing Dutch citizens to retrieve their own information securely. The current implementation represents "a next step in the longer cooperation between the Municipality of Nijmegen and Yivi."
 
