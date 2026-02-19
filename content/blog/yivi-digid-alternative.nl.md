@@ -57,7 +57,7 @@ Yivi laat zien dat dit niet alleen theoretisch is. Het is een werkend systeem, i
 
 ## Vooruitkijken
 
-Terwijl Nederland zich voorbereidt op de European Digital Identity Wallet (EUDI Wallet) onder eIDAS 2.0, positioneert Yivi zich om deel uit te maken van dat ecosysteem. Yivi ondersteunt de OpenID4VCI en OpenID4VP standaarden en is van plan te integreren met het Nederlandse EDI-stelsel framework.
+Terwijl Nederland zich voorbereidt op de European Digital Identity Wallet (EUDI Wallet) onder eIDAS 2.0, positioneert Yivi zich om deel uit te maken van dat ecosysteem. Yivi werkt momenteel aan de ondersteuning van OpenID4VCI en OpenID4VP standaarden en is van plan te integreren met het Nederlandse EDI-stelsel framework.
 
 De huidige crisis rond Solvinity en DigiD laat zien waarom het hebben van alternatieven belangrijk is. Organisaties die hun afhankelijkheid van gecentraliseerde identiteitssystemen willen verminderen, zouden Yivi moeten overwegen. Het gaat er niet om DigiD volledig te vervangen, maar om opties te hebben, weerbaarheid te waarborgen en burgers controle te geven over hun eigen gegevens.
 
