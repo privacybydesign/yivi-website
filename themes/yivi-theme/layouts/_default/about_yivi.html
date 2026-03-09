@@ -4,7 +4,7 @@
 {{ $pagecontent := .Params }} {{ with site.GetPage "/about_yivi" }} {{ range
 first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}} {{
 $content := $pagecontent.digital_autonomy}} {{if eq $content.visibility true}}
-<section class="bg-yivi-blue text-white">
+<section class="bg-yivi-blue">
     <div class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full">
         <img
             src="{{$content.image}}"
@@ -12,8 +12,8 @@ $content := $pagecontent.digital_autonomy}} {{if eq $content.visibility true}}
             class="lg:order-last rounded-l-md md:min-h-[400px] md:h-fit my-auto"
         />
         <div class="flex flex-col gap-8 self-center py-12">
-            <h1 class="text-5xl text-white">{{$content.title}}</h1>
-            <div class="container-markdown text-white">
+            <h1 class="text-5xl text-black">{{$content.title}}</h1>
+            <div class="container-markdown text-black">
                 {{$content.content | markdownify}}
             </div>
         </div>
