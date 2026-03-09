@@ -826,6 +826,57 @@ footer {
   p:not(:last-child) {
     margin-bottom: 1em;
   }
+  strong, b {
+    font-family: 'opensans_bold', sans-serif;
+  }
+  table {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  table {
+    width: 100%;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  table {
+    text-align: left;
+  }
+  th {
+    border-width: 1px;
+  }
+  th {
+    --tw-border-opacity: 1;
+    border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+  }
+  th {
+    --tw-bg-opacity: 1;
+    background-color: rgb(234 229 226 / var(--tw-bg-opacity, 1));
+  }
+  th {
+    padding: 0.75rem;
+  }
+  th {
+    font-family: 'opensans_bold', sans-serif;
+  }
+  td {
+    border-width: 1px;
+  }
+  td {
+    --tw-border-opacity: 1;
+    border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+  }
+  td {
+    padding: 0.75rem;
+  }
+  tr:nth-child(even) {
+    --tw-bg-opacity: 1;
+    background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+  }
+  tr:nth-child(odd) {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+  }
 }
 
 .idin {

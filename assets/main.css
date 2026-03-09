@@ -129,6 +129,30 @@
         p:not(:last-child) {
             margin-bottom: 1em;
         }
+
+        strong, b {
+            @apply font-opensans_bold;
+        }
+
+        table {
+            @apply w-full border-collapse text-left my-6;
+        }
+
+        th {
+            @apply bg-beige font-opensans_bold p-3 border border-gray-300;
+        }
+
+        td {
+            @apply p-3 border border-gray-300;
+        }
+
+        tr:nth-child(even) {
+            @apply bg-gray-50;
+        }
+
+        tr:nth-child(odd) {
+            @apply bg-white;
+        }
     }
 
     .idin {
