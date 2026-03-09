@@ -1,43 +1,26 @@
 ---
 layout: yivi_vs_idin
-title: Yivi vs iDIN vs Digidentity
-text: Yivi, iDIN and Digidentity are all digital identity solutions, but they differ on fundamental points. Since 2025, iDIN has been acquired by the Belgian company Itsme, meaning the Dutch banking sector has transferred control over digital identity to a foreign party. Digidentity is also owned by foreign investors. Below you'll find an overview of the main differences, key considerations, and developments that are relevant for organizations that value digital autonomy and reliable identity data.
+title: Yivi vs iDIN
+text: Yivi and iDIN are both digital identity solutions, but they differ on fundamental points. Since 2025, iDIN has been acquired by the Belgian company Itsme, meaning the Dutch banking sector has transferred control over digital identity to a foreign party. Below you'll find an overview of the main differences, key considerations, and developments that are relevant for organizations that value digital autonomy and reliable identity data.
 sections:
   - section:
       title: Comparison
       content: |
-        | Feature                 | Yivi                                              | iDIN/Itsme                                                     | Digidentity                              |
-        |-------------------------|---------------------------------------------------|----------------------------------------------------------------|------------------------------------------|
-        | **Ownership**           | Dutch (foundation + family business)              | Belgian (Itsme)                                                | Foreign investors                        |
-        | **Can be sold**         | No, contractually protected                       | Yes, already happened                                          | Yes                                      |
-        | Privacy                 | High, user decides which attributes to share      | Limited, bank shares fixed set of attributes                   | Limited                                  |
-        | **Open Source**         | Yes (Apache 2.0 / GPL 3)                          | No                                                             | No                                       |
-        | **Hosting**             | Netherlands/EU (Scaleway, TransIP Amsterdam)      | Unknown/BigTech (many banks on Microsoft Azure)                | Unknown                                  |
-        | Address Data            | Reliable, directly from BRP                       | Unreliable, banks often have outdated address data             | Varies                                   |
-        | Cost                    | Depends on usage, always lower than iDIN          | High, depends on provider                                      | High                                     |
-        | Availability            | 17 million DigiD users                            | Limited: Knab, Triodos, Revolut not supported                  | Limited                                  |
-        | Dropout Rate            | Low                                               | High: **up to 30%** excluded                                   | Varies                                   |
-        | Technology              | Modern: OpenID Connect, SAML, OpenID4VP, IRMA     | Outdated iDEAL infrastructure                                  | Varies                                   |
-        | Cookies Required        | No                                                | Yes                                                            | Yes                                      |
-        | Identity Level          | DigiD (High, Substantial, Medium)                 | Depends on the bank                                            | Varies                                   |
-        | International           | Yes, 30+ countries                                | No, Dutch bank customers only                                  | Limited                                  |
-        | Future-Proof            | Yes, eIDAS 2.0 ready                              | Uncertain                                                      | Uncertain                                |
-
-  - section:
-      title: Governance Comparison
-      content: |
-        The governance structure of an identity solution is crucial for long-term trust:
-
-        | Aspect                     | Yivi                                                        | iDIN/Itsme                    | Digidentity                    |
-        |----------------------------|-------------------------------------------------------------|-------------------------------|--------------------------------|
-        | **Trademark rights**       | Privacy by Design Foundation (NL non-profit)                | Itsme (Belgian company)       | Foreign investors              |
-        | **Operational management** | Caesar Groep (NL family business)                           | Itsme                         | Digidentity                    |
-        | **Stock market listing**   | No                                                          | No                            | No                             |
-        | **Foreign shareholders**   | No, contractually excluded                                  | Yes (Belgian)                 | Yes                            |
-        | **Sale protection**        | Yes, foundation must consent                                | No                            | No                             |
-        | **Fall-back clause**       | Yes, returns to foundation if discontinued                  | No                            | No                             |
-        | **Hosting location**       | Amsterdam (Scaleway, TransIP)                               | Unknown                       | Unknown                        |
-        | **Source code**            | Publicly available (GitHub)                                 | Closed                        | Closed                         |
+        | Feature                 | Yivi                                              | iDIN/Itsme                                                           |
+        |-------------------------|---------------------------------------------------|----------------------------------------------------------------|
+        | Privacy                 | High, user decides which attributes to share      | Limited, bank shares fixed set of attributes                  |
+        | Digital Autonomy        | Yes, Dutch foundation, open source                | No, owned by Belgian company Itsme                            |
+        | Hosting                 | Decentralized, client decides. Yivi hosts on Scaleway and TransIP | BigTech: many banks run on Microsoft Azure                    |
+        | Open Source             | Yes                                               | No                                                             |
+        | Address Data            | Reliable, directly from BRP (civil registry)      | Unreliable, banks often have outdated address data            |
+        | Cost                    | Depends on usage, always lower than iDIN          | High, depends on provider                                     |
+        | Availability            | 17 million DigiD users can use Yivi               | Limited: e.g., Knab, Triodos, Revolut not supported           |
+        | Dropout Rate            | Low                                               | High: **up to 30%** excluded due to bank or technical issues  |
+        | Technology              | Modern, based on open standards: OpenID Connect / SAML, OpenID4VP, IRMA | Built on outdated iDEAL infrastructure, available via intermediaries |
+        | Cookies Required        | No                                                | Yes, cookies required for session management                  |
+        | Identity Level          | DigiD (High, Substantial, Medium)                 | Depends on the bank                                           |
+        | International           | Yes, supports passports and ID cards from 30+ countries | No, limited to Dutch bank customers only                      |
+        | Future-Proof            | Yes, interoperable with eIDAS2.0                  | Uncertain                                                     |
 
   - section:
       title: Usable Side by Side
@@ -51,7 +34,7 @@ sections:
   - section:
       title: Key Considerations
       content: |
-        - **Digital autonomy**: Since 2024, iDIN has been acquired by the Belgian company Itsme. Digidentity is owned by foreign investors. This means control over Dutch digital identity has ended up in foreign hands. Yivi, on the other hand, is managed by a Dutch foundation and a Dutch family business, and is fully open source. It is contractually stipulated that Yivi cannot be sold without the foundation's consent.
+        - **Digital autonomy**: Since 2024, iDIN has been acquired by the Belgian company Itsme. This means control over Dutch digital identity has ended up in foreign hands. Yivi, on the other hand, is managed by a Dutch foundation and is fully open source, ensuring organizations and citizens are not dependent on commercial foreign parties.
 
         - **Decentralized hosting without BigTech**: With Yivi, the client decides where the infrastructure runs. What Yivi hosts itself runs on European data centers: Scaleway and TransIP in Amsterdam and Alblasserdam. iDIN and Itsme, on the other hand, rely on BigTech infrastructure such as Microsoft Azure, meaning sensitive identity data ends up with American tech giants.
 
@@ -69,20 +52,11 @@ sections:
   - section:
       title: Conclusion
       content: |
-        For organizations that value digital autonomy, reliable data, and privacy, Yivi offers a powerful alternative. iDIN is now owned by Belgian Itsme, and Digidentity has foreign investors. Both have technical limitations and offer no guarantees against further sale or foreign influence.
-
-        Only Yivi offers:
-        - **Contractual protection** against sale to foreign parties
-        - **Full transparency** through open source code
-        - **Hosting in the Netherlands** at Scaleway and TransIP
-        - **Reliable address data** directly from the BRP
-        - **Future-proofing** through alignment with eIDAS 2.0
-
-        This makes Yivi a sustainable foundation for digital identity in the years to come.
+        For organizations that value digital autonomy, reliable data, and privacy, Yivi offers a powerful alternative. iDIN is now owned by the Belgian company Itsme, has technical limitations, provides unreliable address data, and excludes a significant group of users. Moreover, the iDIN model is under pressure from European regulations (eIDAS 2.0) and Dutch legislation (WDO), where interoperable ID-wallets take center stage. Yivi is aligned with these developments, retrieves address data directly from the BRP, and thus provides a sustainable foundation for digital identity in the years to come.
   - section:
       title: Contact
       content: |
-        Would you like to know more about how Yivi can help your organization implement digital identity? Contact us for a non-binding conversation. We're happy to help you make the right choice for your digital identity needs.
+        Would you like to know more about how Yivi can help your organization implement digital identity? Contact us for a non-binding conversation. We’re happy to help you make the right choice for your digital identity needs.
 
         [Contact us](/en/contact) or view our [documentation](https://docs.yivi.app) for more information about Yivi.
 ---
