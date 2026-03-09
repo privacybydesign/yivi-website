@@ -1,0 +1,32 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/faq" }} {{ range first 1
+.Pages }} {{ $pagecontent = .Params }} {{end}} {{end}}
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent}}
+<section class="bg-yivi-blue">
+    <div class="container-col items-center text-center">
+        <h1 class="text-black text-5xl">{{$content.title}}</h1>
+    </div>
+    <ul class="container-col gap-2 bg-white accordion">
+        {{range $content.list_of_QA}}
+        <li class="bg-yivi-blue rounded-lg overflow-hidden accordion-item">
+            <button
+                type="button"
+                class="w-full hover:bg-blue-200 focus:bg-blue-200 text-start"
+            >
+                <h6 class="p-6">{{.qa.question}}</h6>
+            </button>
+            <div class="wrapper">
+                <div class="overflow-hidden">
+                    <div class="container-markdown p-6">
+                        {{.qa.answer | markdownify}}
+                    </div>
+                </div>
+            </div>
+        </li>
+        {{end}}
+    </ul>
+</section>
+{{ end }}

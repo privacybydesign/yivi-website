@@ -1,0 +1,84 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/digital_autonomy" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Hero Section -->
+{{ $content := $pagecontent.hero}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full">
+        <div class="flex flex-col gap-6 self-center py-12">
+            <h1 class="text-5xl text-black">{{$content.title}}</h1>
+            <h3 class="text-black">{{$content.subtitle}}</h3>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+        </div>
+        <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="lg:order-last rounded-l-md md:min-h-[400px] md:h-fit my-auto" />
+    </div>
+</section>
+{{end}}
+
+<!-- Why It Matters Section -->
+{{ $content = $pagecontent.why_it_matters}} {{if eq $content.visibility true}}
+<section class="bg-white">
+    <div class="container-col p-8 max-w-4xl mx-auto">
+        <h2 class="text-black text-center mb-8">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- How Yivi Delivers Section -->
+{{ $content = $pagecontent.how_yivi_delivers}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="container-col p-8 max-w-4xl mx-auto">
+        <h2 class="text-black text-center mb-8">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- Governance Section -->
+{{ $content = $pagecontent.governance}} {{if eq $content.visibility true}}
+<section class="bg-beige">
+    <div class="container-col p-8 max-w-4xl mx-auto">
+        <h2 class="text-black text-center mb-8">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- Open Source Section -->
+{{ $content = $pagecontent.opensource}} {{if eq $content.visibility true}}
+<section class="bg-white">
+    <div class="container-col p-8 max-w-4xl mx-auto">
+        <h2 class="text-black text-center mb-8">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- Comparison Section -->
+{{ $content = $pagecontent.comparison}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="container-col p-8 max-w-5xl mx-auto">
+        <h2 class="text-black text-center mb-8">{{$content.title}}</h2>
+        <div class="container-markdown overflow-x-auto">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- CTA Section -->
+{{ $content = $pagecontent.cta}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue" id="download">
+    <div class="container-row gap-8 px-8 md:pr-0 md:mr-0 2xl:pl-40 max-w-full">
+        <div class="flex flex-col gap-4 justify-center">
+            <h2 class="mb-4 text-5xl text-black">{{$content.title}}</h2>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+            {{partial "appstores.html" .}}
+        </div>
+        <img class="rounded-md md:rounded-r-none min-h-[500px] h-fit" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+    </div>
+</section>
+{{end}}
+
+{{ end }}

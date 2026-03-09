@@ -1,0 +1,97 @@
+{{ define "main" }}
+{{ $blogPages := where .Site.RegularPages "Section" "blog" }}
+{{ $paginator := .Paginate ($blogPages.ByDate.Reverse) 9 }}
+{{ $startNum := add (mul (sub $paginator.PageNumber 1) 9) 1 }}
+
+<section class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-center">{{ .Title }}</h1>
+
+    <!-- Table of Contents -->
+    <div class="container-col">
+        <ol class="list-decimal list-inside space-y-2" start="{{ $startNum }}">
+            {{ range $paginator.Pages }}
+            <li>
+                {{ $href := .Permalink }}{{ if .Params.external_url }}{{ $href = .Params.external_url }}{{ end }}
+                <a href="{{ $href }}" class="text-blue-600 hover:text-blue-800"{{ if .Params.external_url }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Title }}</a>
+                <span class="text-gray-500 text-sm ml-2">{{ .Date.Format "January 2, 2006" }}</span>
+                {{ if .Params.external_url }}<span class="px-2 py-0.5 bg-orange-100 text-orange-800 text-xs rounded-full ml-2">External</span>{{ end }}
+            </li>
+            {{ end }}
+        </ol>
+
+        <!-- Mini pagination for table of contents -->
+        {{ if gt $paginator.TotalPages 1 }}
+        <div class="flex justify-center items-center gap-4 mt-4 text-sm">
+            {{ if $paginator.HasPrev }}
+            <a href="{{ $paginator.Prev.URL }}" class="text-blue-600 hover:text-blue-800">&larr; {{i18n "prev-page"}}</a>
+            {{ end }}
+            <span class="text-gray-500">{{i18n "page"}} {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+            {{ if $paginator.HasNext }}
+            <a href="{{ $paginator.Next.URL }}" class="text-blue-600 hover:text-blue-800">{{i18n "next-page"}} &rarr;</a>
+            {{ end }}
+        </div>
+        {{ end }}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {{ range $paginator.Pages }}
+            <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                {{ $href := .Permalink }}{{ if .Params.external_url }}{{ $href = .Params.external_url }}{{ end }}
+                <a href="{{ $href }}" class="block"{{ if .Params.external_url }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                    {{ if .Params.featured_image }}
+                    <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover hover:opacity-90 transition-opacity">
+                    {{ end }}
+                    <div class="p-6">
+                        <h2 class="text-2xl font-semibold mb-2 hover:text-blue-600 transition-colors">
+                            {{ .Title }}
+                        </h2>
+                        <div class="text-gray-600 text-sm mb-4">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                            {{ if .Params.author }}
+                            <span class="mx-2">•</span>
+                            <span>{{ .Params.author }}</span>
+                            {{ end }}
+                        </div>
+                        {{ if .Params.description }}
+                        <p class="text-gray-700 mb-4">{{ .Params.description }}</p>
+                        {{ else }}
+                        <p class="text-gray-700 mb-4">{{ .Summary }}</p>
+                        {{ end }}
+                        {{ if .Params.tags }}
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            {{ range .Params.tags }}
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">{{ . }}</span>
+                            {{ end }}
+                            {{ if .Params.external_url }}
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">External</span>
+                            {{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                </a>
+            </article>
+            {{ end }}
+        </div>
+
+        <!-- Pagination -->
+        {{ if gt $paginator.TotalPages 1 }}
+        <nav class="flex justify-center items-center gap-2 mt-12">
+            {{ if $paginator.HasPrev }}
+            <a href="{{ $paginator.Prev.URL }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors">&larr;</a>
+            {{ end }}
+
+            {{ range $paginator.Pagers }}
+            {{ if eq . $paginator }}
+            <span class="px-4 py-2 bg-yivi-blue text-black font-bold rounded-md">{{ .PageNumber }}</span>
+            {{ else }}
+            <a href="{{ .URL }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors">{{ .PageNumber }}</a>
+            {{ end }}
+            {{ end }}
+
+            {{ if $paginator.HasNext }}
+            <a href="{{ $paginator.Next.URL }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md transition-colors">&rarr;</a>
+            {{ end }}
+        </nav>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

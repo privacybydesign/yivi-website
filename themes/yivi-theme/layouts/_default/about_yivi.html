@@ -1,0 +1,84 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/about_yivi" }} {{ range
+first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}} {{
+$content := $pagecontent.digital_autonomy}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue text-white">
+    <div class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full">
+        <img
+            src="{{$content.image}}"
+            alt="{{$content.imagealttext}}"
+            class="lg:order-last rounded-l-md md:min-h-[400px] md:h-fit my-auto"
+        />
+        <div class="flex flex-col gap-8 self-center py-12">
+            <h1 class="text-5xl text-white">{{$content.title}}</h1>
+            <div class="container-markdown text-white">
+                {{$content.content | markdownify}}
+            </div>
+        </div>
+    </div>
+</section>
+{{end}} {{
+$content := $pagecontent.about}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full">
+        <img
+            src="{{$content.image}}"
+            alt="{{$content.imagealttext}}"
+            class="lg:order-last rounded-l-md md:min-h-[500px] md:h-fit my-auto"
+        />
+        <div class="flex flex-col gap-8 self-center">
+            <h1 class="text-5xl">{{$content.title}}</h1>
+            <div class="container-markdown">
+                {{$content.content | markdownify}}
+            </div>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.development}} {{if eq $content.visibility
+true}}
+<section>
+    <div class="container-row gap-8 px-8 md:pl-0 2xl:pr-40 max-w-full">
+        <img
+            src="{{$content.image}}"
+            alt="{{$content.imagealttext}}"
+            class="rounded-r-md min-h-[500px] h-fit my-auto"
+        />
+        <div class="flex flex-col gap-8 self-center">
+            <h2 class="text-black">{{$content.title}}</h2>
+            <div class="container-markdown">
+                {{$content.content | markdownify}}
+            </div>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.mission}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-col p-8">
+        <h2 class="text-black text-center">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.governance}} {{if eq $content.visibility true}}
+<section class="bg-beige">
+    <div class="container-col p-8">
+        <h2 class="text-black text-center">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.opensource}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-col p-8">
+        <h2 class="text-black text-center">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ $content := $pagecontent.organization}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-col p-8">
+        <h2 class="text-black text-center">{{$content.title}}</h2>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ end }}

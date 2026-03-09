@@ -1,0 +1,38 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/more_about_yivi" }} {{
+range first 1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}}
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent}}
+<section class="bg-yivi-blue">
+    <div class="container-col items-center text-center">
+        <h1 id="{{ $content.title }}" class="text-black text-5xl">
+            {{ $content.title }}
+        </h1>
+    </div>
+</section>
+<div class="container-markdown container-col">
+    {{ $content.description | markdownify }}
+    <ol>
+        {{ range $index, $section := $content.informationlist }}
+        <li>
+            <a href="#{{ $section.title }}">
+                {{ $section.title }}
+            </a>
+        </li>
+        {{end}}
+    </ol>
+</div>
+{{ range $index, $section := $content.informationlist }}
+<section class="even:bg-yivi-blue">
+    <div class="container-col container-markdown">
+        <h2 id="{{ $section.title }}">
+            {{ add $index 1 }}. {{ $section.title }}
+        </h2>
+        <p>{{$section.content | markdownify}}</p>
+        <a href="#{{$content.title}}" >{{i18n "to-top"}}</a>
+    </div>
+</section>
+
+{{ end }} {{ end }}

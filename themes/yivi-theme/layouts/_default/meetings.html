@@ -1,0 +1,36 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/meetings" }} {{ range first
+1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}}
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent}}
+<section class="bg-yivi-blue">
+    <div class="container-col items-center text-center">
+        <h1 class="text-black text-5xl">{{ $content.title }}</h1>
+    </div>
+</section>
+
+<div class="container-col container-markdown">{{ $content.description | markdownify }}</div>
+{{ range $content.meetingslist }} {{$meeting := . }}
+<section class="even:bg-yivi-blue">
+    <div class="container-col container-markdown">
+        <h2>{{ $meeting.title }}</h2>
+        <p>{{$meeting.description | markdownify}}</p>
+        {{ with $meeting.program }}
+        <ol>
+            {{ range . }}
+            <li>
+                <p>
+                    {{ .content | markdownify }} {{ with .files }} {{ range . }}
+                    <a href="{{.file}}" target="_blank">{{.filename}}</a>
+                    {{ end }} {{ end }}
+                </p>
+            </li>
+            {{ end }}
+        </ol>
+        {{ end }}
+    </div>
+</section>
+
+{{ end }} {{ end }}

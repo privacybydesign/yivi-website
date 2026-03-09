@@ -1,0 +1,32 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/cookies" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params }} {{end}} {{end}} {{ $content := $pagecontent}}
+<section>
+    <div class="container-col gap-12">
+        <div class="grid gap-4">
+            <h1>{{$content.title}}</h1>
+            <p class="font-bold">{{$content.text}}</p>
+        </div>
+        {{ $content = $pagecontent.cookies }}
+        <div class="grid gap-4">
+            <h2 class="text-black">{{i18n "which-cookies"}}</h2>
+            <table>
+                <tbody>
+                    {{range $content}}
+                    <tr class="grid grid-cols-3 gap-8 p-6 even:bg-beige first-of-type:font-bold">
+                        <td>{{.cookie.name}}</td>
+                        <td>{{.cookie.purpose}}</td>
+                        <td>{{.cookie.lifespan}}</td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+        <div class="grid gap-4">
+            <h3>{{$pagecontent.refuse_title}}</h3>
+            <p class="container-markdown">{{$pagecontent.refuse_content | markdownify}}</p>
+        </div>
+    </div>
+</section>
+{{ end }}

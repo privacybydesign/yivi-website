@@ -1,0 +1,65 @@
+how-yivi-works='Hoe Yivi werkt'
+
+privacy-and-security='Privacy en veiligheid'
+account='Mijn Yivi'
+
+about-works='Meer over hoe Yivi werkt'
+about-privacy='Meer over privacy en veiligheid'
+partners='Bekijk alle aanbieders'
+download='Download de Yivi-app'
+add-data='Plaats je gegevens in de app'
+providers='Check the Yivi providers'
+Login='Login op Mijn Yivi'
+what-to-store='Wat kan ik opslaan en delen?'
+where-to-use='Waar gebruik ik Yivi?'
+faq='Veelgestelde vragen'
+ecosystem='Yivi landschap'
+developers='Yivi voor ontwikkelaars'
+close='Sluit'
+terms-and-conditions='Algemene voorwaarden'
+terms-of-use='Gebruiksvoorwaarden'
+privacy='Privacy'
+cookies='Cookies'
+which-cookies='Welke cookies gebruikt Yivi?'
+under-construction='Onder constructie'
+404-not-exist='Deze pagina bestaat niet.'
+404-old-link='Wellicht heb je het adress verkeerd ingetoetst of je hebt een oude link gebruikt.'
+back-to-home='terug naar de homepagina'
+to-top='Naar boven'
+vacancies='Vacatures'
+
+products="Diensten"
+industries="Sectoren"
+open-source="Open source"
+eidas2="eIDAS 2.0"
+international-identity="Internationale digitale identiteit"
+try-it-now="Probeer het nu"
+book-a-call="Plan een gesprek"
+getting-started="Probeer het nu"
+organization="Organisatie"
+workat='Werken bij ons'
+knowledge-base="Kennisbank"
+about-yivi='Achtergrond'
+community='Voor de community'
+for-users='Voor gebruikers'
+about-organization="Over Yivi"
+for-organizations="Voor organisaties"
+contact="Contact"
+blog="Blog"
+table-of-contents="Inhoudsopgave"
+back-to-blog="Terug naar Kennisbank"
+latest-articles="Laatste artikelen"
+latest-articles-description="We schrijven over digitale identiteit, privacy en hoe technologie gebruikers in staat stelt om controle te nemen over hun persoonlijke gegevens."
+view-knowledge-base="Bekijk alle artikelen"
+prev-page="Vorige"
+next-page="Volgende"
+page="Pagina"
+
+# New keys for digital autonomy redesign
+digital-autonomy="Digitale Autonomie"
+why-yivi="Waarom Yivi"
+governance="Governance & Vertrouwen"
+dutch-owned="In Nederlandse handen"
+eu-hosted="Gehost in Nederland/EU"
+foundation-protected="Beschermd door stichting"
+no-foreign-investors="Geen buitenlandse investeerders"

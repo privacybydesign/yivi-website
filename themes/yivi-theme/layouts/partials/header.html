@@ -1,0 +1,206 @@
+<nav class="flex px-4 border-b md:shadow-lg items-center bg-white relative">
+    <div class="text-lg font-bold md:py-0 py-4">
+        <a href="{{ relLangURL ""}}">
+            <img src="/icons/yivi-logo.svg" style="width: 70px;" alt="The Yivi logo" />
+        </a>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button class="mobile-menu md:hidden ml-auto p-4" onclick="toggleMobileMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- Desktop menu -->
+    <ul class="desktop-menu md:px-2 ml-auto md:flex md:space-x-2 absolute md:relative top-full left-0 right-0">
+        <li class="relative parent">
+            <a href="#" class="flex justify-between md:inline-flex p-4 items-center hover:bg-gray-50 space-x-2">
+                <span>{{i18n "for-organizations"}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                    <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                </svg>
+            </a>
+            <ul
+                class="child transition duration-300 md:absolute top-full right-0 md:w-48 bg-white md:shadow-lg md:rounded-b ">
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "products"}}">{{i18n
+                        "products"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "industries"}}">{{i18n
+                        "industries"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "eidas2"}}">{{i18n "eidas2"}}</a>
+                </li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "international_digital_identity"}}">{{i18n "international-identity"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "yivi_vs_idin"}}">Yivi vs iDIN</a></li>
+            </ul>
+        </li>
+        <li class="relative parent">
+            <a href="#" class="flex justify-between md:inline-flex p-4 items-center hover:bg-gray-50 space-x-2">
+                <span>{{i18n "for-users"}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                    <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                </svg>
+            </a>
+            <ul
+                class="child transition duration-300 md:absolute top-full right-0 md:w-48 bg-white md:shadow-lg md:rounded-b ">
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "my_yivi_account"}}">{{i18n
+                        "account"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "how_yivi_works"}}">{{i18n
+                        "how-yivi-works"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "storing_and_sharing"}}">{{i18n
+                        "what-to-store"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "faq"}}">{{i18n "faq"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "privacy_and_security"}}">{{i18n
+                        "privacy-and-security"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="/#download">{{i18n "download"}}</a></li>
+            </ul>
+        </li>
+        <li class="relative parent">
+            <a href="#" class="flex justify-between md:inline-flex p-4 items-center hover:bg-gray-50 space-x-2">
+                <span>{{i18n "why-yivi"}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                    <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                </svg>
+            </a>
+            <ul
+                class="child transition duration-300 md:absolute top-full right-0 md:w-56 bg-white md:shadow-lg md:rounded-b ">
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "digital_autonomy"}}">{{i18n
+                        "digital-autonomy"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "about_yivi"}}">{{i18n
+                        "governance"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://github.com/privacybydesign" target="_blank">{{i18n
+                        "open-source"}} (GitHub)</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "more_about_yivi"}}">{{i18n
+                        "about-yivi"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://werkenbij.caesar.nl/yivi"
+                        target="_blank">{{i18n "workat"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "contact"}}">{{i18n "contact"}}</a></li>
+            </ul>
+        </li>
+        <li class="relative parent">
+            <a href="#" class="flex justify-between md:inline-flex p-4 items-center hover:bg-gray-50 space-x-2">
+                <span>{{i18n "community"}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                    <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                </svg>
+            </a>
+            <ul
+                class="child transition duration-300 md:absolute top-full right-0 md:w-48 bg-white md:shadow-lg md:rounded-b ">
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "yivi_ecosystem"}}">{{i18n
+                        "ecosystem"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "meetings"}}">Meetings</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "for_developers"}}">{{i18n
+                        "developers"}}</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://docs.yivi.app/blog" target="_blank">Developer Blog</a></li>
+                <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "blog"}}">{{i18n "knowledge-base"}}</a></li>
+            </ul>
+        </li>
+    </ul>
+
+    <ul>
+        {{ range $.Translations}}
+        {{if ne .Lang site.Language.Lang}}
+        <li>
+            <a class="underline-animation" title="{{ .Language.LanguageName }}" href="{{ .Permalink }}">
+                {{ .Language.LanguageName }}
+            </a>
+        </li>
+        {{end}}
+        {{end}}
+    </ul>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-nav md:hidden">
+        <button class="absolute top-4 right-4 p-4" onclick="toggleMobileMenu()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <ul class="parent w-full">
+            <li class="relative parent">
+                <a href="#" class="flex justify-between p-4 items-center hover:bg-gray-50 space-x-2">
+                    <span>{{i18n "for-organizations"}}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                        <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                    </svg>
+                </a>
+                <ul class="child">
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "products"}}">{{i18n
+                            "products"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "industries"}}">{{i18n
+                            "industries"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "eidas2"}}">{{i18n
+                            "eidas2"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "international_digital_identity"}}">{{i18n "international-identity"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "yivi_vs_idin"}}">Yivi vs iDIN</a></li>
+                </ul>
+            </li>
+            <li class="relative parent">
+                <a href="#" class="flex justify-between p-4 items-center hover:bg-gray-50 space-x-2">
+                    <span>{{i18n "for-users"}}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                        <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                    </svg>
+                </a>
+                <ul class="child">
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "my_yivi_account"}}">{{i18n
+                            "account"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "how_yivi_works"}}">{{i18n
+                            "how-yivi-works"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "storing_and_sharing"}}">{{i18n
+                            "what-to-store"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "faq"}}">{{i18n "faq"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "privacy_and_security"}}">{{i18n
+                            "privacy-and-security"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="/#download"
+                            onclick="toggleMobileMenu();">{{i18n "download"}}</a></li>
+                </ul>
+            </li>
+            <li class="relative parent">
+                <a href="#" class="flex justify-between p-4 items-center hover:bg-gray-50 space-x-2">
+                    <span>{{i18n "why-yivi"}}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                        <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                    </svg>
+                </a>
+                <ul class="child">
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "digital_autonomy"}}">{{i18n
+                            "digital-autonomy"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "about_yivi"}}">{{i18n
+                            "governance"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://github.com/privacybydesign" target="_blank">{{i18n
+                            "open-source"}} (GitHub)</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "more_about_yivi"}}">{{i18n
+                            "about-yivi"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://werkenbij.caesar.nl/yivi"
+                            target="_blank">{{i18n "workat"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "contact"}}">{{i18n "contact"}}</a></li>
+                </ul>
+            </li>
+            <li class="relative parent">
+                <a href="#" class="flex justify-between p-4 items-center hover:bg-gray-50 space-x-2">
+                    <span>{{i18n "community"}}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current pt-1" viewBox="0 0 24 24">
+                        <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z" />
+                    </svg>
+                </a>
+                <ul class="child">
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "yivi_ecosystem"}}">{{i18n
+                            "ecosystem"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "meetings"}}">Meetings</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "for_developers"}}">{{i18n
+                            "developers"}}</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="https://docs.yivi.app/blog" target="_blank">Developer Blog</a></li>
+                    <li><a class="flex px-4 py-3 hover:bg-gray-50" href="{{ relLangURL "blog"}}">{{i18n "knowledge-base"}}</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    function toggleMobileMenu() {
+        const mobileNav = document.querySelector('.mobile-nav');
+        mobileNav.classList.toggle('active');
+    }
+</script>

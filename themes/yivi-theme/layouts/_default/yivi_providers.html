@@ -1,0 +1,14 @@
+{{ define "main" }}
+
+<!-- Get the contents for the current page -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/name_of_content_folder" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.name_of_section_parameter}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="container-col items-center text-center">
+        <h1 class="text-black text-5xl">{{$content.title}}</h1>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}} {{ end }}

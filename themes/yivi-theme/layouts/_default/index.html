@@ -1,0 +1,225 @@
+{{ define "main" }}
+
+<!-- Get the contents for the homepage -->
+{{ $pagecontent := .Params }} {{ with site.GetPage "/homepage" }} {{ range first 1 .Pages }} {{ $pagecontent = .Params.sections }} {{end}} {{end}}
+
+<!-- Prepare content for next section -->
+{{ $content := $pagecontent.back_in_charge}} {{if eq $content.visibility true}}
+<section class="container-row gap-8 px-8 md:pr-0 2xl:pl-40 max-w-full ">
+    <img class="rounded-md lg:rounded-r-none min-h-[500px] h-fit my-auto lg:order-last " src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+    <div class="flex flex-col gap-4">
+        <h1 class="mb-4">{{$content.title}}</h1>
+        <h3>{{$content.subtitle}}</h3>
+        <div class="container-markdown">{{$content.content | markdownify}}</div>
+        <a href="{{ relLangURL "how_yivi_works"}}" class="button w-fit">{{i18n "how-yivi-works"}}</a>
+    </div>
+</section>
+{{end}}
+
+<!-- Governance Highlights / Trust Badges Section -->
+{{ $content = $pagecontent.governance_highlights}} {{if eq $content.visibility true}}
+<section class="bg-beige-light py-12">
+    <div class="max-w-screen-xl mx-auto px-8">
+        <h2 class="text-center mb-8">{{$content.title}}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {{range $content.badges}}
+            <div class="flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-sm">
+                {{if eq .badge.icon "dutch"}}
+                <img src="/img/nl.svg" alt="Nederlandse vlag" width="48" height="48" class="w-12 h-12 mb-3 object-contain" />
+                {{else if eq .badge.icon "eu"}}
+                <img src="/img/eu.webp" alt="Europese vlag" width="48" height="48" class="w-12 h-12 mb-3 object-contain" />
+                {{else if eq .badge.icon "opensource"}}
+                <img src="/img/opensource.svg" alt="Open Source" width="48" height="48" class="w-12 h-12 mb-3 object-contain" />
+                {{else if eq .badge.icon "foundation"}}
+                <img src="/img/shield.svg" alt="Stichting beschermd" width="48" height="48" class="w-12 h-12 mb-3 object-contain" />
+                {{end}}
+                <p class="font-bold text-sm">{{.badge.title}}</p>
+                <p class="text-xs text-gray-600">{{.badge.description}}</p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+<!-- Prepare content for next section -->
+{{ $content = $pagecontent.yivi_benefits}} {{if eq $content.visibility true}}
+<section id="meer-over-yivi">
+    <div class="container-col mx-auto">
+        <h2>{{$content.title}}</h2>
+        <ul class="flex flex-col gap-6 py-4">
+            {{range $content.benefits}}
+            <li>
+                <div class="flex gap-4">
+                    <img src="/icons/check-circle-solid.svg" alt="checkmark" class="w-10 shrink-0" />
+                    <div>
+                        <p class="font-bold">{{.benefit.title }}</p>
+                        <p>{{.benefit.description}}</p>
+                    </div>
+                </div>
+            </li>
+            {{end}}
+        </ul>
+        <div class="container-markdown">{{$content.summary | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+<!-- Competitive Differentiation Section -->
+{{ $content = $pagecontent.competitive}} {{if eq $content.visibility true}}
+<section class="bg-beige">
+    <div class="container-col mx-auto py-12">
+        <h2 class="text-center mb-6">{{$content.title}}</h2>
+        <div class="container-markdown max-w-3xl mx-auto px-8">{{$content.content | markdownify}}</div>
+        {{if $content.link_url}}
+        <a href="{{$content.link_url}}" class="button mx-auto mt-6">{{$content.link_text}}</a>
+        {{end}}
+    </div>
+</section>
+{{end}}
+
+<!-- Prepare content for next section -->
+{{ $content = $pagecontent.no_more_passwords}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row container-beige">
+        <div class="grid gap-4 h-fit">
+            <h4>{{$content.subtitle}}</h4>
+            <h2>{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+        <div><img src="{{$content.image}}" alt="{{$content.imageAltText}}" /></div>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.in_control}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row">
+        <img src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        <div class="grid gap-4 h-fit">
+            <h4>{{$content.subtitle}}</h4>
+            <h2>{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.signing_documents}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row container-beige">
+        <div class="grid gap-4 h-fit my-auto">
+            <h4>{{$content.subtitle}}</h4>
+            <h2>{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+        <img src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.voting}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-row">
+        <img src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        <div class="grid gap-4 h-fit">
+            <h4>{{$content.subtitle}}</h4>
+            <h2>{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.how_yivi_works}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue">
+    <div class="container-col">
+        <div class="grid gap-16 px-8">
+            <h2 class="text-5xl text-black mx-auto">{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+        <a href="{{$content.video_url}}" target="_blank" class="relative">
+            <div class="w-full h-full absolute flex justify-center items-center">
+                <img src="/icons/play-button.svg" alt="play button" class="h-32">
+                <div class="absolute bg-black opacity-0 hover:opacity-15 w-full h-full"></div>
+            </div>
+            <img class="max-h-fit" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        </a>
+        <a href="{{ relLangURL "how_yivi_works"}}" class="button mx-auto mt-12">{{i18n "about-works"}}</a>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.privacy_and_security}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="container-col">
+        <div class="grid gap-8 px-8 text-center py-2">
+            <h2 class="text-5xl text-black mx-auto">{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+        <a href="{{ relLangURL "privacy_and_security"}}" class="button mx-auto">{{i18n "about-privacy"}}</a>
+    </div>
+</section>
+{{end}} {{ $content = $pagecontent.partners}} {{if eq $content.visibility true}}
+<section>
+    <div class="container-col">
+        <div class="grid gap-8 px-8 text-center py-2">
+            <h2 class="text-5xl text-black mx-auto">{{$content.title}}</h2>
+        </div>
+        <div class="flex flex-row gap-8 justify-center overflow-x-auto py-8">
+            {{range $content.partner_logo}}
+            <img class="max-w-[125px]" src="{{.image}}" alt="{{.imageAltText}}" />
+            {{end}}
+        </div>
+        <a href="{{ relLangURL "yivi_providers"}}" class="button mx-auto">{{i18n "partners"}}</a>
+    </div>
+</section>
+{{end}}
+
+<!-- Latest blog posts section -->
+<section class="bg-beige-light">
+    <div class="container-col">
+        <div class="grid gap-4 px-8 text-center py-2">
+            <h2 class="text-5xl text-black mx-auto">{{i18n "latest-articles"}}</h2>
+            <p class="text-gray-700 max-w-2xl mx-auto">{{i18n "latest-articles-description"}}</p>
+        </div>
+        <div class="flex flex-row gap-8 px-8 justify-center">
+            {{ range first 3 (where .Site.RegularPages.ByDate.Reverse "Section" "blog") }}
+            <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow flex-1 max-w-sm">
+                {{ $href := .Permalink }}{{ if .Params.external_url }}{{ $href = .Params.external_url }}{{ end }}
+                <a href="{{ $href }}" class="block h-full"{{ if .Params.external_url }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                    {{ if .Params.featured_image }}
+                    <img src="{{ .Params.featured_image }}" alt="{{ .Title }}" class="w-full h-48 object-cover hover:opacity-90 transition-opacity">
+                    {{ end }}
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 hover:text-blue-600 transition-colors">{{ .Title }}</h3>
+                        <div class="text-gray-600 text-sm mb-4">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                        </div>
+                        {{ if .Params.description }}
+                        <p class="text-gray-700 text-sm">{{ .Params.description | truncate 120 }}</p>
+                        {{ end }}
+                    </div>
+                </a>
+            </article>
+            {{ end }}
+        </div>
+        <a href="{{ relLangURL "blog" }}" class="button mx-auto mt-8">{{i18n "view-knowledge-base"}}</a>
+    </div>
+</section>
+
+{{ $content = $pagecontent.trusted_organisation}} {{if eq $content.visibility true}}
+<section class="bg-beige-light">
+    <div class="container-col items-center">
+        <img class="max-w-[125px]" src="{{$content.logo}}" alt="{{$content.imageAltText}}" />
+        <div class="grid gap-16 px-8 text-center py-2">
+            <h2 class="text-5xl text-black mx-auto">{{$content.title}}</h2>
+            <p>{{$content.content | markdownify}}</p>
+        </div>
+    </div>
+    {{end}}
+</section>
+
+{{ $content = $pagecontent.take_back_control}} {{if eq $content.visibility true}}
+<section class="bg-yivi-blue" id="download">
+    <div class="container-row gap-8 px-8 md:pr-0 md:mr-0 2xl:pl-40 max-w-full">
+        <div class="flex flex-col gap-4 justify-center">
+            <h2 class="mb-4 text-5xl text-black">{{$content.title}}</h2>
+            <h3>{{$content.subtitle}}</h3>
+            <div class="container-markdown">{{$content.content | markdownify}}</div>
+            {{partial "appstores.html" .}}
+        </div>
+        <img class="rounded-md md:rounded-r-none min-h-[500px] h-fit" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+    </div>
+</section>
+{{end}} {{ end }}
