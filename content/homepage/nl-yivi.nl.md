@@ -69,7 +69,7 @@ sections:
     video_url: https://www.youtube.com/watch?v=Fzcc6cEFp8w
   back_in_charge:
     title: Digitale Autonomie voor iedereen
-    subtitle: Jouw identiteit in Nederlandse handen
+    subtitle: Jouw digitale identiteit in één app
     content: >-
       In een wereld waarin digitale identiteit steeds belangrijker wordt, is het cruciaal dat je kunt vertrouwen op oplossingen die jouw belangen voorop stellen. Yivi is gebouwd vanuit de overtuiging dat digitale autonomie een fundamenteel recht is.
 
