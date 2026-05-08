@@ -1,0 +1,2916 @@
+local_backend: true
+backend:
+  name: gitlab
+  branch: main # Not the public branch
+  repo: ilab/yivi-website
+  auth_type: pkce
+  app_id: 48f814b034d52278810640f88a9df7c05538ead6a8c45d07cabd443e0d27e6a7
+  api_root: https://gitlab.science.ru.nl/api/v4
+  base_url: https://gitlab.science.ru.nl
+  auth_endpoint: oauth/authorize
+
+# This line should *not* be indented
+media_folder: "static/img" # Media files will be stored in the repo under static/img
+public_folder: /img
+
+i18n:
+  structure: multiple_files
+  locales: [nl, en]
+  default_locale: nl
+
+collections:
+  # ####################### #
+  #                         #
+  #       SINGLE PAGES      #
+  #                         #
+  # ####################### #
+  #           HOME          #
+  # ####################### #
+  - label: "Home page"
+    name: "index"
+    folder: "content/homepage"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "index",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Homepage Sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Back in charge"
+            name: back_in_charge
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Yivi benefits"
+            name: yivi_benefits
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  i18n: true,
+                  hint: "This section also exists on the 'How Yivi works' page. Please keep them both updated.",
+                }
+              - label: "Benefits"
+                name: "benefits"
+                widget: "list"
+                i18n: true
+                fields:
+                  - label: Benefit
+                    name: benefit
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: Benefit title,
+                          name: title,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Benefit description,
+                          name: description,
+                          widget: string,
+                          i18n: true,
+                        }
+              - {
+                  label: "Summary",
+                  name: "summary",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "No more passwords"
+            name: no_more_passwords
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "In control"
+            name: in_control
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Signing documents"
+            name: signing_documents
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Voting"
+            name: voting
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "How Yivi works"
+            name: how_yivi_works
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+              - label: "Video URL"
+                name: "video_url"
+                widget: "string"
+                i18n: true
+          - label: "Privacy and security"
+            name: privacy_and_security
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Partners"
+            name: partners
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: "Partner Logo's"
+                name: "partner_logo"
+                widget: "list"
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    required: false
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+          - label: "Trusted organisation"
+            name: trusted_organisation
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - label: "Trusted logo"
+                name: "logo"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Take back control"
+            name: take_back_control
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  i18n: true,
+                  hint: "This section exists on the following pages: Home, How Yivi works, Privacy and security. Please keep them all updated.",
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+
+  # ####################### #
+  #      HOW YIVI WORKS     #
+  # ####################### #
+  - label: "How Yivi works"
+    name: "how_yivi_works"
+    folder: "content/how_yivi_works"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "how_yivi_works",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "How Yivi works sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "How Yivi works"
+            name: how_yivi_works
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Set up"
+            name: setup
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                i18n: true
+                fields:
+                  - label: "Step"
+                    name: step
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: Title,
+                          name: title,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Description,
+                          name: description,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - label: "Image"
+                        name: "image"
+                        widget: "image"
+                        i18n: true
+                      - {
+                          label: "Image alt text",
+                          name: "imageAltText",
+                          widget: "string",
+                          i18n: true,
+                        }
+          - label: "Add your data"
+            name: add_your_data
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Everyday uses"
+            name: everyday_uses
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: "Login mobile"
+                name: login_mobile
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "Login laptop"
+                name: login_laptop
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+          - label: "Yivi benefits"
+            name: yivi_benefits
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  i18n: true,
+                  hint: "This section also exists on the 'home' page. Please keep them both updated.",
+                }
+              - label: "Benefits"
+                name: "benefits"
+                widget: "list"
+                i18n: true
+                fields:
+                  - label: Benefit
+                    name: benefit
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: Benefit title,
+                          name: title,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Benefit description,
+                          name: description,
+                          widget: string,
+                          i18n: true,
+                        }
+              - {
+                  label: "Summary",
+                  name: "summary",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Take back control"
+            name: take_back_control
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  i18n: true,
+                  hint: "This section exists on the following pages: Home, How Yivi works, Privacy and security. Please keep them all updated.",
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+
+  # ####################### #
+  #   PRIVACY AND SECURITY  #
+  # ####################### #
+  - label: "Privacy and security"
+    name: "privacy_and_security"
+    folder: "content/privacy_and_security"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "privacy_and_security",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Privacy and security sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Privacy and security"
+            name: privacy_and_security
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Complete control"
+            name: complete_control
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Only share what's absolutely necessary"
+            name: only_share_necessary
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Yivi is free"
+            name: yivi_is_free
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Developed by"
+            name: developed_by
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Take back control"
+            name: take_back_control
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - {
+                  label: "Title",
+                  name: "title",
+                  widget: "string",
+                  i18n: true,
+                  hint: "This section exists on the following pages: Home, How Yivi works, Privacy and security. Please keep them all updated.",
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+
+  # ####################### #
+  #   STORING AND SHARING   #
+  # ####################### #
+  - label: "Storing and sharing information"
+    name: "storing_and_sharing"
+    folder: "content/storing_and_sharing"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "storing_and_sharing",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Storing and sharing sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Personal Data"
+            name: personal_data
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Overview storing and sharing"
+            name: overview_storing_and_sharing
+            widget: object
+            i18n: true
+            required: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: Description,
+                  name: description,
+                  widget: string,
+                  i18n: true,
+                }
+              - label: "Personal datas"
+                name: personal_datas
+                widget: list
+                i18n: true
+                fields:
+                  - label: "Data"
+                    name: data
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: Title,
+                          name: title,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Description,
+                          name: description,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Label,
+                          name: label,
+                          widget: string,
+                          i18n: true,
+                        }
+                      - {
+                          label: Label website link,
+                          name: label_website_link,
+                          i18n: true,
+                        }
+                      - label: "Logo"
+                        name: "image"
+                        widget: "image"
+                        i18n: true
+                        required: false
+                        media_library:
+                          config:
+                            max_file_size: 512000 # in bytes, only for default media library
+                      - {
+                          label: "Image alt text",
+                          name: "imageAltText",
+                          widget: "string",
+                          i18n: true,
+                          required: false,
+                        }
+                      - label: More information link
+                        name: more_information_link
+                        widget: select
+                        i18n: true
+                        options:
+                          - {
+                              label: "Municipality",
+                              value: "/more_information_on_data_retrieval_municipality",
+                            }
+                          - {
+                              label: "iDIN",
+                              value: "/more_information_on_data_retrieval_idin",
+                            }
+                          - {
+                              label: "E-mail address",
+                              value: "/more_information_on_data_retrieval_email_address",
+                            }
+                          - {
+                              label: "Mobile phone number",
+                              value: "/more_information_on_data_retrieval_mobile_phone_number",
+                            }
+                          - {
+                              label: "AGB code",
+                              value: "/more_information_on_data_retrieval_agb_code",
+                            }
+                          - {
+                              label: "iDeal",
+                              value: "/more_information_on_data_retrieval_ideal",
+                            }
+                          - {
+                              label: "Dutch Education",
+                              value: "/more_information_on_data_retrieval_dutch_education",
+                            }
+                          - {
+                              label: "International education",
+                              value: "/more_information_on_data_retrieval_international_education",
+                            }
+                          - {
+                              label: "LinkedIn",
+                              value: "/more_information_on_data_retrieval_linkedin",
+                            }
+                          - {
+                              label: "Chamber of Commerce register",
+                              value: "/more_information_on_data_retrieval_chamber_of_commerce_register",
+                            }
+
+  # ################## #
+  #   MY YIVI ACCOUNT  #
+  # ################## #
+  - label: "My Yivi account"
+    name: "my_yivi_account"
+    folder: "content/my_yivi_account"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "my_yivi_account",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "My Yivi account sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "My Yivi"
+            name: my_yivi
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Privacy and security"
+            name: privacy_and_security
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Change or block account"
+            name: change_or_block
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: List
+                name: list
+                widget: list
+                i18n: true
+                fields:
+                  - label: "Item"
+                    name: item
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: "Title",
+                          name: "title",
+                          widget: "string",
+                          i18n: true,
+                        }
+                      - {
+                          label: "Content",
+                          name: "content",
+                          widget: "markdown",
+                          i18n: true,
+                          minimal: true,
+                        }
+
+  # ################# #
+  #   YIVI PROVIDERS  #
+  # ################# #
+  - label: "Yivi providers"
+    name: "yivi_providers"
+    folder: "content/yivi_providers"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "yivi_providers",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Yivi providers sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Overview Yivi providers"
+            name: overview_yivi_providers
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: List of providers
+                name: list_of_providers
+                widget: list
+                i18n: true
+                fields:
+                  - label: Provider
+                    name: provider
+                    widget: object
+                    i18n: true
+                    fields:
+                      - label: Category
+                        name: category
+                        widget: select
+                        i18n: true
+                        options:
+                          [
+                            "Municipalities",
+                            "Healtcare",
+                            "Mobility",
+                            "Education",
+                            "Insurances",
+                            "Digital signing",
+                            "E-mail & file sharing",
+                            "Business",
+                          ]
+                      - {
+                          label: "Content",
+                          name: "content",
+                          widget: "markdown",
+                          i18n: true,
+                          minimal: true,
+                        }
+                      - label: "Logo"
+                        name: "image"
+                        widget: "image"
+                        i18n: true
+                        media_library:
+                          config:
+                            max_file_size: 512000 # in bytes, only for default media library
+                      - {
+                          label: "Image alt text",
+                          name: "imageAltText",
+                          widget: "string",
+                          i18n: true,
+                        }
+
+  # ####################### #
+  #        ABOUT YIVI       #
+  # ####################### #
+  - label: "About Yivi"
+    name: "about_yivi"
+    folder: "content/about_yivi"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "about_yivi",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "About Yivi sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "About"
+            name: about
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Development"
+            name: development
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Mission"
+            name: mission
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Organization"
+            name: organization
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+  # ####################### #
+  #     YIVI ECOSYSTEM      #
+  # ####################### #
+  - label: "Yivi ecosystem"
+    name: "yivi_ecosystem"
+    folder: "content/yivi_ecosystem"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "yivi_ecosystem",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Ecosystem sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Ecosystem about"
+            name: ecosystem_about
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Ecosystem illustrated"
+            name: ecosystem_illustrated
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Digital identity walllet"
+            name: wallet
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Issuers"
+            name: issuers
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Verifiers"
+            name: verifiers
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Subtitle",
+                  name: "subtitle",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+
+  # ####################### #
+  #        Developers       #
+  # ####################### #
+  - label: "For Developers"
+    name: "for_developers"
+    folder: "content/for_developers"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "for_developers",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Developers sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Explanation"
+            name: explanation
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "How Yivi works"
+            name: how_yivi_works
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Role of parties"
+            name: role_of_parties
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - {
+                  label: "Issuer title",
+                  name: "title_issuer",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Issuer subtitle",
+                  name: "subtitle_issuer",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Issuer Content",
+                  name: "content_issuer",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Issuer Image"
+                name: "image_issuer"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText_Issuer",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Verifier title",
+                  name: "title_verifier",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Verifier subtitle",
+                  name: "subtitle_verifier",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Verifier Content",
+                  name: "content_verifier",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Verifier Image"
+                name: "image_verifier"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText_verifier",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Wiki"
+            name: wiki
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - label: List of DevLinks
+                name: list_of_links
+                widget: list
+                i18n: true
+                fields:
+                  - label: DevLink
+                    name: devlink
+                    widget: object
+                    i18n: true
+                    fields:
+                      - {
+                          label: "Title",
+                          name: "title",
+                          widget: "string",
+                          i18n: true,
+                        }
+                      - {
+                          label: "Subtitle",
+                          name: "subtitle",
+                          widget: "string",
+                          i18n: true,
+                        }
+                      - {
+                          label: "Content",
+                          name: "content",
+                          widget: "markdown",
+                          i18n: true,
+                          minimal: true,
+                        }
+                      - label: "Image"
+                        name: "image"
+                        widget: "image"
+                        i18n: true
+                        media_library:
+                          config:
+                            max_file_size: 512000 # in bytes, only for default media library
+                      - {
+                          label: "Image alt text",
+                          name: "imageAltText",
+                          widget: "string",
+                          i18n: true,
+                        }
+                      - {
+                          label: "Link text",
+                          name: "link_text",
+                          widget: "string",
+                          i18n: true,
+                        }
+                      - {
+                          label: "Link",
+                          name: "link",
+                          widget: "string",
+                          i18n: true,
+                        }
+
+  # ####################### #
+  #           FAQ           #
+  # ####################### #
+  - label: "FAQ"
+    name: "faq"
+    folder: "content/faq"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "faq",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: List of Questions and Answers
+        name: list_of_QA
+        widget: list
+        i18n: true
+        fields:
+          - label: QA
+            name: qa
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Question",
+                  name: "question",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Answer",
+                  name: "answer",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+  # ####################### #
+  #   TERMS AND CONDITIONS  #
+  # ####################### #
+  - label: "Terms and conditions"
+    name: "terms_and_conditions"
+    folder: "content/terms_and_conditions"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "terms_and_conditions",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - { label: "Text", name: "text", widget: "string", i18n: true }
+      - { label: "Version", name: "version", widget: "string", i18n: true }
+      - label: "Sections"
+        name: sections
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Condition"
+            name: condition
+            widget: object
+            i18n: true
+            fields:
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+  # ####################### #
+  #   TERMS AND CONDITIONS  #
+  # ####################### #
+  - label: "Terms and conditions"
+    name: "terms_and_conditions_v3"
+    folder: "content/terms_and_conditions_v3"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "terms_and_conditions_v3",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - { label: "Text", name: "text", widget: "string", i18n: true }
+      - { label: "Version", name: "version", widget: "string", i18n: true }
+      - label: "Sections"
+        name: sections
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Condition"
+            name: condition
+            widget: object
+            i18n: true
+            fields:
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+
+  # ####################### #
+  #       TERMS OF USE      #
+  # ####################### #
+  - label: "Terms of use"
+    name: "terms_of_use"
+    folder: "content/terms_of_use"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "terms_of_use",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - { label: "Subtitle", name: "subtitle", widget: "string", i18n: true }
+      - { label: "Title one", name: "title_one", widget: "string", i18n: true }
+      - {
+          label: "Content one",
+          name: "content_one",
+          widget: "markdown",
+          i18n: true,
+          minimal: true,
+        }
+      - { label: "Title two", name: "title_two", widget: "string", i18n: true }
+      - {
+          label: "Content two",
+          name: "content_two",
+          widget: "markdown",
+          i18n: true,
+          minimal: true,
+        }
+
+  # ####################### #
+  #         PRIVACY         #
+  # ####################### #
+  - label: "Privacy"
+    name: "privacy"
+    folder: "content/privacy"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "privacy",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - { label: "Text", name: "text", widget: "string", i18n: true }
+      - label: "Sections"
+        name: sections
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Section"
+            name: section
+            widget: object
+            i18n: true
+            fields:
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+  # ####################### #
+  #         COOKIES         #
+  # ####################### #
+  - label: "Cookies"
+    name: "cookies"
+    folder: "content/cookies"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "cookies",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - { label: "Text", name: "text", widget: "string", i18n: true }
+      - label: "Cookies"
+        name: cookies
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Cookie"
+            name: cookie
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Cookie name",
+                  name: "name",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Cookie purpose",
+                  name: "purpose",
+                  widget: "string",
+                  i18n: true,
+                }
+              - {
+                  label: "Cookie lifespan",
+                  name: "lifespan",
+                  widget: "string",
+                  i18n: true,
+                }
+      - {
+          label: "Refuse cookie title",
+          name: "refuse_title",
+          widget: "string",
+          i18n: true,
+        }
+      - {
+          label: "Refuse cookie content",
+          name: "refuse_content",
+          widget: "markdown",
+          i18n: true,
+          minimal: true,
+        }
+
+  # ####################### #
+  #         MEETINGS        #
+  # ####################### #
+  - label: "Meetings"
+    name: "meetings"
+    folder: "content/meetings"
+    create: false
+    slug: "{{title}}"
+    preview: false
+    i18n: true
+    fields:
+      - label: "Page Layout"
+        name: "layout"
+        widget: "hidden"
+        default: "meetings"
+        i18n: true
+      - label: "Site title"
+        name: "title"
+        widget: "string"
+        i18n: true
+      - label: "Page description"
+        name: "description"
+        widget: "markdown"
+        i18n: true
+        minimal: true
+      - label: "List of Meetings"
+        name: meetingsList
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Meeting title"
+            name: "title"
+            widget: "string"
+            i18n: true
+          - label: "Meeting description"
+            name: "description"
+            widget: "markdown"
+            minimal: true
+            required: false
+            i18n: true
+          - label: "Program"
+            name: program
+            widget: "list"
+            i18n: true
+            fields:
+              - label: Program content
+                name: content
+                widget: "markdown"
+                minimal: true
+                i18n: true
+              - label: Files
+                name: files
+                widget: "list"
+                required: false
+                i18n: true
+                fields:
+                  - label: Program File
+                    name: file
+                    widget: file
+                    required: false
+                    i18n: true
+                  - label: File name
+                    name: filename
+                    widget: "string"
+                    required: false
+                    default: "slides"
+                    i18n: true
+
+  # ####################### #
+  #     MORE ABOUT YIVI     #
+  # ####################### #
+  - label: "More about Yivi"
+    name: "more_about_yivi"
+    folder: "content/more_about_yivi"
+    create: false
+    slug: "{{title}}"
+    preview: false
+    i18n: true
+    fields:
+      - label: "Page Layout"
+        name: "layout"
+        widget: "hidden"
+        default: "more_about_yivi"
+        i18n: true
+      - label: "Site title"
+        name: "title"
+        widget: "string"
+        i18n: true
+      - label: "Page description"
+        name: "description"
+        widget: "markdown"
+        i18n: true
+        minimal: true
+      - label: "List of Information"
+        name: informationList
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            i18n: true
+          - label: "Content body"
+            name: "content"
+            widget: "markdown"
+            minimal: true
+            required: false
+            i18n: true
+            media_library:
+              config:
+                max_file_size: 512000 # in bytes, only for default media library
+
+  - label: "eIDAS 2.0"
+    name: "eIDAS 2.0"
+    folder: "content/eidas2"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "eidas2",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "eidas2 sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "eidas2"
+            name: eidas2
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Future Proof"
+            name: future_proof
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                i18n: true
+                media_library:
+                  config:
+                    max_file_size: 512000 # in bytes, only for default media library
+              - {
+                  label: "Image alt text",
+                  name: "imageAltText",
+                  widget: "string",
+                  i18n: true,
+                }
+          - label: "Only share what's absolutely necessary"
+            name: crypto_agility
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Intro",
+                  name: "intro",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - {
+                  label: "Protocols",
+                  name: "protocols",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - {
+                  label: "Schemes",
+                  name: "schemes",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+              - {
+                  label: "Formats",
+                  name: "formats",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+
+  # ####################### #
+  #      Products     #
+  # ####################### #
+  - label: "Products"
+    name: "products"
+    folder: "content/products"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "products",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Product sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Products"
+            name: products
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Productlist"
+            name: productlist
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: "PostGuard"
+                name: postguard
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Keyfeatures",
+                      name: "keyfeatures",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "notes",
+                      name: "notes",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }  
+              - label: "Pubhubs"
+                name: pubhubs
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Keyfeatures",
+                      name: "keyfeatures",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "ageverification"
+                name: ageverification
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Keyfeatures",
+                      name: "keyfeatures",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "signing"
+                name: signing
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Keyfeatures",
+                      name: "keyfeatures",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+
+  # ####################### #
+  #      Industries     #
+  # ####################### #
+
+  - label: "Industries"
+    name: "industries"
+    folder: "content/industries"
+    i18n: true
+    create: false
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - {
+          label: "Page Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "industries",
+          i18n: true,
+        }
+      - { label: "Site title", name: "title", widget: "string", i18n: true }
+      - label: "Industries sections"
+        name: sections
+        widget: "object"
+        i18n: true
+        fields:
+          - label: "Industries"
+            name: industries
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - {
+                  label: "Content",
+                  name: "content",
+                  widget: "markdown",
+                  i18n: true,
+                  minimal: true,
+                }
+          - label: "Industrylist"
+            name: industrylist
+            widget: object
+            i18n: true
+            fields:
+              - {
+                  label: "Show on website",
+                  name: visibility,
+                  widget: boolean,
+                  default: true,
+                  i18n: true,
+                }
+              - { label: "Title", name: "title", widget: "string", i18n: true }
+              - label: "Energy"
+                name: energy
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Usecases",
+                      name: "usecases",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "Industries"
+                name: industries
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Usecases",
+                      name: "usecases",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "Government"
+                name: government
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Usecases",
+                      name: "usecases",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+              - label: "Health"
+                name: health
+                widget: object
+                i18n: true
+                fields:
+                  - label: "Image"
+                    name: "image"
+                    widget: "image"
+                    i18n: true
+                    media_library:
+                      config:
+                        max_file_size: 512000 # in bytes, only for default media library
+                  - {
+                      label: "Image alt text",
+                      name: "imageAltText",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Title",
+                      name: "title",
+                      widget: "string",
+                      i18n: true,
+                    }
+                  - {
+                      label: "Content",
+                      name: "content",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+                  - {
+                      label: "Usecases",
+                      name: "usecases",
+                      widget: "markdown",
+                      i18n: true,
+                      minimal: true,
+                    }
+
+
+  # ####################### #
+  #         Contact         #
+  # ####################### #
+  - label: "contact"
+    name: "contact"
+    folder: "content/contact"
+    i18n: true
+    create: true
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - label: "Page Layout"
+        name: "layout"
+        widget: "hidden"
+        default: "ex_ample"
+        i18n: true
+      - label: "Site title"
+        name: "title"
+        widget: "string"
+        i18n: true
+      - label: "Example sections"
+        name: sections
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Example"
+            name: ex_ample
+            widget: object
+            i18n: true
+            fields:
+              - label: "Show on website"
+                name: visibility
+                widget: boolean
+                default: true
+                i18n: true
+
+              - label: "Title"
+                name: "title"
+                widget: "string"
+                i18n: true
+
+              - label: "Content"
+                name: "content"
+                widget: "markdown"
+                i18n: true
+                minimal: true
+
+  # ####################### #
+  #         EXAMPLE         #
+  # ####################### #
+  - label: "Example"
+    name: "ex_ample"
+    folder: "content/ex_ample"
+    i18n: true
+    create: true
+    slug: "{{title}}"
+    preview: false
+    fields:
+      - label: "Page Layout"
+        name: "layout"
+        widget: "hidden"
+        default: "ex_ample"
+        i18n: true
+      - label: "Site title"
+        name: "title"
+        widget: "string"
+        i18n: true
+      - label: "Example sections"
+        name: sections
+        widget: "list"
+        i18n: true
+        fields:
+          - label: "Example"
+            name: ex_ample
+            widget: object
+            i18n: true
+            fields:
+              - label: "Show on website"
+                name: visibility
+                widget: boolean
+                default: true
+                i18n: true
+
+              - label: "Title"
+                name: "title"
+                widget: "string"
+                i18n: true
+
+              - label: "Content"
+                name: "content"
+                widget: "markdown"
+                i18n: true
+                minimal: true

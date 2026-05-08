@@ -1,0 +1,164 @@
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title Tag -->
+    <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }} - {{ if eq .Lang "nl" }}Jouw digitale identiteit in één app{{ else }}Your digital identity in one app{{ end }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}{{ end }}</title>
+
+    <!-- Meta Description -->
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ else }}{{ if eq .Lang "nl" }}Yivi is de privacyvriendelijke ID-app waarmee je veilig inlogt, gegevens deelt en bewijst wie je bent. Wachtwoordloos, veilig en altijd in controle. All You. All yours.{{ else }}Yivi is the privacy-friendly ID app for secure login, data sharing and identity verification. Passwordless, secure and always in control. All You. All yours.{{ end }}{{ end }}{{ end }}" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ .Permalink }}" />
+
+    <!-- Hreflang Tags for Multilingual -->
+    {{ if .IsTranslated }}
+    {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
+    {{ end }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+    {{ end }}
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} - {{ if eq .Lang "nl" }}Jouw digitale identiteit in één app{{ else }}Your digital identity in one app{{ end }}{{ else }}{{ .Title }}{{ end }}" />
+    <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ else }}{{ if eq .Lang "nl" }}Yivi is de privacyvriendelijke ID-app waarmee je veilig inlogt, gegevens deelt en bewijst wie je bent. Wachtwoordloos, veilig en altijd in controle.{{ else }}Yivi is the privacy-friendly ID app for secure login, data sharing and identity verification. Passwordless, secure and always in control.{{ end }}{{ end }}{{ end }}" />
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    {{ with .Params.featured_image }}
+    <meta property="og:image" content="{{ . | absURL }}" />
+    {{ else }}
+    <meta property="og:image" content="{{ "/img/yivi-socials-default.png" | absURL }}" />
+    {{ end }}
+    <meta property="og:locale" content="{{ if eq .Lang "nl" }}nl_NL{{ else }}en_US{{ end }}" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} - {{ if eq .Lang "nl" }}Jouw digitale identiteit in één app{{ else }}Your digital identity in one app{{ end }}{{ else }}{{ .Title }}{{ end }}" />
+    <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ else }}{{ if eq .Lang "nl" }}Yivi is de privacyvriendelijke ID-app waarmee je veilig inlogt, gegevens deelt en bewijst wie je bent.{{ else }}Yivi is the privacy-friendly ID app for secure login, data sharing and identity verification.{{ end }}{{ end }}{{ end }}" />
+    {{ with .Params.featured_image }}
+    <meta name="twitter:image" content="{{ . | absURL }}" />
+    {{ else }}
+    <meta name="twitter:image" content="{{ "/img/yivi-socials-default.png" | absURL }}" />
+    {{ end }}
+
+    <!-- Additional Article Meta (for blog posts) -->
+    {{ if and (eq .Type "blog") (not .IsPage) }}
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+    {{ with .Lastmod }}
+    <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />
+    {{ end }}
+    {{ with .Params.author }}
+    <meta property="article:author" content="{{ . }}" />
+    {{ end }}
+    {{ range .Params.tags }}
+    <meta property="article:tag" content="{{ . }}" />
+    {{ end }}
+    {{ end }}
+
+    <!-- Robots Meta -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Stylesheets and Scripts -->
+    <!-- resources.Get "style.css" will fetch the style.css file.
+        It will not work if you mention the exact location like "./assets/style.css".-->
+    {{- $style := resources.Get "style.css" -}}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
+    <script type="text/javascript" src="/js/main.js" defer></script>
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "{{ .Site.BaseURL }}#organization",
+          "name": "Yivi",
+          "alternateName": ["Yivi B.V.", "IRMA"],
+          "url": "{{ .Site.BaseURL }}",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "{{ "/icons/yivi-logo.svg" | absURL }}",
+            "width": 70,
+            "height": 70
+          },
+          "image": "{{ "/img/yivi-socials-default.png" | absURL }}",
+          "description": "{{ if eq .Lang "nl" }}Yivi is de privacyvriendelijke ID-app waarmee je veilig inlogt, gegevens deelt en bewijst wie je bent.{{ else }}Yivi is the privacy-friendly ID app for secure login, data sharing and identity verification.{{ end }}",
+          "foundingDate": "2019",
+          "sameAs": [
+            "https://privacybydesign.foundation/",
+            "https://github.com/privacybydesign"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "support@yivi.app",
+            "url": "{{ "/contact/" | absLangURL }}"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{ .Site.BaseURL }}#website",
+          "name": "Yivi",
+          "url": "{{ .Site.BaseURL }}",
+          "publisher": {
+            "@id": "{{ .Site.BaseURL }}#organization"
+          },
+          "inLanguage": ["nl-NL", "en-US"]
+        }
+        {{ if .IsHome }},
+        {
+          "@type": "SoftwareApplication",
+          "@id": "{{ .Site.BaseURL }}#app",
+          "name": "Yivi",
+          "alternateName": "IRMA",
+          "description": "{{ if eq .Lang "nl" }}Yivi is de privacyvriendelijke ID-app waarmee je veilig inlogt, gegevens deelt en bewijst wie je bent.{{ else }}Yivi is the privacy-friendly ID app for secure login, data sharing and identity verification.{{ end }}",
+          "applicationCategory": "SecurityApplication",
+          "operatingSystem": ["iOS", "Android"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          "downloadUrl": [
+            "https://apps.apple.com/nl/app/irma-authenticatie/id1294092994",
+            "https://play.google.com/store/apps/details?id=org.irmacard.cardemu",
+            "https://f-droid.org/en/packages/org.irmacard.cardemu/"
+          ],
+          "author": {
+            "@id": "{{ .Site.BaseURL }}#organization"
+          },
+          "screenshot": "{{ "/img/yivi-socials-default.png" | absURL }}"
+        }
+        {{ end }}
+        {{ if and (eq .Type "blog") .IsPage }},
+        {
+          "@type": "BlogPosting",
+          "headline": "{{ .Title }}",
+          "description": "{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}",
+          "image": "{{ with .Params.featured_image }}{{ . | absURL }}{{ else }}{{ "/img/yivi-socials-default.png" | absURL }}{{ end }}",
+          "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+          "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+          "author": {
+            "@type": "Person",
+            "name": "{{ with .Params.author }}{{ . }}{{ else }}Yivi Team{{ end }}"
+          },
+          "publisher": {
+            "@id": "{{ .Site.BaseURL }}#organization"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "{{ .Permalink }}"
+          },
+          "inLanguage": "{{ .Lang }}"
+        }
+        {{ end }}
+      ]
+    }
+    </script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "11f0652ffac0460c9653d9e5c9ae1cdd"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+</head>

@@ -1,0 +1,133 @@
+how-yivi-works='Hoe Yivi werkt'
+
+privacy-and-security='Privacy en veiligheid'
+account='Mijn Yivi'
+
+about-works='Meer over hoe Yivi werkt'
+about-privacy='Meer over privacy en veiligheid'
+partners='Bekijk alle aanbieders'
+download='Download de Yivi-app'
+add-data='Plaats je gegevens in de app'
+providers='Check the Yivi providers'
+Login='Login op Mijn Yivi'
+what-to-store='Wat kan ik opslaan en delen?'
+where-to-use='Waar gebruik ik Yivi?'
+faq='Veelgestelde vragen'
+ecosystem='Yivi landschap'
+developers='Yivi voor ontwikkelaars'
+close='Sluit'
+terms-and-conditions='Algemene voorwaarden'
+terms-of-use='Gebruiksvoorwaarden'
+privacy='Privacy'
+cookies='Cookies'
+which-cookies='Welke cookies gebruikt Yivi?'
+under-construction='Onder constructie'
+404-not-exist='Deze pagina bestaat niet.'
+404-old-link='Wellicht heb je het adress verkeerd ingetoetst of je hebt een oude link gebruikt.'
+back-to-home='terug naar de homepagina'
+to-top='Naar boven'
+vacancies='Vacatures'
+
+products="Diensten"
+industries="Sectoren"
+open-source="Open source"
+eidas2="eIDAS 2.0"
+international-identity="Internationale digitale identiteit"
+try-it-now="Probeer het nu"
+book-a-call="Plan een gesprek"
+getting-started="Probeer het nu"
+organization="Organisatie"
+workat='Werken bij ons'
+knowledge-base="Kennisbank"
+about-yivi='Achtergrond'
+community='Voor de community'
+for-users='Voor gebruikers'
+about-organization="Over Yivi"
+for-organizations="Voor organisaties"
+contact="Contact"
+blog="Blog"
+table-of-contents="Inhoudsopgave"
+back-to-blog="Terug naar Kennisbank"
+latest-articles="Laatste artikelen"
+latest-articles-description="We schrijven over digitale identiteit, privacy en hoe technologie gebruikers in staat stelt om controle te nemen over hun persoonlijke gegevens."
+view-knowledge-base="Bekijk alle artikelen"
+prev-page="Vorige"
+next-page="Volgende"
+page="Pagina"
+
+# New keys for digital autonomy redesign
+digital-autonomy="Digitale Autonomie"
+why-yivi="Waarom Yivi"
+governance="Governance & Vertrouwen"
+dutch-owned="In Nederlandse handen"
+eu-hosted="Gehost in Nederland/EU"
+foundation-protected="Beschermd door stichting"
+no-foreign-investors="Geen buitenlandse investeerders"
+
+# Meetings subscription form
+meetings-subscribe-title="Blijf op de hoogte"
+meetings-subscribe-description="Meld je aan om op de hoogte te blijven van nieuwe Yivi bijeenkomsten en optioneel ook van nieuwe Yivi functies."
+meetings-email="E-mailadres"
+meetings-email-placeholder="jouw@email.nl"
+meetings-name="Naam (optioneel)"
+meetings-name-placeholder="Je naam"
+meetings-list-meetup="Yivi Meetup"
+meetings-list-updates="Updates"
+meetings-list-updates-description="Blijf op de hoogte van nieuwe Yivi functies en blogposts"
+meetings-list-updates-label="Ook op de hoogte blijven van nieuwe Yivi functies en blogposts"
+meetings-subscribe-button="Aanmelden"
+meetings-subscribe-loading="Bezig..."
+meetings-subscribe-success="Bedankt voor je aanmelding!"
+meetings-subscribe-error="Er is iets misgegaan. Probeer het later opnieuw."
+
+# Mega-menu descriptions
+nav-org-desc="Diensten, sectoren en regelgeving voor Yivi in de praktijk."
+nav-users-desc="Alles over de Yivi-app op jouw telefoon."
+nav-why-desc="Missie, governance en open source."
+nav-comm-desc="Meedenken, bouwen, bijdragen."
+products-desc="Producten gebouwd met Yivi."
+industries-desc="Energie, zorg, overheid, verzekeringen."
+eidas2-desc="Yivi als Europese ID-wallet."
+intl-desc="Paspoorten en ID-kaarten van 30+ landen."
+yivi-vs-idin-desc="Feitelijke vergelijking."
+
+# Products page filters
+filter-all="Alles"
+identification="Identificatie"
+communication="Communicatie"
+signing="Ondertekenen"
+verification="Verificatie"
+key-features="Belangrijkste kenmerken"
+learn-more="Meer informatie"
+trust-dutch="In Nederlandse handen"
+trust-dutch-desc="Privacy by Design Foundation"
+trust-nosell="Niet verkoopbaar"
+trust-nosell-desc="Contractueel beschermd"
+trust-hosting="Gehost in NL/EU"
+trust-hosting-desc="Alle servers in Amsterdam"
+trust-opensource="Open source"
+trust-opensource-desc="Apache 2.0 / GPL 3"
+use-cases="Toepassingen"
+sector-energy="Energie"
+sector-insurance="Verzekeringen"
+sector-government="Overheid"
+sector-healthcare="Zorg"
+sectors="Sectoren"
+
+intl-hero-subtitle="Yivi werkt met paspoorten en ID-kaarten van meer dan 30 landen. Ongeëvenaarde privacy én interoperabiliteit: Idemix/IRMA voor zero-knowledge privacy, OpenID4VP/SD-JWT voor brede compatibiliteit met Europese en internationale standaarden."
+intl-cta-title="Staat jouw land er niet bij?"
+intl-cta-body="Geen probleem. Laat het ons weten en we zorgen dat het werkt. Yivi ondersteunt elk land dat de ICAO-standaard volgt — als jouw paspoort voldoet, kunnen we het meestal snel oplossen."
+intl-stat-countries="landen"
+intl-stat-eu="EU-lidstaten"
+intl-stat-docs="documenttypen"
+intl-icao-note="Gebouwd op ICAO Doc 9303 — de internationale standaard voor machine-leesbare reisdocumenten"
+intl-coverage-subtitle="Yivi werkt met paspoorten en ID-kaarten van meer dan 30 landen, waaronder alle EU-lidstaten."
+
+faq-subtitle="Vind snel een antwoord op je vraag over Yivi."
+faq-search-placeholder="Zoek een vraag..."
+faq-no-results="Geen vragen gevonden voor deze zoekopdracht."
+
+# eIDAS 2.0 pagina
+eidas-stat1-label="EU-lidstaten die digitale identiteitswallets uitrollen"
+eidas-stat2-label="Doeljaar voor beschikbaarheid van de EUDI-wallet voor alle EU-burgers"
+eidas-stat3-label="Privacy-by-design — Yivi's kernprincipe, nu en in het EUDI-tijdperk"

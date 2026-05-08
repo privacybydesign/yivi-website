@@ -1,0 +1,294 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/international_digital_identity" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params }}{{ end }}{{ end }}
+{{ $content := $pagecontent }}
+
+<style>
+  /* ── CAROUSEL / STEPS ── */
+  .intl-steps-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+  }
+  @media (max-width: 900px) {
+    .intl-steps-layout { grid-template-columns: 1fr; }
+    .intl-img-panel { order: -1; }
+  }
+  .intl-steps-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .intl-step-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .intl-step-btn:hover:not(.active) { background: #f5f5f5; }
+  .intl-step-btn.active {
+    background: var(--yivi-bg-tertiary, #EAF3F9);
+    border-color: var(--yivi-primary);
+  }
+  .intl-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--yivi-neutral-extra-light);
+    color: var(--yivi-fg-3);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .intl-step-btn.active .intl-step-num {
+    background: var(--yivi-primary);
+    color: #fff;
+  }
+  .intl-step-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--yivi-fg-1);
+    margin: 0 0 3px;
+  }
+  .intl-step-desc {
+    font-size: 0.875rem;
+    color: var(--yivi-fg-3);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .intl-img-panel {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .intl-img-track {
+    position: relative;
+    width: 260px;
+  }
+  /* Spacer sets the container height to the exact image aspect ratio */
+  .intl-img-spacer {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1350 / 2760;
+  }
+  .intl-slide-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .intl-slide-img.active {
+    opacity: 1;
+  }
+
+  /* ── STATS ── */
+  .intl-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  @media (max-width: 640px) {
+    .intl-stats-row { grid-template-columns: 1fr; max-width: 260px; }
+  }
+  .intl-stat {
+    text-align: center;
+    padding: 28px 20px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .intl-stat-num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--yivi-primary);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .intl-stat-label {
+    font-size: 0.85rem;
+    color: var(--yivi-fg-3);
+    margin-top: 6px;
+  }
+
+  /* ── FLAG WALL ── */
+  .intl-flag-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .intl-flag {
+    font-size: 2.4rem;
+    line-height: 1;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .intl-flag:hover { transform: scale(1.25); }
+
+  /* ── FEATURE CARDS ── */
+  .intl-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .intl-feature-grid { grid-template-columns: 1fr; }
+  }
+  .intl-feature-card {
+    background: var(--yivi-bg-tertiary, #EAF3F9);
+    border-radius: 14px;
+    padding: 32px 28px;
+  }
+  .intl-feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--yivi-fg-1);
+  }
+</style>
+
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-organizations"}} · {{i18n "international-identity"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{i18n "intl-hero-subtitle"}}</div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+{{ if $content.how_it_works }}
+<section>
+  <div class="container-col" style="max-width: 1100px;">
+    <h2>{{$content.how_it_works.title}}</h2>
+    <div class="intl-steps-layout">
+      <!-- Step list -->
+      <div class="intl-steps-nav">
+        {{range $i, $step := $content.how_it_works.steps}}
+        <button class="intl-step-btn{{if eq $i 0}} active{{end}}" data-step="{{$i}}" type="button">
+          <span class="intl-step-num">{{add $i 1}}</span>
+          <div>
+            <p class="intl-step-title">{{$step.title}}</p>
+            <p class="intl-step-desc">{{$step.description}}</p>
+          </div>
+        </button>
+        {{end}}
+      </div>
+      <!-- Phone image -->
+      <div class="intl-img-panel">
+        <div class="intl-img-track">
+          <span class="intl-img-spacer"></span>
+          {{range $i, $step := $content.how_it_works.steps}}
+          <img src="{{$step.image}}" alt="{{$step.title}}" class="intl-slide-img{{if eq $i 0}} active{{end}}" />
+          {{end}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- ── COVERAGE ── -->
+{{ if $content.coverage }}
+{{ $total := len $content.coverage.countries }}
+{{ $euCount := 0 }}
+{{ range $content.coverage.countries }}{{ if .eu_member }}{{ $euCount = add $euCount 1 }}{{ end }}{{ end }}
+<section class="bg-beige-light">
+  <div class="container-col" style="max-width: 800px;">
+    <h2>{{$content.coverage.title}}</h2>
+    <p style="text-align:center; color: var(--yivi-fg-3); max-width: 560px; margin: 0 auto;">{{i18n "intl-icao-note"}}</p>
+
+    <!-- Stats -->
+    <div class="intl-stats-row">
+      <div class="intl-stat">
+        <div class="intl-stat-num">{{$total}}+</div>
+        <div class="intl-stat-label">{{i18n "intl-stat-countries"}}</div>
+      </div>
+      <div class="intl-stat">
+        <div class="intl-stat-num">{{$euCount}}</div>
+        <div class="intl-stat-label">{{i18n "intl-stat-eu"}}</div>
+      </div>
+      <div class="intl-stat">
+        <div class="intl-stat-num">2</div>
+        <div class="intl-stat-label">{{i18n "intl-stat-docs"}}</div>
+      </div>
+    </div>
+
+    <!-- Flag mosaic -->
+    <div class="intl-flag-wall">
+      {{range $content.coverage.countries}}
+      <span class="intl-flag" title="{{.name}}">{{.flag}}</span>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- ── FEATURES ── -->
+{{ if $content.additional_info }}
+<section>
+  <div class="container-col" style="max-width: 960px;">
+    <div class="intl-feature-grid">
+      {{range first 2 $content.additional_info}}
+      <div class="intl-feature-card">
+        <h3>{{.title}}</h3>
+        <div class="container-markdown">{{.content | markdownify}}</div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- ── COUNTRY NOT FOUND CTA ── -->
+<section class="bg-yivi-blue">
+  <div class="container-col" style="max-width: 720px; text-align: center;">
+    <h2>{{i18n "intl-cta-title"}}</h2>
+    <p style="color: var(--yivi-fg-2, #484747); max-width: 560px; margin: 0 auto;">{{i18n "intl-cta-body"}}</p>
+    <a href="{{ relLangURL "contact" }}" class="yvi-btn yvi-btn--primary" style="margin-top: 8px; align-self: center;">{{i18n "contact"}}</a>
+  </div>
+</section>
+
+<script>
+(function () {
+  const stepBtns = document.querySelectorAll('.intl-step-btn');
+  const slideImgs = document.querySelectorAll('.intl-slide-img');
+
+  function goToStep(n) {
+    stepBtns.forEach(function (btn, i) { btn.classList.toggle('active', i === n); });
+    slideImgs.forEach(function (img, i) { img.classList.toggle('active', i === n); });
+  }
+
+  stepBtns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { goToStep(i); });
+  });
+})();
+</script>
+
+{{ end }}

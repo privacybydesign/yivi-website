@@ -1,0 +1,6 @@
+# LLMs.txt for Yivi Website
+# This file provides guidance for Large Language Model crawlers.
+User-agent: *
+Allow: /
+Sitemap: https://yivi-website/sitemap.xml
+# Add additional LLM-specific instructions below if needed.

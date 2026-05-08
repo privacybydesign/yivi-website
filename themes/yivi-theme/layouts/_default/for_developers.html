@@ -1,0 +1,166 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/for_developers" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+<style>
+  /* ── PARTY CARDS GRID ── */
+  .party-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  @media (min-width: 768px) {
+    .party-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .party-card {
+    background: var(--yivi-bg-tertiary, #EAF3F9);
+    border-radius: 14px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .party-card img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .party-card-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yivi-primary);
+  }
+  .party-card h3 {
+    margin: 0;
+  }
+
+  /* ── RESOURCE CARDS GRID ── */
+  .resource-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  @media (min-width: 768px) {
+    .resource-cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .resource-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .resource-card img {
+    max-height: 60px;
+    object-fit: contain;
+    align-self: flex-start;
+  }
+  .resource-card-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yivi-primary);
+  }
+  .resource-card h3 {
+    margin: 0;
+  }
+  .resource-card .button {
+    margin-top: auto;
+  }
+</style>
+
+{{ $content := $pagecontent.explanation }}
+{{ if eq $content.visibility true }}
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "community"}} · {{i18n "developers"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{$content.content | markdownify}}</div>
+    <div style="margin-top: 28px;">
+      <a href="https://demos.yivi.app/" target="_blank" class="yvi-btn yvi-btn--primary">{{i18n "try-it-now"}}</a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.how_yivi_works }}
+{{ if eq $content.visibility true }}
+<!-- ── HOW YIVI WORKS ── -->
+<section class="bg-beige-light">
+  <div class="container-row">
+    <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="rounded-lg" style="max-height:460px; object-fit:cover;" />
+    <div class="flex flex-col gap-6 justify-center">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $rp := $pagecontent.role_of_parties }}
+{{ if eq $rp.visibility true }}
+<!-- ── ROLE OF PARTIES ── -->
+<section>
+  <div class="container-col">
+    <h2>{{$rp.title}}</h2>
+    <div class="container-markdown">{{$rp.content | markdownify}}</div>
+    <div class="party-cards-grid">
+      <!-- Issuer card -->
+      <div class="party-card">
+        <img src="{{$rp.image_issuer}}" alt="{{$rp.imageAltText_Issuer}}" />
+        <h3>{{$rp.title_issuer}}</h3>
+        <span class="party-card-badge">{{$rp.subtitle_issuer}}</span>
+        <div class="container-markdown">{{$rp.content_issuer | markdownify}}</div>
+      </div>
+      <!-- Verifier card -->
+      <div class="party-card">
+        <img src="{{$rp.image_verifier}}" alt="{{$rp.imageAltText_verifier}}" />
+        <h3>{{$rp.title_verifier}}</h3>
+        <span class="party-card-badge">{{$rp.subtitle_verifier}}</span>
+        <div class="container-markdown">{{$rp.content_verifier | markdownify}}</div>
+      </div>
+    </div>
+    <div>
+      <a href="{{ relLangURL "yivi_ecosystem" }}" class="button">{{i18n "ecosystem"}}</a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.wiki }}
+{{ if eq $content.visibility true }}
+<!-- ── WIKI / RESOURCES ── -->
+<section class="bg-beige-light">
+  <div class="container-col">
+    <div class="resource-cards-grid">
+      {{ range $content.list_of_links }}
+      <div class="resource-card">
+        <img src="{{.devlink.image}}" alt="{{.devlink.imageAltText}}" />
+        <span class="resource-card-badge">{{.devlink.subtitle}}</span>
+        <h3>{{.devlink.title}}</h3>
+        <div class="container-markdown">{{.devlink.content | markdownify}}</div>
+        <a href="{{.devlink.link}}" target="_blank" class="button">{{.devlink.link_text}}</a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

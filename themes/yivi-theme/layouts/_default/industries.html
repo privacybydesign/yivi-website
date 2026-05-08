@@ -1,0 +1,117 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/industries" }}
+  {{ range first 1 .Pages }}
+    {{ $pagecontent = .Params.sections }}
+  {{ end }}
+{{ end }}
+
+<style>
+  .industry-card-img {
+    width: calc(100% + 56px);
+    margin: -28px -28px 20px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px 20px 0 0;
+    flex-shrink: 0;
+  }
+</style>
+
+{{ $hero := $pagecontent.industries }}
+{{ if eq $hero.visibility true }}
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-organizations"}} · {{i18n "sectors"}}</div>
+    <h1 class="products-title">{{$hero.title}}</h1>
+    <div class="products-lede">{{$hero.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $list := $pagecontent.industrylist }}
+{{ if eq $list.visibility true }}
+<section class="products-filters-section">
+  <div class="products-container">
+
+    <div class="products-filters">
+      <button class="products-filter is-on" data-filter="all">{{i18n "filter-all"}}</button>
+      <button class="products-filter" data-filter="energy">{{i18n "sector-energy"}}</button>
+      <button class="products-filter" data-filter="insurance">{{i18n "sector-insurance"}}</button>
+      <button class="products-filter" data-filter="government">{{i18n "sector-government"}}</button>
+      <button class="products-filter" data-filter="healthcare">{{i18n "sector-healthcare"}}</button>
+    </div>
+
+    <div class="products-grid">
+
+      {{ $p := $list.energy }}
+      <article class="product-card product-card--light" data-cat="energy">
+        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="industry-card-img" />
+        <div class="product-card-head">
+          <span class="product-card-brand">{{$p.title}}</span>
+          <span class="product-card-cat">{{i18n "sector-energy"}}</span>
+        </div>
+        <p class="product-card-desc">{{$p.content}}</p>
+        <div class="product-card-features-label yivi-eyebrow">{{i18n "use-cases"}}</div>
+        <div class="product-card-features">{{$p.usecases | markdownify}}</div>
+      </article>
+
+      {{ $p = $list.insurance }}
+      <article class="product-card product-card--light" data-cat="insurance">
+        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="industry-card-img" />
+        <div class="product-card-head">
+          <span class="product-card-brand">{{$p.title}}</span>
+          <span class="product-card-cat">{{i18n "sector-insurance"}}</span>
+        </div>
+        <p class="product-card-desc">{{$p.content}}</p>
+        <div class="product-card-features-label yivi-eyebrow">{{i18n "use-cases"}}</div>
+        <div class="product-card-features">{{$p.usecases | markdownify}}</div>
+      </article>
+
+      {{ $p = $list.government }}
+      <article class="product-card product-card--light" data-cat="government">
+        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="industry-card-img" />
+        <div class="product-card-head">
+          <span class="product-card-brand">{{$p.title}}</span>
+          <span class="product-card-cat">{{i18n "sector-government"}}</span>
+        </div>
+        <p class="product-card-desc">{{$p.content}}</p>
+        <div class="product-card-features-label yivi-eyebrow">{{i18n "use-cases"}}</div>
+        <div class="product-card-features">{{$p.usecases | markdownify}}</div>
+      </article>
+
+      {{ $p = $list.health }}
+      <article class="product-card product-card--light" data-cat="healthcare">
+        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="industry-card-img" />
+        <div class="product-card-head">
+          <span class="product-card-brand">{{$p.title}}</span>
+          <span class="product-card-cat">{{i18n "sector-healthcare"}}</span>
+        </div>
+        <p class="product-card-desc">{{$p.content}}</p>
+        <div class="product-card-features-label yivi-eyebrow">{{i18n "use-cases"}}</div>
+        <div class="product-card-features">{{$p.usecases | markdownify}}</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.products-filter');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btns.forEach(function (b) { b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      var cat = btn.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(function (card) {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+}());
+</script>
+{{ end }}
+
+{{ end }}
