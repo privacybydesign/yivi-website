@@ -1,0 +1,61 @@
+{{ define "main" }}
+
+<style>
+  .sas-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  @media (max-width: 768px) {
+    .sas-data-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/storing_and_sharing" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{end}}{{end}}
+
+{{ $content := $pagecontent.personal_data }}
+{{if eq $content.visibility true}}
+<section class="products-hero">
+    <div class="products-hero-inner">
+        <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-users"}} · {{i18n "what-to-store"}}</div>
+        <h1 class="products-title">{{$content.title}}</h1>
+        <div class="products-lede">{{$content.content | markdownify}}</div>
+    </div>
+</section>
+{{end}}
+
+{{ $content = $pagecontent.overview_storing_and_sharing }}
+{{if eq $content.visibility true}}
+<section>
+    <div class="container-col">
+        <h2>{{$content.title}}</h2>
+        <p>{{$content.description}}</p>
+
+        <div class="sas-data-grid">
+            {{range $content.personal_datas}}{{ with .data }}
+            <div style="background: var(--yivi-bg-tertiary, #EAF3F9); border-radius: 14px; padding: 28px 24px;">
+                <h3 style="margin: 0 0 8px;">{{.title}}</h3>
+                <p style="margin: 0 0 16px; color: var(--yivi-fg-3);">{{.description}}</p>
+                {{range .label_website_links}}{{ with .link }}
+                <a
+                    href="{{.url}}"
+                    target="_blank"
+                    rel="noopener"
+                    style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--yivi-neutral-extra-light); border-radius: 8px; padding: 12px 16px; text-decoration: none; color: var(--yivi-fg-1); font-weight: 600; margin-top: 8px;"
+                >
+                    <span>{{.label}}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                </a>
+                {{end}}{{end}}
+            </div>
+            {{end}}{{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+{{ end }}

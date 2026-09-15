@@ -1,0 +1,146 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $isNL := eq $lang "nl" -}}
+
+{{- /* Split vacancies into open and archived */ -}}
+{{- $open := slice -}}
+{{- range .Params.vacancies -}}
+  {{- $v := .vacancy -}}
+  {{- if not $v.archive -}}{{- $open = $open | append $v -}}{{- end -}}
+{{- end -}}
+
+<!-- Hero -->
+<section class="vacancy-hero">
+  <div class="vacancy-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary);">{{ if $isNL }}Werken bij Yivi{{ else }}Careers at Yivi{{ end }}</div>
+    <h1 class="vacancy-title">
+      {{ if $isNL }}Bouw mee aan privacyvriendelijke identiteit.{{ else }}Build privacy-first digital identity.{{ end }}
+    </h1>
+    <p class="vacancy-lede">
+      {{ with .Params.intro }}{{ . }}{{ else }}
+        {{ if $isNL }}Help ons digitale identiteit bouwen die mensen weer controle geeft over hun eigen gegevens.{{ else }}Help us build digital identity that puts people back in control of their own data.{{ end }}
+      {{ end }}
+    </p>
+    <div class="vacancy-hero-meta">
+      <span class="vacancy-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        Utrecht
+      </span>
+      <span class="vacancy-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        {{ if $isNL }}Open source{{ else }}Open source{{ end }}
+      </span>
+      <span class="vacancy-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        {{ if $isNL }}{{ len $open }} open {{ if eq (len $open) 1 }}vacature{{ else }}vacatures{{ end }}{{ else }}{{ len $open }} open {{ if eq (len $open) 1 }}role{{ else }}roles{{ end }}{{ end }}
+      </span>
+    </div>
+    {{ if gt (len $open) 0 }}
+    <a class="yvi-btn yvi-btn--primary vacancy-hero-cta" href="#open-positions">
+      {{ if $isNL }}Bekijk vacatures{{ else }}View open roles{{ end }}
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+<!-- Open positions -->
+<section class="vacancy-positions" id="open-positions">
+  <div class="vacancy-container">
+    <div class="vacancy-section-head">
+      <div class="yivi-eyebrow" style="color: var(--yivi-fg-3);">{{ if $isNL }}Vacatures{{ else }}Open positions{{ end }}</div>
+      <h2 class="vacancy-section-title">{{ if $isNL }}Kom bij ons werken{{ else }}Come work with us{{ end }}</h2>
+    </div>
+
+    {{ if gt (len $open) 0 }}
+    <div class="vacancy-list">
+      {{ range $open }}
+      <a class="vacancy-card" href="{{ .content }}" target="_blank" rel="noopener">
+        <div class="vacancy-card-body">
+          {{ with .team }}<div class="vacancy-card-tag yivi-eyebrow">{{ . }}</div>{{ end }}
+          <h3 class="vacancy-card-title">{{ .title }}</h3>
+          <div class="vacancy-card-meta">
+            {{ with .location }}
+            <span class="vacancy-pill vacancy-pill--sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ . }}
+            </span>
+            {{ end }}
+            {{ with .type }}
+            <span class="vacancy-pill vacancy-pill--sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{ . }}
+            </span>
+            {{ end }}
+          </div>
+        </div>
+        <span class="vacancy-card-cta">
+          {{ if $isNL }}Bekijk &amp; solliciteer{{ else }}View &amp; apply{{ end }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+      {{ end }}
+    </div>
+    {{ else }}
+    <div class="vacancy-empty">
+      <p>{{ i18n "soon-vacancies" }}</p>
+      <p class="vacancy-empty-sub">
+        {{ if $isNL }}Geen passende vacature? Stuur een open sollicitatie naar{{ else }}No suitable role? Send an open application to{{ end }}
+        <a class="yvi-link" href="mailto:support@yivi.app">support@yivi.app</a>.
+      </p>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<!-- About working at Yivi -->
+<section class="vacancy-about">
+  <div class="vacancy-container vacancy-prose">
+    <h2 class="vacancy-h2">{{ if $isNL }}Over werken bij Yivi{{ else }}About working at Yivi{{ end }}</h2>
+    <p>
+      {{ if $isNL }}
+        Yivi is een privacyvriendelijke identiteits-app waarmee mensen zelf bepalen welke gegevens ze delen, en met wie. We bouwen open source, vanuit een sterke missie: digitale autonomie voor iedereen. Je werkt in een klein, hecht team waar je ideeën direct impact hebben.
+      {{ else }}
+        Yivi is a privacy-first identity app that lets people decide exactly which data they share, and with whom. We build in the open, driven by a clear mission: digital autonomy for everyone. You'll work in a small, close-knit team where your ideas have a direct, visible impact.
+      {{ end }}
+    </p>
+
+    <h3 class="vacancy-h3">{{ if $isNL }}Wat we bieden{{ else }}What we offer{{ end }}</h3>
+    <ul class="vacancy-perks">
+      <li>
+        <strong>{{ if $isNL }}Betekenisvol werk{{ else }}Meaningful work{{ end }}</strong>
+        {{ if $isNL }}Bouw aan technologie die de privacy van echte gebruikers beschermt.{{ else }}Build technology that protects the privacy of real users.{{ end }}
+      </li>
+      <li>
+        <strong>{{ if $isNL }}Open source cultuur{{ else }}Open source culture{{ end }}</strong>
+        {{ if $isNL }}Alles wat we bouwen is transparant en publiek toetsbaar.{{ else }}Everything we build is transparent and publicly auditable.{{ end }}
+      </li>
+      <li>
+        <strong>{{ if $isNL }}Flexibel & hybride{{ else }}Flexible & hybrid{{ end }}</strong>
+        {{ if $isNL }}Werk deels op kantoor in Utrecht en deels op afstand.{{ else }}Split your time between our Utrecht office and remote work.{{ end }}
+      </li>
+      <li>
+        <strong>{{ if $isNL }}Ruimte om te groeien{{ else }}Room to grow{{ end }}</strong>
+        {{ if $isNL }}Korte lijnen, veel autonomie en tijd om te leren.{{ else }}Short lines, plenty of autonomy and time to learn.{{ end }}
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="vacancy-cta">
+  <div class="vacancy-container">
+    <div class="vacancy-cta-card">
+      <h2 class="vacancy-cta-title">{{ if $isNL }}Klaar om mee te bouwen?{{ else }}Ready to build with us?{{ end }}</h2>
+      <p class="vacancy-cta-lede">
+        {{ if $isNL }}Bekijk onze openstaande vacatures of stuur ons een open sollicitatie. We horen graag van je.{{ else }}Browse our open roles or send us an open application. We'd love to hear from you.{{ end }}
+      </p>
+      <div class="vacancy-cta-actions">
+        {{ if gt (len $open) 0 }}
+        <a class="yvi-btn yvi-btn--primary" href="#open-positions">{{ if $isNL }}Bekijk vacatures{{ else }}View open roles{{ end }}</a>
+        {{ end }}
+        <a class="yvi-btn yvi-btn--ghost" href="mailto:support@yivi.app">{{ if $isNL }}Open sollicitatie{{ else }}Open application{{ end }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

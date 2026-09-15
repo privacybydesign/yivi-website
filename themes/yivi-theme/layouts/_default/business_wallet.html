@@ -1,0 +1,423 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/business_wallet" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+<style>
+  .bw-page { font-family: 'Open Sans', sans-serif; color: #484747; }
+  .bw-page em { font-style: normal; color: #BA3354; }
+
+  /* ── HERO ── */
+  .bw-hero {
+    background: radial-gradient(ellipse 80% 60% at 15% 0%, rgba(186,51,84,0.06) 0%, transparent 60%),
+                linear-gradient(180deg, #fff 0%, #fafafa 100%);
+    border-bottom: 1px solid #EAE5E2;
+    padding: 56px 24px 120px;
+  }
+  .bw-hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .bw-hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .bw-hero-art { order: 2; }
+  }
+  .bw-breadcrumb { font-size: 12px; color: #757375; margin-bottom: 18px; display: flex; align-items: center; gap: 6px; }
+  .bw-breadcrumb a { color: #757375; text-decoration: none; }
+  .bw-breadcrumb a:hover { color: #BA3354; }
+  .bw-breadcrumb-sep { color: #D7D2CD; }
+  .bw-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fdf4d3; border: 1px solid #efe0a6;
+    color: #8a6d10; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.01em; padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .bw-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c9a227; }
+  .bw-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #BA3354; margin-bottom: 14px; }
+  .bw-hero-title { font-size: clamp(34px, 4.8vw, 58px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.07; color: #484747; margin-bottom: 22px; }
+  .bw-hero-lede { font-size: 17px; line-height: 1.7; color: #757375; max-width: 560px; margin-bottom: 32px; }
+  .bw-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .bw-hero-art { min-width: 0; }
+  /* Give the hero its slightly stronger shadow, keep the shared browser frame otherwise */
+  .bw-hero-art .yvi-shot { box-shadow: 0 24px 60px rgba(72,71,71,0.16); }
+
+  /* ── BUTTONS ── */
+  .bw-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 9px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.15s; }
+  .bw-btn--primary { background: #BA3354; color: #fff; border: 1px solid #BA3354; }
+  .bw-btn--primary:hover { background: #9e2a45; border-color: #9e2a45; color: #fff; }
+  .bw-btn--ghost { background: transparent; color: #484747; border: 1px solid #D7D2CD; }
+  .bw-btn--ghost:hover { border-color: #BA3354; color: #BA3354; }
+
+  /* ── STATS BAND ── */
+  .bw-stats { max-width: 1120px; margin: -48px auto 0; padding: 0 24px; position: relative; z-index: 10; }
+  .bw-stats-inner {
+    background: #fff; border-radius: 14px; border: 1px solid #EAE5E2;
+    box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 640px) { .bw-stats-inner { grid-template-columns: 1fr; } }
+  .bw-stat { padding: 30px 34px; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .bw-stat + .bw-stat { border-left: 1px solid #EAE5E2; }
+  @media (max-width: 640px) { .bw-stat + .bw-stat { border-left: none; border-top: 1px solid #EAE5E2; } }
+  .bw-stat-label { font-size: 15px; font-weight: 600; line-height: 1.55; color: #484747; }
+
+  /* ── SECTION SHARED ── */
+  .bw-section { padding: 84px 24px; }
+  .bw-section-inner { max-width: 1120px; margin: 0 auto; }
+  .bw-sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #BA3354; margin-bottom: 12px; }
+  .bw-sec-h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #484747; margin-bottom: 16px; }
+  .bw-sec-lede { font-size: 16px; line-height: 1.7; color: #757375; max-width: 680px; margin-bottom: 44px; }
+
+  /* ── CAPABILITIES GRID ── */
+  .bw-caps { background: #f9f8f7; }
+  .bw-caps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .bw-caps-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .bw-caps-grid { grid-template-columns: 1fr; } }
+  .bw-cap {
+    background: #fff; border: 1px solid #EAE5E2; border-radius: 14px;
+    padding: 28px 26px 30px; transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .bw-cap:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.07); transform: translateY(-2px); }
+  .bw-cap-icon {
+    width: 46px; height: 46px; border-radius: 11px;
+    background: #FCEEF1; color: #BA3354;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .bw-cap-title { font-size: 17px; font-weight: 700; color: #484747; margin-bottom: 8px; }
+  .bw-cap-desc { font-size: 14px; line-height: 1.65; color: #757375; margin: 0; }
+
+  /* ── PLATFORM / WHY ── */
+  .bw-platform { background: #fff; }
+  .bw-platform-features ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .bw-platform-features ul { grid-template-columns: 1fr; } }
+  .bw-platform-features ul li {
+    background: #f9f8f7; border: 1px solid #EAE5E2; border-radius: 12px;
+    padding: 22px 24px 22px 56px; font-size: 14px; line-height: 1.65; color: #757375; position: relative;
+  }
+  .bw-platform-features ul li::before {
+    content: ''; position: absolute; left: 20px; top: 24px;
+    width: 20px; height: 20px; background: #BA3354; border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 12px; background-position: center;
+  }
+  .bw-platform-features ul li strong { font-weight: 700; color: #484747; }
+  .bw-platform-outro {
+    margin-top: 32px; padding: 18px 22px; background: #EAF3F9; border-left: 3px solid #BA3354;
+    border-radius: 0 8px 8px 0; font-size: 15px; line-height: 1.7; color: #484747; max-width: 760px;
+  }
+
+  /* ── SHOWCASE / PRODUCT TOUR ── */
+  .bw-showcase { background: linear-gradient(180deg, #fbfaf9 0%, #f5f3f1 100%); }
+  .bw-shots { display: flex; flex-direction: column; gap: 76px; margin-top: 12px; }
+  .bw-shot { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .bw-shot:nth-child(even) .bw-shot-art { order: 2; }
+  @media (max-width: 860px) {
+    .bw-shot { grid-template-columns: 1fr; gap: 28px; }
+    .bw-shot:nth-child(even) .bw-shot-art { order: 0; }
+  }
+  .bw-shot-art { min-width: 0; }
+  /* Render each screenshot at its own aspect ratio, like the blog, so no white
+     letterbox borders are added. The screenshots are already near-uniform in size. */
+  .bw-shot .yvi-shot img { width: 100%; height: auto; max-height: none; }
+  .bw-shot-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #BA3354; background: #FCEEF1;
+    padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .bw-shot-title { font-size: 23px; font-weight: 800; color: #484747; margin: 0 0 12px; letter-spacing: -0.015em; line-height: 1.2; }
+  .bw-shot-desc { font-size: 15px; line-height: 1.72; color: #757375; margin: 0; }
+
+  /* ── eIDAS BAND ── */
+  .bw-eidas { background: linear-gradient(135deg, #003399 0%, #001f5e 100%); }
+  .bw-eidas .bw-section-inner { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+  @media (max-width: 760px) { .bw-eidas .bw-section-inner { grid-template-columns: 1fr; } }
+  .bw-eidas-star { font-size: 56px; line-height: 1; }
+  .bw-eidas-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #CFE0F5; margin-bottom: 12px; }
+  .bw-eidas-h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #fff; margin-bottom: 16px; }
+  .bw-eidas-lede { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.82); max-width: 720px; margin-bottom: 22px; }
+  .bw-eidas-link { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
+  .bw-eidas-link:hover { color: #fff; border-color: #fff; }
+
+  /* ── CTA / CONTACT ── */
+  .bw-cta { background: #f9f8f7; border-top: 1px solid #EAE5E2; }
+  .bw-cta-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .bw-cta-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .bw-cta-notes { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .bw-cta-notes li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #484747; }
+  .bw-cta-notes svg { color: #BA3354; flex-shrink: 0; }
+  .bw-cta-email { margin-top: 28px; padding-top: 24px; border-top: 1px solid #EAE5E2; font-size: 14px; line-height: 1.7; color: #757375; }
+  .bw-cta-email strong { color: #484747; display: block; margin-bottom: 4px; }
+  .bw-cta-email a { color: #BA3354; font-weight: 600; }
+  .bw-form-card { background: #fff; border: 1px solid #EAE5E2; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); padding: 32px; }
+  .bw-form-card h3 { font-size: 20px; font-weight: 800; color: #484747; margin: 0 0 6px; }
+  .bw-form-card p { font-size: 14px; line-height: 1.6; color: #757375; margin: 0 0 20px; }
+</style>
+
+<div class="bw-page">
+
+  {{ $c := $pagecontent.hero }}
+  {{ if eq $c.visibility true }}
+  <!-- ── HERO ── -->
+  <section class="bw-hero">
+    <div class="bw-hero-inner">
+      <div class="bw-hero-copy">
+        <nav class="bw-breadcrumb">
+          <a href="{{ relLangURL "." }}">Home</a>
+          <span class="bw-breadcrumb-sep">›</span>
+          <span>{{ i18n "business-wallet" }}</span>
+        </nav>
+        {{ with $c.badge }}<div class="bw-badge">{{ . }}</div>{{ end }}
+        <div class="bw-eyebrow">{{ $c.eyebrow }}</div>
+        <h1 class="bw-hero-title">{{ $c.title | safeHTML }}</h1>
+        <p class="bw-hero-lede">{{ $c.content }}</p>
+        <div class="bw-hero-actions">
+          <a href="#bw-contact" class="bw-btn bw-btn--primary">{{ $c.primary_cta }}</a>
+          {{ with $c.secondary_href }}<a href="{{ relLangURL . }}" class="bw-btn bw-btn--ghost">{{ $c.secondary_cta }} →</a>{{ end }}
+        </div>
+      </div>
+      <div class="bw-hero-art">
+        <figure class="yvi-shot">
+          <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app</span></div>
+          <img src="{{ $c.image }}" alt="{{ $c.imageAltText }}" loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $c = $pagecontent.stats }}
+  {{ if eq $c.visibility true }}
+  <!-- ── VALUE BAND ── -->
+  <div class="bw-stats">
+    <div class="bw-stats-inner">
+      <div class="bw-stat"><div class="bw-stat-label">{{ $c.stat1_label }}</div></div>
+      <div class="bw-stat"><div class="bw-stat-label">{{ $c.stat2_label }}</div></div>
+      <div class="bw-stat"><div class="bw-stat-label">{{ $c.stat3_label }}</div></div>
+    </div>
+  </div>
+  {{ end }}
+
+  {{ $c = $pagecontent.capabilities }}
+  {{ if eq $c.visibility true }}
+  {{ $items := $c.items }}
+  <!-- ── CAPABILITIES ── -->
+  <section class="bw-section bw-caps">
+    <div class="bw-section-inner">
+      <div class="bw-sec-eyebrow">{{ $c.eyebrow }}</div>
+      <h2 class="bw-sec-h2">{{ $c.title }}</h2>
+      <p class="bw-sec-lede">{{ $c.intro }}</p>
+      <div class="bw-caps-grid">
+
+        {{ $it := $items.attestations }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.members }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.delivery }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.comms }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.files }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.audit }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+        {{ $it = $items.branding }}
+        <div class="bw-cap">
+          <div class="bw-cap-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z"/></svg></div>
+          <h3 class="bw-cap-title">{{ $it.title }}</h3>
+          <p class="bw-cap-desc">{{ $it.desc }}</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $c = $pagecontent.platform }}
+  {{ if eq $c.visibility true }}
+  <!-- ── PLATFORM / WHY ── -->
+  <section class="bw-section bw-platform">
+    <div class="bw-section-inner">
+      <div class="bw-sec-eyebrow">{{ $c.eyebrow }}</div>
+      <h2 class="bw-sec-h2">{{ $c.title }}</h2>
+      <p class="bw-sec-lede">{{ $c.intro }}</p>
+      <div class="bw-platform-features">{{ $c.features | markdownify }}</div>
+      {{ with $c.outro }}<p class="bw-platform-outro">{{ . }}</p>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $c = $pagecontent.showcase }}
+  {{ if eq $c.visibility true }}
+  {{ $items := $c.items }}
+  <!-- ── SHOWCASE ── -->
+  <section class="bw-section bw-showcase">
+    <div class="bw-section-inner">
+      <div class="bw-sec-eyebrow">{{ $c.eyebrow }}</div>
+      <h2 class="bw-sec-h2">{{ $c.title }}</h2>
+      <p class="bw-sec-lede">{{ $c.intro }}</p>
+      <div class="bw-shots">
+
+        {{ $it := $items.login }}
+        <div class="bw-shot">
+          <div class="bw-shot-art">
+            <figure class="yvi-shot">
+              <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app</span></div>
+              <img src="{{ $it.image }}" alt="{{ $it.alt }}" loading="lazy" />
+            </figure>
+          </div>
+          <div class="bw-shot-copy">
+            <span class="bw-shot-tag">Sign in</span>
+            <h3 class="bw-shot-title">{{ $it.title }}</h3>
+            <p class="bw-shot-desc">{{ $it.desc }}</p>
+          </div>
+        </div>
+
+        {{ $it = $items.onboarding }}
+        <div class="bw-shot">
+          <div class="bw-shot-art">
+            <figure class="yvi-shot">
+              <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app/register</span></div>
+              <img src="{{ $it.image }}" alt="{{ $it.alt }}" loading="lazy" />
+            </figure>
+          </div>
+          <div class="bw-shot-copy">
+            <span class="bw-shot-tag">Onboarding</span>
+            <h3 class="bw-shot-title">{{ $it.title }}</h3>
+            <p class="bw-shot-desc">{{ $it.desc }}</p>
+          </div>
+        </div>
+
+        {{ $it = $items.invited }}
+        <div class="bw-shot">
+          <div class="bw-shot-art">
+            <figure class="yvi-shot">
+              <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app/invite</span></div>
+              <img src="{{ $it.image }}" alt="{{ $it.alt }}" loading="lazy" />
+            </figure>
+          </div>
+          <div class="bw-shot-copy">
+            <span class="bw-shot-tag">Members</span>
+            <h3 class="bw-shot-title">{{ $it.title }}</h3>
+            <p class="bw-shot-desc">{{ $it.desc }}</p>
+          </div>
+        </div>
+
+        {{ $it = $items.templates }}
+        <div class="bw-shot">
+          <div class="bw-shot-art">
+            <figure class="yvi-shot">
+              <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app/attestations</span></div>
+              <img src="{{ $it.image }}" alt="{{ $it.alt }}" loading="lazy" />
+            </figure>
+          </div>
+          <div class="bw-shot-copy">
+            <span class="bw-shot-tag">Attestations</span>
+            <h3 class="bw-shot-title">{{ $it.title }}</h3>
+            <p class="bw-shot-desc">{{ $it.desc }}</p>
+          </div>
+        </div>
+
+        {{ $it = $items.audit }}
+        <div class="bw-shot">
+          <div class="bw-shot-art">
+            <figure class="yvi-shot">
+              <div class="yvi-shot-bar"><span class="yvi-shot-dots"><i></i><i></i><i></i></span><span class="yvi-shot-url">business.yivi.app/audit</span></div>
+              <img src="{{ $it.image }}" alt="{{ $it.alt }}" loading="lazy" />
+            </figure>
+          </div>
+          <div class="bw-shot-copy">
+            <span class="bw-shot-tag">Audit trail</span>
+            <h3 class="bw-shot-title">{{ $it.title }}</h3>
+            <p class="bw-shot-desc">{{ $it.desc }}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $c = $pagecontent.eidas }}
+  {{ if eq $c.visibility true }}
+  <!-- ── eIDAS BAND ── -->
+  <section class="bw-section bw-eidas">
+    <div class="bw-section-inner">
+      <div class="bw-eidas-star" aria-hidden="true">🇪🇺</div>
+      <div>
+        <div class="bw-eidas-eyebrow">{{ $c.eyebrow }}</div>
+        <h2 class="bw-eidas-h2">{{ $c.title }}</h2>
+        <p class="bw-eidas-lede">{{ $c.intro }}</p>
+        {{ with $c.link_href }}<a class="bw-eidas-link" href="{{ relLangURL . }}">{{ $c.link_text }} →</a>{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $c = $pagecontent.cta }}
+  {{ if eq $c.visibility true }}
+  <!-- ── CTA / CONTACT ── -->
+  <section class="bw-section bw-cta" id="bw-contact">
+    <div class="bw-section-inner bw-cta-grid">
+      <div>
+        <div class="bw-sec-eyebrow">{{ $c.eyebrow }}</div>
+        <h2 class="bw-sec-h2">{{ $c.title }}</h2>
+        <p class="bw-sec-lede" style="margin-bottom:0;">{{ $c.intro }}</p>
+        <ul class="bw-cta-notes">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>{{ $c.note1 }}</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>{{ $c.note2 }}</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{{ $c.note3 }}</li>
+        </ul>
+        <div class="bw-cta-email">
+          <strong>{{ $c.email_label }}</strong>
+          {{ $c.email_line | markdownify }}
+        </div>
+      </div>
+      <div class="bw-form-card">
+        <h3>{{ $c.form_title }}</h3>
+        <p>{{ $c.form_lede }}</p>
+        <script src="https://js-eu1.hsforms.net/forms/embed/148400532.js" defer></script>
+        <div class="hs-form-frame" data-region="eu1" data-form-id="81acc77c-6323-4d3f-a232-2c3d3551a9a3" data-portal-id="148400532"></div>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+
+{{ end }}

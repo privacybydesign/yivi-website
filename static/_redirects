@@ -1,0 +1,45 @@
+# Documentation: https://docs.gitlab.com/ee/user/project/pages/redirects.html
+
+# Permanent redirect for existing pages with code 301
+
+/en/for-developers /en/for_developers/ 301
+/hulp-nodig /faq/ 301
+/en/need-help /en/faq 301
+/en/for-me/privacy-and-security /en/privacy_and_security/ 301
+/en/for-me/which-information-can-i-store-and-share /en/storing_and_sharing/ 301
+/algemene-voorwaarden /terms_and_conditions/ 301
+/en/terms-and-conditions /en/terms_and_conditions/ 301
+/download /#download 301
+/en/download /en#download 301
+/voor-mij/mijn-yivi /my_yivi_account 301
+/en/for-me/my-yivi-account /en/my_yivi_account 301
+/en/my-yivi-account /en/my_yivi_account 301
+/over-yivi /about_yivi 301
+/en/about-yivi /en/about_yivi 301
+/voor-mij/hoe-yivi-werkt /how_yivi_works 301
+/en/for-me/how-yivi-works /en/how_yivi_works 301
+/veelgestelde-vragen /faq/ 301
+# /en/faq already works
+/voor-ontwikkelaars /for_developers 301
+
+# not sure the following are correct:
+
+/gebruiksvoorwaarden /terms_and_conditions 302 
+/en/terms-of-use /en/terms_and_conditions 302
+
+# Redirect non-existent pages to the home page with code 302
+
+/voor-mij/* / 302
+/en/for-me/* /en/ 302
+/voor-bedrijven/* / 302
+/en/for-business/* /en/ 302
+/yivi-meetups/* / 302
+/en/yivi-meetups/* /en/ 302
+/nieuws/* / 302
+/en/news/* /en/ 302
+/wet-digitale-overheid/* / 302
+/en/digital-government-act-wdo/* /en 302
+
+
+# Redirect /docs to docs.yivi.app with code 302
+/docs/* https://docs.yivi.app 302

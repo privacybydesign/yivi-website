@@ -1,0 +1,17 @@
+{{- /* Product screenshot framed as a browser window. Params: src, url, title, caption, alt, class */ -}}
+{{- $src := .Get "src" -}}
+{{- $url := .Get "url" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $title := .Get "title" -}}
+{{- $caption := .Get "caption" -}}
+{{- $class := .Get "class" -}}
+<figure class="yvi-shot{{ with $class }} {{ . }}{{ end }}">
+  <div class="yvi-shot-bar">
+    <span class="yvi-shot-dots"><i></i><i></i><i></i></span>
+    {{- with $url }}<span class="yvi-shot-url">{{ . }}</span>{{ end -}}
+  </div>
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{- if or $title $caption }}
+  <figcaption>{{ with $title }}<strong>{{ . }}</strong>{{ if $caption }} &mdash; {{ end }}{{ end }}{{ with $caption }}{{ . | safeHTML }}{{ end }}</figcaption>
+  {{- end }}
+</figure>

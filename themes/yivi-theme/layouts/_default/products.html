@@ -1,0 +1,197 @@
+{{ define "main" }}
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/products" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{end}}{{end}}
+
+{{ $hero := $pagecontent.products }}
+{{ $list := $pagecontent.productlist }}
+
+{{ if eq $hero.visibility true }}
+<section class="products-hero">
+    <div class="products-hero-inner">
+        <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-organizations"}} · {{i18n "products"}}</div>
+        <h1 class="products-title">{{$hero.title}}</h1>
+        <div class="products-lede">{{$hero.content | markdownify}}</div>
+    </div>
+</section>
+{{ end }}
+
+{{ if eq $list.visibility true }}
+<section class="products-filters-section">
+    <div class="products-container">
+
+        <div class="products-filters">
+            <button class="products-filter is-on" data-filter="all">{{i18n "filter-all"}}</button>
+            <button class="products-filter" data-filter="identification">{{i18n "identification"}}</button>
+            <button class="products-filter" data-filter="communication">{{i18n "communication"}}</button>
+            <button class="products-filter" data-filter="signing">{{i18n "signing"}}</button>
+            <button class="products-filter" data-filter="verification">{{i18n "verification"}}</button>
+        </div>
+
+        <div class="products-grid">
+
+            {{ $p := $list.yivi }}
+            <article class="product-card product-card--light" data-cat="identification">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo" />
+                        <span>Yivi</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "identification"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://demos.yivi.app" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.postguard }}
+            <article class="product-card product-card--light" data-cat="communication">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo" />
+                        <span>PostGuard</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "communication"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://postguard.eu/#filesharing" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.pubhubs }}
+            <article class="product-card product-card--dark" data-cat="communication">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo product-card-logo--dark" />
+                        <span>PubHubs</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "communication"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://pubhubs.net" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.ageverification }}
+            <article class="product-card product-card--dark" data-cat="verification">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo product-card-logo--dark" />
+                        <span>Yivi</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "verification"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://casino-demo.yivi.app/" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.signing }}
+            <article class="product-card product-card--light" data-cat="signing">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo" />
+                        <span>Zynyo</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "signing"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://zynyo.com/en/yivi/" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.verid }}
+            <article class="product-card product-card--light" data-cat="verification">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo" />
+                        <span>Ver.ID</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "verification"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://docs.ver.id/overview/apps/yivi" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.signicat }}
+            <article class="product-card product-card--dark" data-cat="signing">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo product-card-logo--dark" />
+                        <span>Signicat</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "signing"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://developer.signicat.com/broker/knowledgebase/eid-overview/about-yivi.html" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.anoigo }}
+            <article class="product-card product-card--dark" data-cat="verification">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo product-card-logo--dark" />
+                        <span>Anoigo</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "verification"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://www.anoigo.nl/identity-wallets-paws/" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+            {{ $p = $list.procolix }}
+            <article class="product-card product-card--light" data-cat="identification">
+                <div class="product-card-head">
+                    <span class="product-card-brand">
+                        <img src="{{$p.image}}" alt="{{$p.imageAltText}}" class="product-card-logo" />
+                        <span>ProcoliX</span>
+                    </span>
+                    <span class="product-card-cat">{{i18n "identification"}}</span>
+                </div>
+                <h3 class="product-card-title">{{$p.title}}</h3>
+                <p class="product-card-desc">{{$p.content}}</p>
+                <div class="product-card-features-label yivi-eyebrow">{{i18n "key-features"}}</div>
+                <div class="product-card-features">{{$p.keyfeatures | markdownify}}</div>
+                <a class="product-card-cta" href="https://www.procolix.eu/en/" target="_blank">{{i18n "try-it-now"}} →</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    var btns = document.querySelectorAll('.products-filter');
+    btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            btns.forEach(function (b) { b.classList.remove('is-on'); });
+            btn.classList.add('is-on');
+            var cat = btn.dataset.filter;
+            document.querySelectorAll('.product-card').forEach(function (card) {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+        });
+    });
+}());
+</script>
+{{ end }}
+
+{{ end }}

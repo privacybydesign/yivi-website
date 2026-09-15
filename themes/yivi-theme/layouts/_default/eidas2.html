@@ -1,0 +1,506 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/eidas2" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+<style>
+  .eidas-page { font-family: 'Open Sans', sans-serif; color: #484747; }
+
+  /* ── HERO ── */
+  .eidas-hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,51,153,0.05) 0%, transparent 60%),
+                linear-gradient(180deg, #fff 0%, #fafafa 100%);
+    border-bottom: 1px solid #EAE5E2;
+    padding: 64px 24px 120px;
+  }
+  .eidas-hero-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .eidas-hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .eidas-hero-art { display: flex; justify-content: center; order: -1; }
+  }
+  .eidas-breadcrumb {
+    font-size: 12px;
+    color: #757375;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .eidas-breadcrumb a { color: #757375; text-decoration: none; }
+  .eidas-breadcrumb a:hover { color: #BA3354; }
+  .eidas-breadcrumb-sep { color: #D7D2CD; }
+  .eidas-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #003399;
+    margin-bottom: 16px;
+  }
+  .eidas-hero-title {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: #484747;
+    margin-bottom: 24px;
+  }
+  .eidas-hero-title em {
+    font-style: normal;
+    color: #BA3354;
+  }
+  .eidas-hero-lede {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #757375;
+    max-width: 640px;
+    margin-bottom: 0;
+  }
+  .eidas-hero-art img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+  }
+  .eidas-eu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .eidas-eu-badge img {
+    width: 48px;
+    height: auto;
+    filter: drop-shadow(0 2px 6px rgba(0,51,153,0.15));
+  }
+
+  /* ── HIGHLIGHTS BAND ── */
+  .eidas-highlights {
+    max-width: 1080px;
+    margin: -48px auto 64px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+  .eidas-highlights-inner {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #EAE5E2;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  @media (max-width: 640px) {
+    .eidas-highlights-inner { grid-template-columns: 1fr; }
+  }
+  .eidas-hl-item {
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .eidas-hl-item + .eidas-hl-item {
+    border-left: 1px solid #EAE5E2;
+  }
+  @media (max-width: 640px) {
+    .eidas-hl-item + .eidas-hl-item { border-left: none; border-top: 1px solid #EAE5E2; }
+  }
+  .eidas-hl-num {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: #484747;
+  }
+  .eidas-hl-label {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #757375;
+  }
+
+  /* ── SECTION SHARED ── */
+  .eidas-section {
+    padding: 80px 24px;
+  }
+  .eidas-section-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .eidas-sec-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #BA3354;
+    margin-bottom: 12px;
+  }
+  .eidas-sec-h2 {
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #484747;
+    margin-bottom: 16px;
+  }
+  .eidas-sec-lede {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #757375;
+    max-width: 680px;
+    margin-bottom: 40px;
+  }
+  .eidas-sec-outro {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #757375;
+    max-width: 680px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #EAE5E2;
+  }
+
+  /* ── CRYPTO AGILITY ── */
+  .eidas-crypto { background: #f9f8f7; }
+  .eidas-crypto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 840px) { .eidas-crypto-grid { grid-template-columns: 1fr; } }
+  .eidas-crypto-copy { }
+  .eidas-crypto-visual {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 8px;
+  }
+  .eidas-crypto-visual img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  }
+  .eidas-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .eidas-features li {
+    background: #fff;
+    border: 1px solid #EAE5E2;
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #484747;
+    position: relative;
+    padding-left: 56px;
+  }
+  .eidas-features li::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    width: 20px;
+    height: 20px;
+    background: #BA3354;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: center;
+  }
+  .eidas-features li strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #484747;
+    margin-bottom: 4px;
+  }
+  /* style the <ul><li> rendered by markdownify */
+  .eidas-features-md ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .eidas-features-md ul li {
+    background: #fff;
+    border: 1px solid #EAE5E2;
+    border-radius: 12px;
+    padding: 20px 24px 20px 56px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #757375;
+    position: relative;
+  }
+  .eidas-features-md ul li::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    width: 20px;
+    height: 20px;
+    background: #BA3354;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 12px;
+    background-position: center;
+  }
+  .eidas-features-md ul li strong {
+    font-weight: 700;
+    color: #484747;
+  }
+  .eidas-agile-intro {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #757375;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: #EAF3F9;
+    border-left: 3px solid #003399;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* ── PRIVACY ── */
+  .eidas-privacy { background: #fff; }
+  .eidas-privacy-features-md ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 680px) {
+    .eidas-privacy-features-md ul { grid-template-columns: 1fr; }
+  }
+  .eidas-privacy-features-md ul li {
+    background: #f9f8f7;
+    border: 1px solid #EAE5E2;
+    border-radius: 14px;
+    padding: 28px 28px 28px 28px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #757375;
+    position: relative;
+  }
+  .eidas-privacy-features-md ul li strong {
+    font-weight: 700;
+    color: #484747;
+  }
+
+  /* ── CTA ── */
+  .eidas-cta {
+    background: linear-gradient(135deg, #484747 0%, #2d2c2c 100%);
+    padding: 80px 24px;
+  }
+  .eidas-cta-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .eidas-cta-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #CFE4EF;
+    margin-bottom: 12px;
+  }
+  .eidas-cta-h2 {
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .eidas-cta-lede {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    max-width: 640px;
+    margin-bottom: 40px;
+  }
+  .eidas-cta-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 680px) { .eidas-cta-cards { grid-template-columns: 1fr; } }
+  .eidas-cta-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 28px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .eidas-cta-card-icon {
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .eidas-cta-card-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    flex: 1;
+  }
+  .eidas-cta-card-body strong {
+    font-weight: 700;
+    color: #fff;
+  }
+  .eidas-cta-card-body a { color: #CFE4EF; }
+  .eidas-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+  .eidas-btn--primary {
+    background: #BA3354;
+    color: #fff;
+    border: 1px solid #BA3354;
+  }
+  .eidas-btn--primary:hover { background: #9e2a45; border-color: #9e2a45; color: #fff; }
+  .eidas-btn--ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .eidas-btn--ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .eidas-cta-outro {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    max-width: 760px;
+  }
+  .eidas-cta-outro a { color: #CFE4EF; }
+</style>
+
+<div class="eidas-page">
+
+  {{ $content := $pagecontent.eidas2 }}
+  {{ if eq $content.visibility true }}
+  <!-- ── HERO ── -->
+  <section class="eidas-hero">
+    <div class="eidas-hero-inner">
+      <div class="eidas-hero-copy">
+        <nav class="eidas-breadcrumb">
+          <a href="{{ relLangURL "." }}">Home</a>
+          <span class="eidas-breadcrumb-sep">›</span>
+          <span>{{i18n "eidas2" | default "eIDAS 2.0"}}</span>
+        </nav>
+        <div class="eidas-eu-badge">
+          <img src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+        </div>
+        <div class="eidas-eyebrow">{{i18n "for-organizations"}} · {{i18n "eidas2"}}</div>
+        <h1 class="eidas-hero-title">{{$content.title}}</h1>
+        <p class="eidas-hero-lede">{{$content.content}}</p>
+      </div>
+      {{ $crypto := $pagecontent.crypto_agility }}
+      <div class="eidas-hero-art">
+        <img src="{{$crypto.image}}" alt="{{$crypto.imageAltText}}" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HIGHLIGHTS BAND ── -->
+  <div class="eidas-highlights">
+    <div class="eidas-highlights-inner">
+      <div class="eidas-hl-item">
+        <div class="eidas-hl-num">27</div>
+        <div class="eidas-hl-label">{{i18n "eidas-stat1-label"}}</div>
+      </div>
+      <div class="eidas-hl-item">
+        <div class="eidas-hl-num">2026</div>
+        <div class="eidas-hl-label">{{i18n "eidas-stat2-label"}}</div>
+      </div>
+      <div class="eidas-hl-item">
+        <div class="eidas-hl-num">100%</div>
+        <div class="eidas-hl-label">{{i18n "eidas-stat3-label"}}</div>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+
+  {{ $content = $pagecontent.crypto_agility }}
+  {{ if eq $content.visibility true }}
+  <!-- ── CRYPTO AGILITY ── -->
+  <section class="eidas-section eidas-crypto">
+    <div class="eidas-section-inner">
+      <div class="eidas-sec-eyebrow">{{i18n "eidas2"}} · Crypto-agility</div>
+      <h2 class="eidas-sec-h2">{{$content.title}}</h2>
+      <p class="eidas-sec-lede">{{$content.intro}}</p>
+      <div class="eidas-agile-intro">{{$content.agile}}</div>
+      <div class="eidas-features-md">{{$content.features | markdownify}}</div>
+      <p class="eidas-sec-outro">{{$content.outro}}</p>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $content = $pagecontent.privacy }}
+  {{ if eq $content.visibility true }}
+  <!-- ── PRIVACY ── -->
+  <section class="eidas-section eidas-privacy">
+    <div class="eidas-section-inner">
+      <div class="eidas-sec-eyebrow">Privacy · eIDAS 2.0</div>
+      <h2 class="eidas-sec-h2">{{$content.title}}</h2>
+      <p class="eidas-sec-lede">{{$content.intro}}</p>
+      <div class="eidas-privacy-features-md">{{$content.features | markdownify}}</div>
+      <p class="eidas-sec-outro">{{$content.outro}}</p>
+    </div>
+  </section>
+  {{ end }}
+
+  {{ $content = $pagecontent.call_to_action }}
+  {{ if eq $content.visibility true }}
+  <!-- ── CTA ── -->
+  <section class="eidas-cta">
+    <div class="eidas-cta-inner">
+      <div class="eidas-cta-eyebrow">{{i18n "for-organizations"}}</div>
+      <h2 class="eidas-cta-h2">{{$content.title}}</h2>
+      <p class="eidas-cta-lede">{{$content.intro}}</p>
+      <div class="eidas-cta-cards">
+        <div class="eidas-cta-card">
+          <div class="eidas-cta-card-body">{{$content.book_a_call | markdownify}}</div>
+          <a href="{{ relLangURL "contact" }}" class="eidas-btn eidas-btn--primary">{{i18n "contact"}}</a>
+        </div>
+        <div class="eidas-cta-card">
+          <div class="eidas-cta-card-body">{{$content.start_open_source | markdownify}}</div>
+          <a href="https://docs.yivi.app/getting-started" class="eidas-btn eidas-btn--ghost" target="_blank" rel="noopener">{{i18n "getting-started"}}</a>
+        </div>
+      </div>
+      <p class="eidas-cta-outro">{{$content.outro}}</p>
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+
+{{ end }}
