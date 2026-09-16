@@ -411,8 +411,7 @@
       <div class="bw-form-card">
         <h3>{{ $c.form_title }}</h3>
         <p>{{ $c.form_lede }}</p>
-        <script src="https://js-eu1.hsforms.net/forms/embed/148400532.js" defer></script>
-        <div class="hs-form-frame" data-region="eu1" data-form-id="81acc77c-6323-4d3f-a232-2c3d3551a9a3" data-portal-id="148400532"></div>
+        {{ partial "contact_form.html" (dict "bare" true) }}
       </div>
     </div>
   </section>

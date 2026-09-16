@@ -1,0 +1,91 @@
+{{/* Contact form that opens the visitor's mail client with a prefilled message to support@yivi.app.
+     Usage: {{ partial "contact_form.html" (dict "bare" true) }}  -- bare drops the card chrome. */}}
+{{- $isNL := eq site.Language.Lang "nl" -}}
+<form id="contact-form" class="contact-form{{ if .bare }} contact-form--bare{{ end }}" novalidate>
+  <div class="contact-form-row">
+    <label>
+      {{ if $isNL }}Naam{{ else }}Name{{ end }} *
+      <input type="text" name="name" required autocomplete="name" placeholder="{{ if $isNL }}Uw naam{{ else }}Your name{{ end }}" />
+    </label>
+    <label>
+      {{ if $isNL }}Organisatie{{ else }}Organisation{{ end }}
+      <input type="text" name="organisation" autocomplete="organization" placeholder="{{ if $isNL }}Naam van uw organisatie{{ else }}Name of your organisation{{ end }}" />
+    </label>
+  </div>
+  <div class="contact-form-row">
+    <label>
+      {{ if $isNL }}E-mailadres{{ else }}Email address{{ end }} *
+      <input type="email" name="email" required autocomplete="email" placeholder="{{ if $isNL }}u@organisatie.nl{{ else }}you@organisation.com{{ end }}" />
+    </label>
+    <label>
+      {{ if $isNL }}Telefoonnummer{{ else }}Phone number{{ end }}
+      <input type="tel" name="phone" autocomplete="tel" placeholder="{{ if $isNL }}Zodat we u kunnen bellen{{ else }}So we can call you{{ end }}" />
+    </label>
+  </div>
+  <label>
+    {{ if $isNL }}Bericht{{ else }}Message{{ end }} *
+    <textarea name="message" rows="5" required placeholder="{{ if $isNL }}Waar kunnen we u mee helpen?{{ else }}How can we help you?{{ end }}"></textarea>
+  </label>
+  <div class="contact-form-actions">
+    <a id="contact-form-submit" class="yvi-btn yvi-btn--primary" href="mailto:support@yivi.app" role="button">{{ if $isNL }}Verstuur via e-mail{{ else }}Send via email{{ end }}</a>
+    <span class="contact-form-hint">{{ if $isNL }}Opent uw e-mailprogramma met het bericht aan support@yivi.app.{{ else }}Opens your mail client with the message addressed to support@yivi.app.{{ end }}</span>
+  </div>
+  <p id="contact-form-success" class="contact-form-success" hidden>
+    {{ if $isNL }}Uw e-mailprogramma zou nu moeten openen. Gebeurt er niets? <a id="contact-form-fallback" class="yvi-link" href="mailto:support@yivi.app">Open de e-mail handmatig</a> of mail ons op support@yivi.app.{{ else }}Your mail client should open now. Nothing happening? <a id="contact-form-fallback" class="yvi-link" href="mailto:support@yivi.app">Open the email manually</a> or write to support@yivi.app.{{ end }}
+  </p>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('contact-form');
+  var submit = document.getElementById('contact-form-submit');
+  var success = document.getElementById('contact-form-success');
+  var fallback = document.getElementById('contact-form-fallback');
+  if (!form || !submit) return;
+
+  var isNL = {{ if $isNL }}true{{ else }}false{{ end }};
+  var labels = isNL
+    ? { name: 'Naam', organisation: 'Organisatie', email: 'E-mailadres', phone: 'Telefoonnummer', message: 'Bericht', subject: 'Contactverzoek via yivi.app' }
+    : { name: 'Name', organisation: 'Organisation', email: 'Email address', phone: 'Phone number', message: 'Message', subject: 'Contact request via yivi.app' };
+
+  function buildHref() {
+    var data = new FormData(form);
+    var name = (data.get('name') || '').trim();
+    var lines = [];
+    ['name', 'organisation', 'email', 'phone'].forEach(function (key) {
+      var value = (data.get(key) || '').trim();
+      if (value) lines.push(labels[key] + ': ' + value);
+    });
+    lines.push('', labels.message + ':', (data.get('message') || '').trim());
+    var subject = labels.subject + (name ? ' - ' + name : '');
+    return 'mailto:support@yivi.app'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function refresh() {
+    var href = buildHref();
+    submit.href = href;
+    fallback.href = href;
+  }
+
+  // Keep the link current so the click is a plain, user-initiated mailto navigation.
+  form.addEventListener('input', refresh);
+  refresh();
+
+  submit.addEventListener('click', function (e) {
+    if (!form.reportValidity()) {
+      e.preventDefault();
+      return;
+    }
+    refresh();
+    success.hidden = false;
+  });
+
+  // Enter inside a field should behave like clicking the button.
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submit.click();
+  });
+});
+</script>
