@@ -20,7 +20,7 @@ sections:
         De opzet van Yivi is zodanig dat persoonsgegevens, in de vorm van attributen, exclusief bij de gebruiker zelf in de Yivi-app op de eigen telefoon of tablet versleuteld worden opgeslagen, en dat je zelf bepaalt met wie je jouw persoonsgegevens deelt.
 
 
-        Attributen zijn een klein stukje data dat doorgaans een verklaring bevat over de eigenaar van het attribuut (bijv. '> 18 jaar'). Een attribuut is bijvoorbeeld je bankrekeningnummer, naam, huisadres, e-mailadres, 06-nummer of Burgerservicenummer (BSN). Niemand kan, ook de beheerders niet, zien bij welke uitgever je attributen ophaalt of met wie je jouw attributen deelt. Welke attributen je ophaalt of deelt kan eveneens niemand zien. Opgehaalde attributen kunnen alleen via de Yivi-app geraadpleegd en gedeeld worden. Het hele stelsel is op privacy by design gebaseerd.
+        Attributen zijn een klein stukje data dat doorgaans een verklaring bevat over de eigenaar van het attribuut (bijv. '> 18 jaar'). Een attribuut is bijvoorbeeld je bankrekeningnummer, naam, huisadres, e-mailadres, 06-nummer of Burgerservicenummer (BSN). De beheerders kunnen de inhoud van je attributen niet inzien en kunnen niet zien met wie je jouw attributen deelt. Opgehaalde attributen kunnen alleen via de Yivi-app geraadpleegd en gedeeld worden. Het hele stelsel is op privacy by design gebaseerd.
 
 
         Het doel van Yivi is om veilig en vertrouwelijk, op basis van dataminimalisatie, te kunnen inloggen, toegang te kunnen verschaffen, toe te stemmen en te ondertekenen bij derde partijen die authenticatieprocessen via Yivi uitvoeren.
@@ -60,7 +60,7 @@ sections:
         **2. Attributen ophalen bij Yivi**
 
 
-        Yivi geeft zelf een aantal attributen uit, zoals je e-mailadres en 06-nummer. Daarvoor sturen we een verificatiecode naar dat e-mailadres of 06-nummer. We gebruiken die gegevens alleen om de code te versturen en het attribuut uit te geven, en bewaren ze daarna niet. De grondslag is je toestemming, die je geeft door het attribuut aan te vragen.
+        Yivi geeft zelf een aantal attributen uit, zoals je e-mailadres, 06-nummer en bankrekeningnummer (IBAN). Voor je e-mailadres of 06-nummer sturen we een verificatiecode naar dat adres of nummer. Voor je IBAN controleren we dat de bankrekening van jou is. We gebruiken die gegevens alleen voor de verificatie en het uitgeven van het attribuut, en bewaren ze daarna niet. De grondslag is je toestemming, die je geeft door het attribuut aan te vragen.
 
 
         **3. Een paspoort, identiteitskaart of rijbewijs toevoegen**
@@ -91,24 +91,34 @@ sections:
         Omdat bij deze vergelijking **biometrische gegevens** worden verwerkt, een bijzondere categorie persoonsgegevens onder de AVG, doen we dit alleen met je **uitdrukkelijke toestemming** (artikel 9 lid 2 sub a AVG). De app vraagt je om deze toestemming voordat de scan start. Geef je geen toestemming, dan kan het document niet met gezichtsverificatie aan je wallet worden toegevoegd.
 
 
-        * **Waar:** de vergelijking vindt volledig plaats op servers die Yivi zelf beheert, in Nederland. We gebruiken software voor gezichtsverificatie van een softwareleverancier, Regula, die we binnen onze eigen infrastructuur draaien. Er worden geen gezichtsscans, foto's of andere persoonsgegevens naar Regula of naar andere derden gestuurd.
-
-        * **Hoe lang:** de gezichtsscan en de foto uit de chip worden alleen voor deze vergelijking gebruikt en direct daarna verwijderd. We slaan ze niet op en gebruiken ze niet voor andere doeleinden, zoals het trainen van software of het opbouwen van een database met gezichten.
-
-        * **Geautomatiseerd besluit:** de uitkomst van de vergelijking bepaalt automatisch of het document aan je wallet wordt toegevoegd. Denk je dat de uitkomst niet klopt, neem dan contact op via [support@yivi.app](mailto:support@yivi.app). Je kunt je situatie dan toelichten en deze door een medewerker laten beoordelen.
+        De vergelijking vindt volledig plaats binnen de eigen infrastructuur van Yivi in Nederland. We gebruiken software voor gezichtsverificatie van softwareleverancier Regula, die we zelf op die infrastructuur draaien. Regula is geen verwerker: er worden geen gezichtsscans, foto's of andere persoonsgegevens naar Regula gestuurd, en we delen deze gegevens niet met derden.
 
 
-        We hebben voor gezichtsverificatie een gegevensbeschermingseffectbeoordeling (DPIA) uitgevoerd, om de risico's voor gebruikers in kaart te brengen en te beperken.
+        De gezichtsscan en de foto uit de chip worden alleen voor deze vergelijking gebruikt en direct daarna verwijderd. We slaan ze niet op en gebruiken ze niet voor andere doeleinden, zoals het trainen van software of het opbouwen van een database met gezichten.
+
+
+        De uitkomst van de vergelijking bepaalt automatisch of het document aan je wallet wordt toegevoegd. Denk je dat de uitkomst niet klopt, neem dan contact op via [support@yivi.app](mailto:support@yivi.app). Je kunt je situatie dan toelichten en deze door een medewerker laten beoordelen.
   - section:
       title: Met wie delen we je gegevens?
       content: >-
         We verkopen je gegevens niet en delen ze niet met derden voor hun eigen doeleinden.
 
 
-        Voor het draaien van Yivi maken we gebruik van een beperkt aantal dienstverleners (verwerkers), bijvoorbeeld voor hosting en voor het versturen van e-mails en sms-berichten. Zij mogen je gegevens alleen in onze opdracht verwerken, onder een verwerkersovereenkomst met ons.
+        Voor het draaien van Yivi maken we gebruik van dienstverleners (verwerkers). Zij mogen je gegevens alleen in onze opdracht verwerken, onder een verwerkersovereenkomst met ons.
 
 
-        Gezichtsverificatie en de gegevens uit je identiteitsdocument worden uitsluitend verwerkt op servers die Yivi zelf beheert, in Nederland, en verlaten nooit de Europese Economische Ruimte (EER). Als we voor andere verwerkingen een dienstverlener buiten de EER inschakelen, doen we dat alleen met passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.
+        * Een hostingleverancier voor onze algemene IT-infrastructuur (servers en hosting), met datacenters binnen de EER.
+
+        * Een communicatiedienstverlener voor het versturen van sms-berichten met verificatiecodes en voor het verifiëren van je bankrekeningnummer (IBAN).
+
+
+        Een actuele lijst van de verwerkers die wij inschakelen, kun je opvragen via [support@yivi.app](mailto:support@yivi.app).
+
+
+        We geven je persoonsgegevens niet door naar landen buiten de Europese Economische Ruimte (EER). Gezichtsverificatie en de gegevens uit je identiteitsdocument worden uitsluitend verwerkt binnen de eigen infrastructuur van Yivi in Nederland.
+
+
+        Sommige organisaties die Yivi accepteren, doen dat via een tussenpartij (broker). In een beperkt aantal gevallen loopt een verificatiesessie daarbij tijdelijk via een technisch koppelcomponent dat door Yivi wordt gehost. Yivi geeft deze gegevens daarbij uitsluitend door in opdracht van de betrokken partijen, slaat ze niet op en gebruikt ze niet voor eigen doeleinden.
   - section:
       title: Hoe lang bewaren we je gegevens?
       content: >-
@@ -116,7 +126,7 @@ sections:
 
         * **Gegevens uit je identiteitsdocument:** niet bewaard nadat de attributen in je wallet zijn gezet.
 
-        * **E-mailadres of 06-nummer voor verificatie:** niet bewaard nadat het attribuut is uitgegeven.
+        * **E-mailadres, 06-nummer of IBAN voor verificatie:** niet bewaard nadat het attribuut is uitgegeven.
 
         * **App-ID, herstel-e-mailadres en gebruikslogboek:** zolang je Yivi-account bestaat. Als je je account verwijdert, verwijderen wij deze gegevens.
 
@@ -148,7 +158,7 @@ sections:
         Wil je een van deze rechten uitoefenen, mail dan naar [support@yivi.app](mailto:support@yivi.app). We reageren binnen een maand. Je kunt ook zelf je gebruikslogboek bekijken, je e-mailadres wijzigen en je account blokkeren of verwijderen in Mijn Yivi-account.
 
 
-        Ben je niet tevreden over hoe we met je gegevens omgaan, laat het ons dan weten. Je hebt ook het recht om een klacht in te dienen bij de [Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl).
+        Ben je niet tevreden over hoe we met je gegevens omgaan, laat het ons dan weten. Je hebt ook het recht om een klacht in te dienen bij de bevoegde toezichthoudende autoriteit voor gegevensbescherming (Autoriteit Persoonsgegevens).
   - section:
       title: Ben je verplicht je gegevens te verstrekken?
       content: >-

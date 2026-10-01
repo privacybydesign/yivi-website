@@ -19,7 +19,7 @@ sections:
         Yivi is designed so that personal data, in the form of 'attributes', is stored in encrypted form exclusively on the phone or tablet where you install the Yivi app. Another feature of Yivi is that you decide who your personal data is shared with.
 
 
-        An attribute is a small package of data that typically states a characteristic of its owner (e.g. 'over 18'). Examples include your bank account number, name, postal address, e-mail address, mobile number or Public Service Number (BSN). No one else, not even the operators, can see which issuers you get attributes from, or who you share them with. Nor can anyone else see what attributes you obtain or share. What's more, attributes can't be viewed or shared except using the Yivi app. The whole system is designed for privacy.
+        An attribute is a small package of data that typically states a characteristic of its owner (e.g. 'over 18'). Examples include your bank account number, name, postal address, e-mail address, mobile number or Public Service Number (BSN). The operators cannot see the content of your attributes, nor who you share them with. What's more, attributes can't be viewed or shared except using the Yivi app. The whole system is designed for privacy.
 
 
         Yivi's purpose is to enable secure, confidential, data-minimised logins, service access, consent and signing involving third-party authentication via the Yivi system.
@@ -59,7 +59,7 @@ sections:
         **2. Obtaining attributes from Yivi**
 
 
-        Yivi itself issues some attributes, such as your e-mail address and mobile number. To do so, we send a verification code to that e-mail address or mobile number. We only use that data to send the code and issue the attribute, and do not keep it after issuing. The legal basis is your consent, which you give by requesting the attribute.
+        Yivi itself issues some attributes, such as your e-mail address, mobile number and bank account number (IBAN). For your e-mail address or mobile number, we send a verification code to that address or number. For your IBAN, we verify that the bank account is yours. We only use that data to perform the verification and issue the attribute, and do not keep it after issuing. The legal basis is your consent, which you give by requesting the attribute.
 
 
         **3. Adding a passport, ID card or driver's license**
@@ -90,24 +90,34 @@ sections:
         Because this comparison involves **biometric data**, a special category of personal data under the GDPR, we only do this with your **explicit consent** (Article 9(2)(a) GDPR). The app asks for this consent before the scan. If you do not give consent, the document cannot be added to your wallet with face verification.
 
 
-        * **Where:** the comparison runs entirely on servers operated by Yivi in the Netherlands. We use face verification software from a software vendor, Regula, which we run within our own infrastructure. No face scans, photos or other personal data are sent to Regula or to any other third party.
-
-        * **How long:** the face scan and the chip photo are only used for this comparison and are deleted as soon as it is finished. We do not store them, and we do not use them for any other purpose, such as training software or building a database of faces.
-
-        * **Automated decision:** the result of the comparison determines automatically whether the document is added to your wallet. If you believe the result is wrong, you can contact us at [support@yivi.app](mailto:support@yivi.app) to explain your situation and have it reviewed by a person.
+        The comparison runs entirely within Yivi's own infrastructure in the Netherlands. We use face verification software from the software vendor Regula, which we run on that infrastructure ourselves. Regula is not a processor: no face scans, photos or other personal data are sent to Regula, and we do not share this data with third parties.
 
 
-        We have carried out a Data Protection Impact Assessment (DPIA) for face verification, to assess and limit the risks for users.
+        The face scan and the chip photo are only used for this comparison and are deleted as soon as it is finished. We do not store them, and we do not use them for any other purpose, such as training software or building a database of faces.
+
+
+        The result of the comparison determines automatically whether the document is added to your wallet. If you believe the result is wrong, you can contact us at [support@yivi.app](mailto:support@yivi.app) to explain your situation and have it reviewed by a person.
   - section:
       title: Who do we share your data with?
       content: >-
         We do not sell your data and do not share it with third parties for their own purposes.
 
 
-        We use a small number of service providers (processors) to run Yivi, for example for hosting and for sending e-mail and text messages. They may only process your data on our instructions and under a processing agreement with us.
+        We use service providers (processors) to run Yivi. They may only process your data on our instructions and under a processing agreement with us.
 
 
-        Face verification and the data from your identity document are processed exclusively on servers operated by Yivi in the Netherlands and never leave the European Economic Area (EEA). If we use a service provider outside the EEA for other processing, we only do so with appropriate safeguards, such as the EU Standard Contractual Clauses.
+        * A hosting provider for our general IT infrastructure (servers and hosting), with data centres within the EEA.
+
+        * A communications service provider for sending text messages (SMS) with verification codes and for verifying your bank account number (IBAN).
+
+
+        You can request an up-to-date list of the processors we use at [support@yivi.app](mailto:support@yivi.app).
+
+
+        We do not transfer your personal data outside the European Economic Area (EEA). Face verification and the data from your identity document are processed exclusively within Yivi's own infrastructure in the Netherlands.
+
+
+        Some organisations that accept Yivi do so through an intermediary (broker). In a limited number of cases, a verification session then passes temporarily through a technical connector component hosted by Yivi. Yivi only passes this data on at the instruction of the parties involved, does not store it and does not use it for its own purposes.
   - section:
       title: How long do we keep your data?
       content: >-
@@ -115,7 +125,7 @@ sections:
 
         * **Data from your identity document:** not stored after the attributes have been issued to your wallet.
 
-        * **E-mail address or mobile number for verification:** not stored after the attribute has been issued.
+        * **E-mail address, mobile number or IBAN for verification:** not stored after the attribute has been issued.
 
         * **App ID, recovery e-mail address and usage log:** for as long as your Yivi account exists. When you delete your account, we delete this data.
 
@@ -147,7 +157,7 @@ sections:
         To exercise your rights, e-mail [support@yivi.app](mailto:support@yivi.app). We will respond within one month. You can also view your usage log, change your e-mail address and block or delete your account yourself in My Yivi account.
 
 
-        If you are not satisfied with how we handle your data, please let us know. You also have the right to lodge a complaint with the Dutch Data Protection Authority, the [Autoriteit Persoonsgegevens](https://autoriteitpersoonsgegevens.nl/en).
+        If you are not satisfied with how we handle your data, please let us know. You also have the right to lodge a complaint with the competent data protection supervisory authority (in the Netherlands, the Autoriteit Persoonsgegevens).
   - section:
       title: Is providing your data required?
       content: >-
