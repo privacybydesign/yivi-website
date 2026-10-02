@@ -17,7 +17,7 @@ list_of_QA:
   - qa:
       question: Can Yivi be sold to a foreign company?
       answer: >-
-        No, this is contractually excluded. The contract between the Privacy by Design Foundation and Caesar Groep stipulates that Caesar cannot sell or transfer Yivi activities to another party without the foundation's consent. This is fundamentally different from competitors: iDIN, for example, has been acquired by Belgian Itsme, and Digidentity is owned by foreign investors. Yivi offers explicit protection against this.
+        No, this is contractually excluded. The contract between the Privacy by Design Foundation and Caesar Groep stipulates that Caesar cannot sell or transfer Yivi activities to another party without the foundation's consent.
   - qa:
       question: Where is my data hosted?
       answer: >-
@@ -26,23 +26,6 @@ list_of_QA:
       question: Is Yivi open source?
       answer: >-
         Yes, Yivi is fully open source software, licensed under the Apache 2.0 and GPL 3 licenses. This means the source code is publicly available and can be audited by anyone. Security researchers can audit the code, and no hidden functionality or backdoors are possible. View the source code on [GitHub](https://github.com/privacybydesign).
-  - qa:
-      question: Why is Yivi better than iDIN or Digidentity?
-      answer: >-
-        There are several important differences:
-
-
-        - **Ownership**: Yivi is in Dutch hands and cannot be sold to foreign parties. iDIN has been acquired by Belgian Itsme, Digidentity has foreign investors.
-
-        - **Privacy**: With Yivi you only share the data that's needed. With iDIN, a fixed set of data is always shared.
-
-        - **Transparency**: Yivi is fully open source, iDIN and Digidentity are not.
-
-        - **Hosting**: Yivi hosts in the Netherlands (Scaleway, TransIP), not with BigTech.
-
-        - **Address data**: Yivi retrieves address data directly from the BRP (always up to date), with iDIN/Itsme address data is often outdated.
-
-        - **Reach**: 17 million DigiD users can use Yivi. iDIN excludes customers of Knab, Triodos, Revolut and others.
   - qa:
       answer: >-
         You'll find a Yivi button on websites that offer Yivi. It'll probably

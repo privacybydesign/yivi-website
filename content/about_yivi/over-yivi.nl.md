@@ -22,7 +22,7 @@ sections:
       De merkrechten van Yivi liggen bij de Stichting Privacy by Design, een onafhankelijke Nederlandse stichting zonder winstoogmerk. De stichting heeft een contract met Caesar Groep om de merknaam Yivi te gebruiken voor verdere ontwikkeling en beheer.
 
       **Nederlands familiebedrijf**
-      Caesar Groep is een Nederlands familiebedrijf zonder beursnotering. Dit betekent dat er geen buitenlandse aandeelhouders zijn die invloed kunnen uitoefenen op de koers van Yivi. Anders dan concurrenten zoals Digidentity (in buitenlandse handen) of iDIN (overgenomen door Belgische Itsme), blijft Yivi volledig onder Nederlandse zeggenschap.
+      Caesar Groep is een Nederlands familiebedrijf zonder beursnotering. Dit betekent dat er geen buitenlandse aandeelhouders zijn die invloed kunnen uitoefenen op de koers van Yivi.
 
       **Hosting in Nederland en de EU**
       Alle hosting vindt plaats in Nederland en de EU, momenteel in Amsterdam bij Scaleway en TransIP. Jouw gegevens blijven dus onder Nederlandse en Europese wetgeving.

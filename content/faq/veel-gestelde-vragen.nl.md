@@ -17,7 +17,7 @@ list_of_QA:
   - qa:
       question: Kan Yivi verkocht worden aan een buitenlands bedrijf?
       answer: >-
-        Nee, dit is contractueel uitgesloten. Het contract tussen de Stichting Privacy by Design en Caesar Groep bepaalt dat Caesar de Yivi-activiteiten niet zonder instemming van de stichting kan verkopen of overdragen aan een andere partij. Dit is fundamenteel anders dan bij concurrenten: iDIN is bijvoorbeeld overgenomen door het Belgische Itsme, en Digidentity is in handen van buitenlandse investeerders. Yivi biedt expliciete bescherming hiertegen.
+        Nee, dit is contractueel uitgesloten. Het contract tussen de Stichting Privacy by Design en Caesar Groep bepaalt dat Caesar de Yivi-activiteiten niet zonder instemming van de stichting kan verkopen of overdragen aan een andere partij.
   - qa:
       question: Waar worden mijn gegevens gehost?
       answer: >-
@@ -26,23 +26,6 @@ list_of_QA:
       question: Is Yivi open source?
       answer: >-
         Ja, Yivi is volledig open source software, gelicentieerd onder de Apache 2.0 en GPL 3 licenties. Dit betekent dat de broncode publiek beschikbaar is en door iedereen gecontroleerd kan worden. Beveiligingsonderzoekers kunnen de code auditen, en er zijn geen verborgen functionaliteiten of backdoors mogelijk. Bekijk de broncode op [GitHub](https://github.com/privacybydesign).
-  - qa:
-      question: Waarom is Yivi beter dan iDIN of Digidentity?
-      answer: >-
-        Er zijn meerdere belangrijke verschillen:
-
-
-        - **Eigendom**: Yivi is in Nederlandse handen en kan niet worden verkocht aan buitenlandse partijen. iDIN is overgenomen door Belgische Itsme, Digidentity heeft buitenlandse investeerders.
-
-        - **Privacy**: Met Yivi deel je alleen de gegevens die nodig zijn. Bij iDIN wordt altijd een vaste set gegevens gedeeld.
-
-        - **Transparantie**: Yivi is volledig open source, iDIN en Digidentity niet.
-
-        - **Hosting**: Yivi host in Nederland (Scaleway, TransIP), niet bij BigTech.
-
-        - **Adresgegevens**: Yivi haalt adresdata rechtstreeks uit de BRP (altijd actueel), bij iDIN/Itsme zijn adresgegevens vaak verouderd.
-
-        - **Bereik**: 17 miljoen DigiD-gebruikers kunnen Yivi gebruiken. iDIN sluit klanten van Knab, Triodos, Revolut en anderen uit.
   - qa:
       question: Hoe log ik met Yivi in op een website?
       answer: >-

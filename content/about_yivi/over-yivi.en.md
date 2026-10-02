@@ -22,7 +22,7 @@ sections:
       The trademark rights of Yivi belong to the Privacy by Design Foundation, an independent Dutch non-profit foundation. The foundation has a contract with Caesar Groep to use the Yivi brand name for further development and management.
 
       **Dutch family business**
-      Caesar Groep is a Dutch family business without stock market listing. This means there are no foreign shareholders who can influence the direction of Yivi. Unlike competitors such as Digidentity (in foreign hands) or iDIN (acquired by Belgian Itsme), Yivi remains fully under Dutch control.
+      Caesar Groep is a Dutch family business without stock market listing. This means there are no foreign shareholders who can influence the direction of Yivi.
 
       **Hosting in the Netherlands and the EU**
       All hosting takes place in the Netherlands and the EU, currently in Amsterdam at Scaleway and TransIP. Your data therefore remains under Dutch and European legislation.
