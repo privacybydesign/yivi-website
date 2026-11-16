@@ -1,0 +1,329 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ $meetings := slice }}
+{{ with site.GetPage "/meetings" }}
+  {{ range first 1 .Pages }}
+    {{ $pagecontent = .Params }}
+    {{ $meetings = .Params.meetingslist }}
+    {{/* The meetings list is maintained in Dutch only; fall back to it when this language has no entries. */}}
+    {{ if not $meetings }}
+      {{ range .Translations }}
+        {{ if and (not $meetings) .Params.meetingslist }}{{ $meetings = .Params.meetingslist }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $content := $pagecontent }}
+
+<style>
+  .meetings-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .meetings-form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    display: block;
+    color: var(--yivi-fg-1);
+  }
+  .meetings-form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--yivi-fg-1);
+    background: #fff;
+    box-sizing: border-box;
+  }
+  .meetings-form-input:focus {
+    border-color: var(--yivi-primary);
+    box-shadow: 0 0 0 3px rgba(186, 51, 84, 0.1);
+  }
+  .meetings-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .meetings-form-message {
+    display: none;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .meetings-form-message.is-success {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .meetings-form-message.is-error {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Meetings accordion */
+  .meetings-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .meetings-item {
+    border-bottom: 1px solid var(--yivi-neutral-extra-light);
+    background: #fff;
+  }
+  .meetings-item:last-child { border-bottom: none; }
+  .meetings-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    padding: 20px 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--yivi-fg-1);
+    transition: background 0.15s;
+  }
+  .meetings-question:hover { background: var(--yivi-bg-tertiary, #EAF3F9); }
+  .meetings-chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--yivi-primary);
+    transition: transform 0.3s ease;
+  }
+  .meetings-item:has(.wrapper.is-open) .meetings-chevron { transform: rotate(180deg); }
+  .meetings-answer {
+    padding: 0 28px 24px;
+  }
+  .meetings-answer ol {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .meetings-answer ol li {
+    color: var(--yivi-fg-2, #444);
+    line-height: 1.6;
+  }
+  .meetings-file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    color: var(--yivi-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+  .meetings-file-link:hover { opacity: 0.8; }
+  .meetings-next .meetings-question { cursor: default; }
+  .meetings-next .meetings-question:hover { background: transparent; }
+  .meetings-next .meetings-question .yivi-eyebrow { color: var(--yivi-primary); }
+</style>
+
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "community"}} · Meetings</div>
+    <h1 class="products-title">{{ $content.title }}</h1>
+    <div class="products-lede">{{ $content.description | markdownify }}</div>
+  </div>
+</section>
+
+<!-- ── SUBSCRIPTION FORM ── -->
+<section class="bg-beige-light">
+  <div class="container-col" style="max-width: 640px;">
+    <div>
+      <h2>{{ i18n "meetings-subscribe-title" }}</h2>
+      <p style="color: var(--yivi-fg-3); margin-top: 8px;">{{ i18n "meetings-subscribe-description" }}</p>
+    </div>
+
+    <form id="listmonk-form" style="display: flex; flex-direction: column; gap: 20px;">
+      <input type="hidden" name="nonce" />
+
+      <div class="meetings-form-field">
+        <label for="email" class="meetings-form-label">{{ i18n "meetings-email" }} *</label>
+        <input type="email" id="email" name="email" required
+          placeholder="{{ i18n "meetings-email-placeholder" }}"
+          class="meetings-form-input" />
+      </div>
+
+      <div class="meetings-form-field">
+        <label for="name" class="meetings-form-label">{{ i18n "meetings-name" }}</label>
+        <input type="text" id="name" name="name"
+          placeholder="{{ i18n "meetings-name-placeholder" }}"
+          class="meetings-form-input" />
+      </div>
+
+      <!-- Yivi Meetup list is always subscribed -->
+      <input type="hidden" name="l" value="cdb976ea-b155-441c-ab25-8ffe86907723" />
+
+      <label class="meetings-checkbox-row">
+        <input type="checkbox" name="l" value="c60003e9-d8c8-4282-b455-f72b204dfe51"
+          style="width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--yivi-primary);" />
+        <span style="font-size: 0.95rem; color: var(--yivi-fg-2);">{{ i18n "meetings-list-updates-label" }}</span>
+      </label>
+
+      <div>
+        <altcha-widget challengeurl="https://listmonk.yivi.app/api/public/captcha/altcha"></altcha-widget>
+      </div>
+
+      <div id="form-message" class="meetings-form-message"></div>
+
+      <div>
+        <button type="submit" id="form-submit" class="yvi-btn yvi-btn--primary">
+          <span id="submit-text">{{ i18n "meetings-subscribe-button" }}</span>
+          <span id="submit-loading" style="display:none;">{{ i18n "meetings-subscribe-loading" }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+{{ $upcoming := slice }}
+{{ $previous := slice }}
+{{ range $meetings }}
+  {{ if .upcoming }}{{ $upcoming = $upcoming | append . }}{{ else }}{{ $previous = $previous | append . }}{{ end }}
+{{ end }}
+
+<!-- ── NEXT MEETING ── -->
+{{ with $upcoming }}
+<section>
+  <div class="container-col" style="max-width: 860px;">
+    <h2>{{ i18n "meetings-next" }}</h2>
+    <ul class="meetings-list meetings-next">
+      {{ range . }}
+      <li class="meetings-item">
+        <h3 class="meetings-question">
+          <span>{{ .title }}</span>
+          <span class="yivi-eyebrow">{{ i18n "meetings-next" }}</span>
+        </h3>
+        <div class="meetings-answer container-markdown">
+          {{ with .description }}<div>{{ . | markdownify }}</div>{{ end }}
+          {{ with .program }}
+          <ol>
+            {{ range . }}
+            <li>
+              {{ .content | markdownify }}
+              {{ with .files }}
+              {{ range . }}
+              <a href="{{ .file }}" target="_blank" class="meetings-file-link">{{ .filename }}</a>
+              {{ end }}
+              {{ end }}
+            </li>
+            {{ end }}
+          </ol>
+          {{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+<!-- ── PREVIOUS MEETINGS ── -->
+{{ with $previous }}
+<section>
+  <div class="container-col" style="max-width: 860px;">
+    <h2>{{ i18n "meetings-previous" }}</h2>
+
+    <ul class="meetings-list accordion">
+      {{ range . }}
+      {{ $meeting := . }}
+      <li class="meetings-item accordion-item">
+        <button type="button" class="meetings-question">
+          <span>{{ $meeting.title }}</span>
+          <svg class="meetings-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="wrapper">
+          <div class="overflow-hidden">
+            <div class="meetings-answer container-markdown">
+              {{ with $meeting.description }}<div>{{ . | markdownify }}</div>{{ end }}
+              {{ with $meeting.program }}
+              <ol>
+                {{ range . }}
+                <li>
+                  {{ .content | markdownify }}
+                  {{ with .files }}
+                  {{ range . }}
+                  <a href="{{ .file }}" target="_blank" class="meetings-file-link">{{ .filename }}</a>
+                  {{ end }}
+                  {{ end }}
+                </li>
+                {{ end }}
+              </ol>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/altcha/dist/altcha.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('listmonk-form');
+    const messageDiv = document.getElementById('form-message');
+    const submitText = document.getElementById('submit-text');
+    const submitLoading = document.getElementById('submit-loading');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Show loading state
+        submitText.style.display = 'none';
+        submitLoading.style.display = '';
+        messageDiv.classList.remove('is-success', 'is-error');
+        messageDiv.style.display = 'none';
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('https://listmonk.yivi.app/subscription/form', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                messageDiv.textContent = '{{ i18n "meetings-subscribe-success" }}';
+                messageDiv.classList.add('is-success');
+                messageDiv.style.display = '';
+                form.reset();
+            } else {
+                throw new Error('{{ i18n "meetings-subscribe-error" }}');
+            }
+        } catch (error) {
+            messageDiv.textContent = error.message || '{{ i18n "meetings-subscribe-error" }}';
+            messageDiv.classList.add('is-error');
+            messageDiv.style.display = '';
+        } finally {
+            submitText.style.display = '';
+            submitLoading.style.display = 'none';
+        }
+    });
+});
+</script>
+
+{{ end }}

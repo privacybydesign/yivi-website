@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+    lang="{{ or site.Language.LanguageCode site.Language.Lang }}"
+    dir="{{ or site.Language.LanguageDirection `ltr` }}"
+>
+    <head>
+        {{ partial "head.html" . }}
+    </head>
+    <body
+        class="max-w-screen-2xl flex flex-col mx-auto min-h-dvh relative bg-beige"
+    >
+    <!-- Warning Header -->
+        <!-- <div class="w-full warning text-white text-center p-2">
+            ⚠️ Gebruikers die hun persoonsgegevens in de Yivi app proberen te laden via Gemeente Nijmegen, kunnen foutmeldingen verwachten i.v.m. gepland onderhoud bij de Gemeente. Probeer het later a.u.b. opnieuw.<br/>
+            ----- <br/>
+            ⚠️ Users trying to issue their personal data via Gemeente Nijmegen can expect errors because of planned maintenance on their part. Please try again later.
+        </div> -->
+
+        <header>{{ partial "header.html" . }}</header>
+        <main class="overflow-hidden flex-1">
+            {{ block "main" . }}{{ end }}
+        </main>
+        <footer>{{ partial "footer.html" . }}</footer>
+    </body>
+</html>

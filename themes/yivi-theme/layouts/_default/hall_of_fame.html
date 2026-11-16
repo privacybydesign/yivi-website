@@ -1,0 +1,23 @@
+{{ define "main" }}
+
+{{ $sections := .Params.sections }}
+<section>
+    <div class="container-col">
+        {{ with $sections.intro }}{{ if .visibility }}
+        <h1>{{ .title }}</h1>
+        <div class="container-markdown font-bold">{{ .content | markdownify }}</div>
+        {{ end }}{{ end }}
+
+        <div class="flex flex-col gap-12">
+            {{ range slice "developers" "researchers" }}
+            {{ with index $sections . }}{{ if .visibility }}
+            <div class="flex flex-col gap-4">
+                <h3>{{ .title }}</h3>
+                <div class="container-markdown">{{ .content | markdownify }}</div>
+            </div>
+            {{ end }}{{ end }}
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

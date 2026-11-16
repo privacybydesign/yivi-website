@@ -1,0 +1,51 @@
+{{- $nl := eq .Page.Language.Lang "nl" -}}
+{{- $c := dict
+  "inc" (dict "color" "#e12747" "fg" "#fff" "label" (cond $nl "Inkomen" "Income"))
+  "hou" (dict "color" "#9cc8e6" "fg" "#0b3550" "label" (cond $nl "Wonen" "Housing"))
+  "sub" (dict "color" "#f5a300" "fg" "#3d2800" "label" (cond $nl "Toeslagen" "Allowances"))
+  "oth" (dict "color" "#e3e3e3" "fg" "#555" "label" (cond $nl "Niet gevraagd" "Not requested"))
+-}}
+{{- $tx := slice
+  (dict "d" "24-10" "who" (cond $nl "Werkgever B.V." "Employer Ltd") "what" (cond $nl "Salaris oktober" "Salary October") "amt" "+ 1.240,00" "cat" "inc" "sub" (cond $nl "salaris" "salary"))
+  (dict "d" "20-10" "who" "Belastingdienst/Toeslagen" "what" (cond $nl "Huurtoeslag" "Housing allowance") "amt" "+ 312,00" "cat" "sub" "sub" (cond $nl "huurtoeslag" "housing allowance"))
+  (dict "d" "20-10" "who" "Belastingdienst/Toeslagen" "what" (cond $nl "Zorgtoeslag" "Healthcare allowance") "amt" "+ 131,00" "cat" "sub" "sub" (cond $nl "zorgtoeslag" "healthcare allowance"))
+  (dict "d" "18-10" "who" (cond $nl "Apotheek De Linde" "De Linde pharmacy") "what" (cond $nl "Eigen bijdrage" "Personal contribution") "amt" "- 18,50" "cat" "oth" "sub" (cond $nl "zorgkosten" "medical"))
+  (dict "d" "15-10" "who" (cond $nl "Vakbond" "Trade union") "what" (cond $nl "Contributie" "Membership fee") "amt" "- 24,00" "cat" "oth" "sub" (cond $nl "contributie" "membership"))
+  (dict "d" "09-10" "who" (cond $nl "Supermarkt" "Supermarket") "what" (cond $nl "Pinbetaling" "Card payment") "amt" "- 64,30" "cat" "oth" "sub" (cond $nl "boodschappen" "groceries"))
+  (dict "d" "03-10" "who" (cond $nl "Zorgverzekeraar" "Health insurer") "what" (cond $nl "Premie oktober" "Premium October") "amt" "- 148,00" "cat" "oth" "sub" (cond $nl "zorgverzekering" "health insurance"))
+  (dict "d" "01-10" "who" (cond $nl "Woonstichting" "Housing association") "what" (cond $nl "Huur oktober" "Rent October") "amt" "- 790,00" "cat" "hou" "sub" (cond $nl "huur" "rent"))
+-}}
+<style>
+.cat-tx{margin:2rem 0;border:1px solid #e3e3e1;border-radius:12px;overflow:hidden;background:#fff;font-size:0.9rem}
+.cat-tx .hd{display:flex;justify-content:space-between;gap:1rem;padding:0.8rem 1.1rem;background:#f3f3f3;font-family:'opensans_bold',sans-serif;font-size:0.8rem;letter-spacing:0.04em;text-transform:uppercase;color:#555}
+.cat-tx .row{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 6.5rem 9rem;gap:0.75rem;align-items:center;padding:0.65rem 1.1rem;border-top:1px solid #eee}
+.cat-tx .row.muted{color:#888}
+.cat-tx .who{font-family:'opensans_bold',sans-serif;color:#111;line-height:1.25}
+.cat-tx .muted .who{color:#888}
+.cat-tx .what{font-size:0.8rem;line-height:1.3}
+.cat-tx .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-tx .tag{display:inline-block;padding:0.15rem 0.55rem;border-radius:999px;font-size:0.75rem;line-height:1.4;white-space:nowrap}
+.cat-tx .tag small{opacity:0.85;font-size:0.7rem}
+.cat-tx .sum{display:flex;flex-wrap:wrap;gap:0.6rem 1.4rem;padding:0.9rem 1.1rem;border-top:2px solid #e3e3e1;background:#fafafa}
+.cat-tx .sum span{display:inline-flex;align-items:center;gap:0.45rem}
+.cat-tx .dot{width:0.7rem;height:0.7rem;border-radius:50%;display:inline-block}
+@media (max-width:640px){.cat-tx .row{grid-template-columns:minmax(0,1fr) auto;row-gap:0.3rem}.cat-tx .date{display:none}.cat-tx .tag-cell{grid-column:1/-1}}
+</style>
+<figure class="cat-tx" aria-label="{{ cond $nl "Voorbeeld van gecategoriseerde banktransacties" "Example of categorised bank transactions" }}">
+  <div class="hd"><span>{{ cond $nl "Rekening van een (fictieve) inwoner, oktober" "A (fictional) resident's account, October" }}</span><span>{{ cond $nl "Categorie" "Category" }}</span></div>
+  {{- range $tx }}
+  {{- $k := index $c .cat }}
+  <div class="row{{ if eq .cat "oth" }} muted{{ end }}">
+    <div class="date">{{ .d }}</div>
+    <div><div class="who">{{ .who }}</div><div class="what">{{ .what }}</div></div>
+    <div class="amt">{{ .amt }}</div>
+    <div class="tag-cell"><span class="tag" style="background:{{ $k.color }};color:{{ $k.fg }};">{{ if eq .cat "oth" }}{{ .sub }}{{ else }}{{ $k.label }} <small>· {{ .sub }}</small>{{ end }}</span></div>
+  </div>
+  {{- end }}
+  <div class="sum">
+    <strong style="font-family:'opensans_bold',sans-serif; flex-basis:100%;">{{ cond $nl "Gedeeld met de gemeente (gemiddeld per maand, afgerond):" "Shared with the municipality (monthly average, rounded):" }}</strong>
+    <span><i class="dot" style="background:#e12747"></i>{{ cond $nl "Inkomen, salaris" "Income, salary" }} 1240</span>
+    <span><i class="dot" style="background:#9cc8e6"></i>{{ cond $nl "Wonen, huur" "Housing, rent" }} -790</span>
+    <span><i class="dot" style="background:#f5a300"></i>{{ cond $nl "Toeslagen, huurtoeslag" "Allowances, housing allowance" }} 310</span>
+  </div>
+</figure>

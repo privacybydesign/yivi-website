@@ -1,0 +1,215 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/how_yivi_works" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+<style>
+  /* ── SETUP STEPS GRID ── */
+  .setup-steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+  @media (min-width: 768px) {
+    .setup-steps-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .setup-step-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  .setup-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--yivi-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .setup-step-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .setup-step-card p {
+    color: var(--yivi-fg-3);
+    flex: 1;
+  }
+  .setup-step-card img {
+    margin-top: auto;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  /* ── EVERYDAY USES CARDS ── */
+  .uses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 2rem;
+  }
+  @media (min-width: 768px) {
+    .uses-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .uses-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .uses-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .uses-card-body {
+    padding: 1.5rem 1.75rem 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .uses-card-body h3 {
+    margin: 0;
+  }
+</style>
+
+{{ $content := $pagecontent.how_yivi_works }}
+{{ if eq $content.visibility true }}
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-users"}} · {{i18n "how-yivi-works"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.setup }}
+{{ if eq $content.visibility true }}
+<!-- ── SETUP ── -->
+<section class="bg-beige-light">
+  <div class="container-col">
+    <h2>{{$content.title}}</h2>
+    <div class="container-markdown">{{$content.content | markdownify}}</div>
+    <div class="setup-steps-grid">
+      {{ range $i, $item := $content.steps }}
+      <div class="setup-step-card">
+        <div class="flex items-center gap-3">
+          <span class="setup-step-number">{{add $i 1}}</span>
+          <h3>{{$item.step.title}}</h3>
+        </div>
+        <p>{{$item.step.description}}</p>
+        <img src="{{$item.step.image}}" alt="{{$item.step.imageAltText}}" />
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.add_your_data }}
+{{ if eq $content.visibility true }}
+<!-- ── ADD YOUR DATA ── -->
+<section>
+  <div class="container-row">
+    <div class="flex flex-col gap-6 justify-center">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+      <a href="{{ relLangURL "storing_and_sharing" }}" class="button">{{i18n "add-data"}}</a>
+    </div>
+    <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="rounded-lg" style="max-height: 520px; object-fit: cover;" />
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.everyday_uses }}
+{{ if eq $content.visibility true }}
+<!-- ── EVERYDAY USES ── -->
+<section class="bg-beige-light">
+  <div class="container-col">
+    <h2>{{$content.title}}</h2>
+    <div class="uses-grid">
+      {{ $mobile := $content.login_mobile }}
+      <div class="uses-card">
+        <img src="{{$mobile.image}}" alt="{{$mobile.imageAltText}}" />
+        <div class="uses-card-body">
+          <h3>{{$mobile.title}}</h3>
+          <div class="container-markdown">{{$mobile.content | markdownify}}</div>
+        </div>
+      </div>
+      {{ $laptop := $content.login_laptop }}
+      <div class="uses-card">
+        <img src="{{$laptop.image}}" alt="{{$laptop.imageAltText}}" />
+        <div class="uses-card-body">
+          <h3>{{$laptop.title}}</h3>
+          <div class="container-markdown">{{$laptop.content | markdownify}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.yivi_benefits }}
+{{ if eq $content.visibility true }}
+<!-- ── YIVI BENEFITS ── -->
+<section class="bg-yivi-blue">
+  <div class="container-col" style="max-width: 900px;">
+    <h2>{{$content.title}}</h2>
+    <ul class="flex flex-col gap-6 py-4">
+      {{ range $content.benefits }}
+      <li>
+        <div class="flex gap-4">
+          <img src="/icons/check-circle-solid.svg" alt="checkmark" class="w-10 shrink-0" />
+          <div>
+            <p class="font-bold">{{.benefit.title}}</p>
+            <p>{{.benefit.description}}</p>
+          </div>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+    <div class="container-markdown">{{$content.summary | markdownify}}</div>
+    <a href="{{ relLangURL "privacy_and_security" }}" class="button">{{i18n "about-privacy"}}</a>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.take_back_control }}
+{{ if eq $content.visibility true }}
+<!-- ── DOWNLOAD ── -->
+<section id="download">
+  <div class="container-row gap-8 px-8 md:pr-0 md:mr-0 2xl:pl-40 max-w-full">
+    <div class="flex flex-col gap-4 justify-center">
+      <h2 class="mb-4">{{$content.title}}</h2>
+      {{ with $content.subtitle }}<h3>{{.}}</h3>{{ end }}
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+      {{partial "appstores.html" .}}
+    </div>
+    <img class="rounded-md min-h-[500px] h-fit" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

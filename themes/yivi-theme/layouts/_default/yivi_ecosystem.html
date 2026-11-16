@@ -1,0 +1,73 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/yivi_ecosystem" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+{{ $content := $pagecontent.ecosystem_about }}
+{{ if eq $content.visibility true }}
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "community"}} · {{i18n "ecosystem"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.ecosystem_illustrated }}
+{{ if eq $content.visibility true }}
+<!-- ── ECOSYSTEM ILLUSTRATED ── -->
+<section class="bg-beige-light">
+  <div class="container-col">
+    <h2>{{$content.title}}</h2>
+    <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="rounded-lg w-full" style="max-width: 900px; margin: 0 auto; display: block;">
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.wallet }}
+{{ if eq $content.visibility true }}
+<!-- ── WALLET ── -->
+<section>
+  <div class="container-row">
+    <div class="flex flex-col gap-6 justify-center">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+    <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="rounded-lg" style="max-height: 500px; object-fit: contain;">
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.issuers }}
+{{ if eq $content.visibility true }}
+<!-- ── ISSUERS ── -->
+<section class="bg-beige-light">
+  <div class="container-row">
+    <div class="flex flex-col gap-6 justify-center">
+      <span style="color: var(--yivi-primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em;">{{$content.subtitle}}</span>
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+    <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="rounded-lg" style="max-height: 360px; object-fit: contain;">
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.verifiers }}
+{{ if eq $content.visibility true }}
+<!-- ── VERIFIERS ── -->
+<section>
+  <div class="container-row">
+    <img src="{{$content.image}}" alt="{{$content.imagealttext}}" class="rounded-lg" style="max-height: 360px; object-fit: contain;">
+    <div class="flex flex-col gap-6 justify-center">
+      <span style="color: var(--yivi-primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em;">{{$content.subtitle}}</span>
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

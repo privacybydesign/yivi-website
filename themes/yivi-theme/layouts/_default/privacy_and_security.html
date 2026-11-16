@@ -1,0 +1,109 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/privacy_and_security" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+<style>
+  /* ── HERO ── */
+  .privacy-hero {
+    background: linear-gradient(180deg, #F2F8FD 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--yivi-neutral-extra-light);
+    padding: 72px 0 48px;
+  }
+  .privacy-hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+</style>
+
+{{ $content := $pagecontent.privacy_and_security }}
+{{ if eq $content.visibility true }}
+<!-- ── HERO ── -->
+<section class="privacy-hero">
+  <div class="privacy-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-users" | default "For users"}} · {{i18n "privacy-and-security"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+
+{{ end }}
+
+{{ $content = $pagecontent.complete_control }}
+{{ if eq $content.visibility true }}
+<!-- ── COMPLETE CONTROL ── -->
+<section class="bg-beige-light">
+  <div class="container-row">
+    <div class="grid gap-4 h-fit">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+    <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="rounded-lg" style="max-height: 460px; object-fit: cover;" />
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.only_share_necessary }}
+{{ if eq $content.visibility true }}
+<!-- ── ONLY SHARE NECESSARY ── -->
+<section>
+  <div class="container-row">
+    <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="rounded-lg" style="max-height: 460px; object-fit: cover;" />
+    <div class="grid gap-4 h-fit">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.governance_protection }}
+{{ if eq $content.visibility true }}
+<!-- ── STRUCTURAL PROTECTION DETAIL ── -->
+<section class="bg-beige-light">
+  <div class="container-col" style="max-width: 900px;">
+    <h2>{{$content.title}}</h2>
+    <div class="container-markdown">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.yivi_is_free }}
+{{ if eq $content.visibility true }}
+<!-- ── YIVI IS FREE ── -->
+<section class="bg-yivi-blue">
+  <div class="container-col" style="max-width: 900px;">
+    <h2>{{$content.title}}</h2>
+    <div class="container-markdown">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.developed_by }}
+{{ if eq $content.visibility true }}
+<!-- ── TRUSTED SOURCE ── -->
+<section>
+  <div class="container-col" style="max-width: 900px;">
+    <h2>{{$content.title}}</h2>
+    <div class="container-markdown">{{$content.content | markdownify}}</div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.take_back_control }}
+{{ if eq $content.visibility true }}
+<!-- ── TAKE BACK CONTROL ── -->
+<section class="bg-yivi-blue" id="download">
+  <div class="container-row gap-8 px-8 md:pr-0 md:mr-0 2xl:pl-40 max-w-full">
+    <div class="flex flex-col gap-4 justify-center">
+      <h2 class="mb-4">{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+      {{partial "appstores.html" .}}
+    </div>
+    <img class="rounded-md md:rounded-r-none min-h-[500px] h-fit" src="{{$content.image}}" alt="{{$content.imageAltText}}" />
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="grid justify-center h-full">
+    <div class="flex flex-col p-16 w-fit gap-3 text-center">
+
+        <h1>ERROR 404</h1>
+        <p>{{i18n "404-not-exist"}}</p>
+        <p>{{i18n "404-old-link"}}</p>
+
+                <a
+            href="/"
+            class="text-yivi font-bold border-b w-fit mx-auto border-yivi border-opacity-0 hover:border-opacity-100 transition-all uppercase"
+        >
+            {{i18n "back-to-home"}}
+        </a>
+    </div>
+</section>
+{{ end }}

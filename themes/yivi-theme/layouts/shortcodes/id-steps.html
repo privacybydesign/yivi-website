@@ -1,0 +1,143 @@
+{{/*
+  id-steps: interactive step carousel reused from the international
+  digital identity page. Pulls the how_it_works steps (images, titles,
+  descriptions) from the /international_digital_identity page bundle so
+  it stays language-aware and in sync with that page.
+*/}}
+{{ $content := "" }}
+{{ with site.GetPage "/international_digital_identity" }}{{ range first 1 .Pages }}{{ $content = .Params }}{{ end }}{{ end }}
+{{ if and $content $content.how_it_works }}
+{{ $uid := printf "idsteps-%d" .Ordinal }}
+<style>
+  .idsteps-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+    margin: 8px 0 16px;
+  }
+  @media (max-width: 900px) {
+    .idsteps-layout { grid-template-columns: 1fr; }
+    .idsteps-img-panel { order: -1; }
+  }
+  .idsteps-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .idsteps-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .idsteps-btn:hover:not(.active) { background: #f5f5f5; }
+  .idsteps-btn.active {
+    background: var(--yivi-bg-tertiary, #EAF3F9);
+    border-color: var(--yivi-primary, #004c92);
+  }
+  .idsteps-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--yivi-neutral-extra-light, #eee);
+    color: var(--yivi-fg-3, #666);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .idsteps-btn.active .idsteps-num {
+    background: var(--yivi-primary, #004c92);
+    color: #fff;
+  }
+  .idsteps-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--yivi-fg-1, #1a1a1a);
+    margin: 0 0 3px;
+  }
+  .idsteps-desc {
+    font-size: 0.875rem;
+    color: var(--yivi-fg-3, #666);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .idsteps-img-panel {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .idsteps-track {
+    position: relative;
+    width: 260px;
+  }
+  .idsteps-spacer {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1350 / 2760;
+  }
+  .idsteps-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    margin: 0;
+  }
+  .idsteps-img.active { opacity: 1; }
+</style>
+
+<div class="idsteps-layout" id="{{ $uid }}">
+  <div class="idsteps-nav">
+    {{ range $i, $step := $content.how_it_works.steps }}
+    <button class="idsteps-btn{{ if eq $i 0 }} active{{ end }}" data-step="{{ $i }}" type="button">
+      <span class="idsteps-num">{{ add $i 1 }}</span>
+      <div>
+        <p class="idsteps-title">{{ $step.title }}</p>
+        <p class="idsteps-desc">{{ $step.description }}</p>
+      </div>
+    </button>
+    {{ end }}
+  </div>
+  <div class="idsteps-img-panel">
+    <div class="idsteps-track">
+      <span class="idsteps-spacer"></span>
+      {{ range $i, $step := $content.how_it_works.steps }}
+      <img src="{{ $step.image }}" alt="{{ $step.title }}" class="idsteps-img{{ if eq $i 0 }} active{{ end }}" loading="lazy" />
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('{{ $uid }}');
+  if (!root) return;
+  var btns = root.querySelectorAll('.idsteps-btn');
+  var imgs = root.querySelectorAll('.idsteps-img');
+  function goTo(n) {
+    btns.forEach(function (b, i) { b.classList.toggle('active', i === n); });
+    imgs.forEach(function (im, i) { im.classList.toggle('active', i === n); });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { goTo(i); });
+  });
+})();
+</script>
+{{ end }}

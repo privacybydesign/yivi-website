@@ -1,0 +1,122 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $isNL := eq $lang "nl" -}}
+
+<!-- Hero -->
+<section class="contact-hero">
+  <div class="contact-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary);">Contact</div>
+    <h1 class="contact-title">
+      {{ if $isNL }}Neem contact op met het Yivi&#8209;team.{{ else }}Talk to the Yivi&nbsp;team.{{ end }}
+    </h1>
+    <p class="contact-lede">
+      {{ if $isNL }}
+        Wilt u meer weten over hoe Yivi uw organisatie kan helpen bij het implementeren van digitale identiteit? Neem contact op voor een vrijblijvend gesprek.
+      {{ else }}
+        Would you like to know more about how Yivi can help your organisation implement digital identity? Get in touch for an informal conversation.
+      {{ end }}
+    </p>
+    <p class="contact-lede" style="color: var(--yivi-fg-3);">
+      {{ if $isNL }}
+        We helpen u graag verder met het maken van de juiste keuze voor uw digitale identiteitsbehoeften.
+      {{ else }}
+        We'll gladly help you make the right choice for your digital identity needs.
+      {{ end }}
+    </p>
+  </div>
+</section>
+
+<!-- Channel cards -->
+<section class="contact-channels">
+  <div class="contact-container">
+    <div class="contact-channels-grid">
+
+      <!-- Email -->
+      <div class="contact-channel">
+        <div class="contact-channel-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div class="contact-channel-tag yivi-eyebrow">{{ if $isNL }}E-mail{{ else }}Email{{ end }}</div>
+        <h3>{{ if $isNL }}Stuur ons een bericht{{ else }}Send us a message{{ end }}</h3>
+        <p>{{ if $isNL }}Voor vragen, opmerkingen of verzoeken. We reageren meestal binnen één werkdag.{{ else }}For questions, comments or requests. We usually reply within one business day.{{ end }}</p>
+        <a class="yvi-link" href="mailto:support@yivi.app">support@yivi.app →</a>
+      </div>
+
+      <!-- Slack -->
+      <div class="contact-channel">
+        <div class="contact-channel-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </div>
+        <div class="contact-channel-tag yivi-eyebrow">Slack</div>
+        <h3>{{ if $isNL }}Technische community{{ else }}Technical community{{ end }}</h3>
+        <p>{{ if $isNL }}Meedenken, discussiëren en bouwen met de Yivi-community. Voor ontwikkelaars en integratoren.{{ else }}Think along, discuss and build with the Yivi community. For developers and integrators.{{ end }}</p>
+        <a class="yvi-link" href="https://irmacard.slack.com/" target="_blank" rel="noopener">{{ if $isNL }}Ga naar Slack community →{{ else }}Join Slack community →{{ end }}</a>
+      </div>
+
+      <!-- Address -->
+      <div class="contact-channel">
+        <div class="contact-channel-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-channel-tag yivi-eyebrow">{{ if $isNL }}Adres{{ else }}Address{{ end }}</div>
+        <h3>Yivi B.V.</h3>
+        <p>Janssoniuslaan 80 · 3528 AJ Utrecht · {{ if $isNL }}Nederland{{ else }}Netherlands{{ end }}</p>
+        <a class="yvi-link" href="https://www.openstreetmap.org/?mlat=52.0651612&amp;mlon=5.0835262#map=17/52.0651612/5.0835262" target="_blank" rel="noopener">{{ if $isNL }}Open in Maps →{{ else }}Open in Maps →{{ end }}</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="contact-map-section">
+  <div class="contact-container">
+    <div class="contact-map-label yivi-eyebrow" style="color:var(--yivi-fg-3); margin-bottom: 12px;">
+      {{ if $isNL }}Bezoekadres — Janssoniuslaan 80, 3528 AJ Utrecht{{ else }}Visit us — Janssoniuslaan 80, 3528 AJ Utrecht{{ end }}
+    </div>
+    <div class="contact-map-frame">
+      <iframe
+        title="{{ if $isNL }}Kaart Yivi kantoor{{ else }}Map Yivi office{{ end }}"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=5.0735%2C52.0601%2C5.0935%2C52.0701&amp;layer=mapnik&amp;marker=52.0651612%2C5.0835262"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer"
+        style="pointer-events: none;"
+      ></iframe>
+    </div>
+    <a class="yvi-link" style="font-size:13px; margin-top:8px; display:inline-block;" href="https://www.openstreetmap.org/?mlat=52.0651612&amp;mlon=5.0835262#map=17/52.0651612/5.0835262" target="_blank" rel="noopener">
+      {{ if $isNL }}Bekijk op OpenStreetMap →{{ else }}View on OpenStreetMap →{{ end }}
+    </a>
+  </div>
+</section>
+
+<!-- Contact form -->
+<section class="contact-form-section">
+  <div class="contact-container contact-form-grid">
+
+    <!-- Left: form intro -->
+    <div>
+      <h2 class="contact-form-title">{{ if $isNL }}Liever dat wij u bellen?{{ else }}Prefer we call you?{{ end }}</h2>
+      <p class="contact-form-lede">{{ if $isNL }}Vul het formulier in — dan nemen we binnen één werkdag contact op.{{ else }}Fill in the form — we'll get back within one business day.{{ end }}</p>
+      <div class="contact-aside">
+        <div class="contact-aside-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ if $isNL }}Binnen 1 werkdag reactie{{ else }}Reply within 1 business day{{ end }}
+        </div>
+        <div class="contact-aside-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          {{ if $isNL }}Veilig en vertrouwelijk{{ else }}Secure and confidential{{ end }}
+        </div>
+        <div class="contact-aside-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          {{ if $isNL }}Direct contact met een expert{{ else }}Direct contact with an expert{{ end }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: contact form -->
+    {{ partial "contact_form.html" (dict "bare" false) }}
+
+  </div>
+</section>
+{{ end }}
