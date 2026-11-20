@@ -248,7 +248,7 @@ list_of_QA:
 
 
 
-        **Yivi-button op je website** Om je klant te inloggen met Yivi.
+        **Yivi-button op je website** Om je klant te laten inloggen met Yivi.
 
 
         **Yivi-serverapplicatie** De server is de spil tussen je website en je klant. Na het klikken op de inlogknop maakt de server een sessie aan die een QR-code genereert. Daarmee kan de connectie gelegd worden met de Yivi-app van de klant.

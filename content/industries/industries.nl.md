@@ -30,7 +30,7 @@ sections:
         **Toepassingen:**
         - Privacyvriendelijke klantonboarding in het niet-BSN-domein
         - Gebruik van self-sovereign identity in plaats van iDIN
-        - Attesteren van schadavrijejaren, groenekaart, etc. 
+        - Attesteren van schadavrije jaren, groenekaart, etc. 
         - Verhoging van datakwaliteit door juiste bron data.
     government:
       title: Gemeentelijke Overheid
