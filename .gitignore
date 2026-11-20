@@ -1,0 +1,11 @@
+/public/
+
+.DS_Store
+.claude
+
+# Nix
+.direnv/
+.envrc
+result
+
+/node_modules/**

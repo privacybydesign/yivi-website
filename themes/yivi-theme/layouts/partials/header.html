@@ -1,0 +1,365 @@
+{{- $currentLang := site.Language.Lang -}}
+<nav class="yvi-header-nav" id="yvi-header-nav" aria-label="{{ if eq $currentLang "nl" }}Hoofdnavigatie{{ else }}Main navigation{{ end }}">
+  <div class="yvi-header-inner">
+    <a href="{{ relLangURL "" }}" class="yvi-brand">
+      <img src="/icons/yivi-logo.svg" alt="Yivi" height="28" />
+    </a>
+
+    <div class="yvi-nav">
+      <button class="yvi-nav-item" data-group="org" aria-expanded="false">
+        {{- i18n "for-organizations" -}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="yvi-nav-item" data-group="users" aria-expanded="false">
+        {{- i18n "for-users" -}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="yvi-nav-item" data-group="why" aria-expanded="false">
+        {{- i18n "why-yivi" -}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="yvi-nav-item" data-group="comm" aria-expanded="false">
+        {{- i18n "community" -}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="yvi-header-right">
+      <div class="yvi-langswitch" role="group" aria-label="Language">
+        {{- if eq $currentLang "nl" -}}
+          <span class="yvi-langswitch-btn is-on" aria-current="true">NL</span>
+          <span class="yvi-langswitch-sep" aria-hidden="true">/</span>
+          {{ range $.Translations }}{{ if eq .Lang "en" }}<a class="yvi-langswitch-btn" href="{{ .Permalink }}">EN</a>{{ end }}{{ end }}
+        {{- else -}}
+          {{ range $.Translations }}{{ if eq .Lang "nl" }}<a class="yvi-langswitch-btn" href="{{ .Permalink }}">NL</a>{{ end }}{{ end }}
+          <span class="yvi-langswitch-sep" aria-hidden="true">/</span>
+          <span class="yvi-langswitch-btn is-on" aria-current="true">EN</span>
+        {{- end -}}
+      </div>
+      <button class="yvi-hamburger" id="yvi-hamburger" aria-label="{{ if eq $currentLang "nl" }}Menu openen{{ else }}Open menu{{ end }}" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega: Voor organisaties -->
+  <div class="yvi-mega" data-group="org" aria-hidden="true">
+    <div class="yvi-mega-inner">
+      <div class="yvi-mega-intro">
+        <div class="yvi-mega-eyebrow">{{i18n "for-organizations"}}</div>
+        <p>{{i18n "nav-org-desc"}}</p>
+      </div>
+      <div class="yvi-mega-items">
+        <a class="yvi-mega-item" href="{{ relLangURL "products"}}">
+          <span class="yvi-mega-item-label">{{i18n "products"}}</span>
+          <span class="yvi-mega-item-desc">{{i18n "products-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "business_wallet"}}">
+          <span class="yvi-mega-item-label">{{i18n "business-wallet"}}<span class="yvi-badge-prototype">Prototype</span></span>
+          <span class="yvi-mega-item-desc">{{i18n "business-wallet-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "industries"}}">
+          <span class="yvi-mega-item-label">{{i18n "industries"}}</span>
+          <span class="yvi-mega-item-desc">{{i18n "industries-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "eidas2"}}">
+          <span class="yvi-mega-item-label">{{i18n "eidas2"}}</span>
+          <span class="yvi-mega-item-desc">{{i18n "eidas2-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "international_digital_identity"}}">
+          <span class="yvi-mega-item-label">{{i18n "international-identity"}}</span>
+          <span class="yvi-mega-item-desc">{{i18n "intl-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "yivi_vs_idin"}}">
+          <span class="yvi-mega-item-label">Yivi vs iDIN</span>
+          <span class="yvi-mega-item-desc">{{i18n "yivi-vs-idin-desc"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mega: Voor gebruikers -->
+  <div class="yvi-mega" data-group="users" aria-hidden="true">
+    <div class="yvi-mega-inner">
+      <div class="yvi-mega-intro">
+        <div class="yvi-mega-eyebrow">{{i18n "for-users"}}</div>
+        <p>{{i18n "nav-users-desc"}}</p>
+      </div>
+      <div class="yvi-mega-items">
+        <a class="yvi-mega-item" href="{{ relLangURL "my_yivi_account"}}">
+          <span class="yvi-mega-item-label">{{i18n "account"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "how_yivi_works"}}">
+          <span class="yvi-mega-item-label">{{i18n "how-yivi-works"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "storing_and_sharing"}}">
+          <span class="yvi-mega-item-label">{{i18n "what-to-store"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "faq"}}">
+          <span class="yvi-mega-item-label">{{i18n "faq"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "privacy_and_security"}}">
+          <span class="yvi-mega-item-label">{{i18n "privacy-and-security"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="/#download">
+          <span class="yvi-mega-item-label">{{i18n "download"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mega: Waarom Yivi -->
+  <div class="yvi-mega" data-group="why" aria-hidden="true">
+    <div class="yvi-mega-inner">
+      <div class="yvi-mega-intro">
+        <div class="yvi-mega-eyebrow">{{i18n "why-yivi"}}</div>
+        <p>{{i18n "nav-why-desc"}}</p>
+      </div>
+      <div class="yvi-mega-items">
+        <a class="yvi-mega-item" href="{{ relLangURL "digital_autonomy"}}">
+          <span class="yvi-mega-item-label">{{i18n "digital-autonomy"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "about_yivi"}}">
+          <span class="yvi-mega-item-label">{{i18n "governance"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="https://github.com/privacybydesign" target="_blank" rel="noopener noreferrer">
+          <span class="yvi-mega-item-label">{{i18n "open-source"}} (GitHub)</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "more_about_yivi"}}">
+          <span class="yvi-mega-item-label">{{i18n "about-yivi"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="https://werkenbij.caesar.nl/yivi" target="_blank" rel="noopener noreferrer">
+          <span class="yvi-mega-item-label">{{i18n "workat"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "contact"}}">
+          <span class="yvi-mega-item-label">{{i18n "contact"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mega: Voor de community -->
+  <div class="yvi-mega" data-group="comm" aria-hidden="true">
+    <div class="yvi-mega-inner">
+      <div class="yvi-mega-intro">
+        <div class="yvi-mega-eyebrow">{{i18n "community"}}</div>
+        <p>{{i18n "nav-comm-desc"}}</p>
+      </div>
+      <div class="yvi-mega-items">
+        <a class="yvi-mega-item" href="{{ relLangURL "yivi_ecosystem"}}">
+          <span class="yvi-mega-item-label">{{i18n "ecosystem"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "meetings"}}">
+          <span class="yvi-mega-item-label">Meetings</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "for_developers"}}">
+          <span class="yvi-mega-item-label">{{i18n "developers"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="https://docs.yivi.app/blog" target="_blank" rel="noopener noreferrer">
+          <span class="yvi-mega-item-label">Developer Blog</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "blog"}}">
+          <span class="yvi-mega-item-label">{{i18n "knowledge-base"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "vulnerability-disclosure"}}">
+          <span class="yvi-mega-item-label">{{i18n "report-vuln"}}</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="yvi-mega-item" href="{{ relLangURL "hall-of-fame"}}">
+          <span class="yvi-mega-item-label">Hall of Fame</span>
+          <span class="yvi-mega-item-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page scrim -->
+  <div class="yvi-mega-scrim" id="yvi-mega-scrim" aria-hidden="true"></div>
+</nav>
+
+<!-- Mobile navigation overlay -->
+<div class="yvi-mobile-nav" id="yvi-mobile-nav" aria-hidden="true">
+  <div class="yvi-mobile-nav-head">
+    <a href="{{ relLangURL "" }}">
+      <img src="/icons/yivi-logo.svg" alt="Yivi" height="24" />
+    </a>
+    <button class="yvi-mobile-close" id="yvi-mobile-close" aria-label="{{ if eq $currentLang "nl" }}Menu sluiten{{ else }}Close menu{{ end }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="yvi-mobile-groups">
+    <div class="yvi-mobile-group">
+      <button class="yvi-mobile-group-btn" aria-expanded="false">
+        {{i18n "for-organizations"}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="yvi-mobile-group-items">
+        <a href="{{ relLangURL "products"}}">{{i18n "products"}}</a>
+        <a href="{{ relLangURL "business_wallet"}}">{{i18n "business-wallet"}}<span class="yvi-badge-prototype">Prototype</span></a>
+        <a href="{{ relLangURL "industries"}}">{{i18n "industries"}}</a>
+        <a href="{{ relLangURL "eidas2"}}">{{i18n "eidas2"}}</a>
+        <a href="{{ relLangURL "international_digital_identity"}}">{{i18n "international-identity"}}</a>
+        <a href="{{ relLangURL "yivi_vs_idin"}}">Yivi vs iDIN</a>
+      </div>
+    </div>
+    <div class="yvi-mobile-group">
+      <button class="yvi-mobile-group-btn" aria-expanded="false">
+        {{i18n "for-users"}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="yvi-mobile-group-items">
+        <a href="{{ relLangURL "my_yivi_account"}}">{{i18n "account"}}</a>
+        <a href="{{ relLangURL "how_yivi_works"}}">{{i18n "how-yivi-works"}}</a>
+        <a href="{{ relLangURL "storing_and_sharing"}}">{{i18n "what-to-store"}}</a>
+        <a href="{{ relLangURL "faq"}}">{{i18n "faq"}}</a>
+        <a href="{{ relLangURL "privacy_and_security"}}">{{i18n "privacy-and-security"}}</a>
+        <a href="/#download">{{i18n "download"}}</a>
+      </div>
+    </div>
+    <div class="yvi-mobile-group">
+      <button class="yvi-mobile-group-btn" aria-expanded="false">
+        {{i18n "why-yivi"}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="yvi-mobile-group-items">
+        <a href="{{ relLangURL "digital_autonomy"}}">{{i18n "digital-autonomy"}}</a>
+        <a href="{{ relLangURL "about_yivi"}}">{{i18n "governance"}}</a>
+        <a href="https://github.com/privacybydesign" target="_blank" rel="noopener">{{i18n "open-source"}} (GitHub)</a>
+        <a href="{{ relLangURL "more_about_yivi"}}">{{i18n "about-yivi"}}</a>
+        <a href="https://werkenbij.caesar.nl/yivi" target="_blank" rel="noopener">{{i18n "workat"}}</a>
+        <a href="{{ relLangURL "contact"}}">{{i18n "contact"}}</a>
+      </div>
+    </div>
+    <div class="yvi-mobile-group">
+      <button class="yvi-mobile-group-btn" aria-expanded="false">
+        {{i18n "community"}}
+        <svg class="yvi-nav-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="yvi-mobile-group-items">
+        <a href="{{ relLangURL "yivi_ecosystem"}}">{{i18n "ecosystem"}}</a>
+        <a href="{{ relLangURL "meetings"}}">Meetings</a>
+        <a href="{{ relLangURL "for_developers"}}">{{i18n "developers"}}</a>
+        <a href="https://docs.yivi.app/blog" target="_blank" rel="noopener">Developer Blog</a>
+        <a href="{{ relLangURL "blog"}}">{{i18n "knowledge-base"}}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="yvi-mobile-nav-footer">
+    <div class="yvi-langswitch">
+      {{- if eq $currentLang "nl" -}}
+        <span class="yvi-langswitch-btn is-on">NL</span>
+        <span class="yvi-langswitch-sep" aria-hidden="true">/</span>
+        {{ range $.Translations }}{{ if eq .Lang "en" }}<a class="yvi-langswitch-btn" href="{{ .Permalink }}">EN</a>{{ end }}{{ end }}
+      {{- else -}}
+        {{ range $.Translations }}{{ if eq .Lang "nl" }}<a class="yvi-langswitch-btn" href="{{ .Permalink }}">NL</a>{{ end }}{{ end }}
+        <span class="yvi-langswitch-sep" aria-hidden="true">/</span>
+        <span class="yvi-langswitch-btn is-on">EN</span>
+      {{- end -}}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var nav = document.getElementById('yvi-header-nav');
+  var navBtns = nav ? Array.prototype.slice.call(nav.querySelectorAll('.yvi-nav-item')) : [];
+  var megaPanels = nav ? Array.prototype.slice.call(nav.querySelectorAll('.yvi-mega')) : [];
+  var scrim = document.getElementById('yvi-mega-scrim');
+  var hamburger = document.getElementById('yvi-hamburger');
+  var mobileNav = document.getElementById('yvi-mobile-nav');
+  var mobileClose = document.getElementById('yvi-mobile-close');
+  var mobileGroupBtns = Array.prototype.slice.call(document.querySelectorAll('.yvi-mobile-group-btn'));
+  var openGroup = null;
+
+  function closeAll() {
+    navBtns.forEach(function (b) { b.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); });
+    megaPanels.forEach(function (p) { p.classList.remove('is-open'); p.setAttribute('aria-hidden', 'true'); });
+    if (scrim) scrim.classList.remove('is-on');
+    openGroup = null;
+  }
+
+  navBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.dataset.group;
+      if (openGroup === g) { closeAll(); return; }
+      closeAll();
+      btn.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      var panel = nav.querySelector('.yvi-mega[data-group="' + g + '"]');
+      if (panel) { panel.classList.add('is-open'); panel.setAttribute('aria-hidden', 'false'); }
+      if (scrim) scrim.classList.add('is-on');
+      openGroup = g;
+    });
+  });
+
+  if (scrim) scrim.addEventListener('click', closeAll);
+
+  document.addEventListener('mousedown', function (e) {
+    if (!openGroup) return;
+    if (nav && !nav.contains(e.target)) closeAll();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll();
+  });
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      mobileNav.classList.add('is-open');
+      mobileNav.setAttribute('aria-hidden', 'false');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  function closeMobile() {
+    if (mobileNav) { mobileNav.classList.remove('is-open'); mobileNav.setAttribute('aria-hidden', 'true'); }
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (mobileClose) mobileClose.addEventListener('click', closeMobile);
+
+  mobileGroupBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var items = btn.nextElementSibling;
+      var wasOpen = btn.classList.contains('is-open');
+      mobileGroupBtns.forEach(function (b) {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+        if (b.nextElementSibling) b.nextElementSibling.classList.remove('is-open');
+      });
+      if (!wasOpen) {
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (items) items.classList.add('is-open');
+      }
+    });
+  });
+}());
+</script>

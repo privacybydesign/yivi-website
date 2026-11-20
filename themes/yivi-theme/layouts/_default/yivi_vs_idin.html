@@ -1,0 +1,1434 @@
+{{ define "main" }}
+
+{{ $content := .Params }}
+{{ with site.GetPage "/yivi_vs_idin" }}{{ range first 1 .Pages }}{{ $content = .Params }}{{ end }}{{ end }}
+
+<style>
+  :root {
+    --yidin-primary: #BA3354;
+    --yidin-secondary: #484747;
+    --yidin-success: #00973A;
+    --yidin-error: #BD1919;
+    --yidin-warning: #EBA73B;
+    --yidin-bg-tertiary: #EAF3F9;
+    --yidin-tertiary: #CFE4EF;
+    --yidin-neutral-xl: #EAE5E2;
+    --yidin-neutral-l: #D7D2CD;
+    --yidin-neutral: #9F9A9A;
+    --yidin-neutral-d: #757375;
+    --yidin-fg-1: #484747;
+    --yidin-fg-3: #757375;
+    --yidin-danger: #EABEBE;
+    --yidin-surface-tertiary: #F0DEDE;
+  }
+
+  .yidin-page {
+    overflow: visible;
+    font-family: 'Open Sans', sans-serif;
+    color: var(--yidin-fg-1);
+  }
+
+  /* ── HERO ── */
+  .yidin-hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #FDF2F4 0%, transparent 60%),
+                linear-gradient(180deg, #fff 0%, #FAFAFA 100%);
+    border-bottom: 1px solid var(--yidin-neutral-xl);
+    padding: 48px 24px 120px;
+  }
+  .yidin-hero-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .yidin-breadcrumb {
+    font-size: 12px;
+    color: var(--yidin-neutral-d);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .yidin-breadcrumb a {
+    color: var(--yidin-neutral-d);
+    text-decoration: none;
+  }
+  .yidin-breadcrumb a:hover { color: var(--yidin-primary); }
+  .yidin-breadcrumb-sep { color: var(--yidin-neutral-l); }
+  .yidin-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yidin-primary);
+    margin-bottom: 16px;
+  }
+  .yidin-hero-title {
+    font-size: clamp(52px, 7vw, 84px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    color: var(--yidin-fg-1);
+    margin-bottom: 24px;
+  }
+  .yidin-hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.7em;
+    color: var(--yidin-primary);
+  }
+  .yidin-hero-lede {
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--yidin-fg-3);
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+  .yidin-inshort-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yidin-neutral-d);
+    margin-bottom: 16px;
+  }
+  .yidin-verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .yidin-verdict-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--yidin-neutral-xl);
+    padding: 24px 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .yidin-verdict-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .yidin-verdict-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+  }
+  .yidin-verdict-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--yidin-fg-3);
+  }
+
+  /* ── STAT BAND ── */
+  .yidin-statband-wrap {
+    max-width: 980px;
+    margin: -48px auto 64px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+  .yidin-statband {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--yidin-neutral-xl);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .yidin-stat {
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .yidin-stat + .yidin-stat {
+    border-left: 1px solid var(--yidin-neutral-xl);
+  }
+  .yidin-stat-num {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--yidin-fg-1);
+  }
+  .yidin-stat-num.negative { color: var(--yidin-primary); }
+  .yidin-stat-label {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--yidin-fg-3);
+  }
+
+  /* ── MAIN GRID ── */
+  .yidin-main-wrap {
+    max-width: 1180px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* ── TOC SIDEBAR ── */
+  .yidin-toc {
+    position: sticky;
+    top: 80px;
+  }
+  .yidin-toc-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yidin-neutral);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .yidin-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--yidin-neutral-xl);
+  }
+  .yidin-toc-list li {
+    padding: 0;
+    margin: 0;
+  }
+  .yidin-toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0 9px 16px;
+    font-size: 13px;
+    color: var(--yidin-fg-3);
+    text-decoration: none;
+    transition: color 0.15s;
+    position: relative;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+  }
+  .yidin-toc-list a:hover { color: var(--yidin-primary); }
+  .yidin-toc-list a.active {
+    color: var(--yidin-primary);
+    font-weight: 700;
+    border-left-color: var(--yidin-primary);
+  }
+
+  /* ── SECTION SHARED ── */
+  .yidin-section {
+    padding-top: 72px;
+    padding-bottom: 16px;
+  }
+  .yidin-section:first-child { padding-top: 0; }
+  .yidin-sec-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yidin-primary);
+    margin-bottom: 10px;
+  }
+  .yidin-sec-h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--yidin-fg-1);
+    margin-bottom: 14px;
+  }
+  .yidin-sec-lede {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--yidin-fg-3);
+    margin-bottom: 28px;
+    max-width: 640px;
+  }
+  .yidin-divider {
+    border: none;
+    border-top: 1px solid var(--yidin-neutral-xl);
+    margin: 0 0 64px;
+  }
+
+  /* ── FILTER PILLS ── */
+  .yidin-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .yidin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--yidin-neutral-l);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--yidin-fg-3);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    font-family: inherit;
+  }
+  .yidin-pill:hover {
+    border-color: var(--yidin-secondary);
+    color: var(--yidin-fg-1);
+  }
+  .yidin-pill.active {
+    background: var(--yidin-secondary);
+    color: #fff;
+    border-color: var(--yidin-secondary);
+  }
+  .yidin-pill-badge {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 1px 6px;
+    min-width: 18px;
+    text-align: center;
+  }
+  .yidin-pill:not(.active) .yidin-pill-badge {
+    background: var(--yidin-neutral-xl);
+    color: var(--yidin-fg-3);
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .yidin-table {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--yidin-neutral-xl);
+    overflow: hidden;
+  }
+  .yidin-table-head {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    background: #F5F3F1;
+    border-bottom: 1px solid var(--yidin-neutral-xl);
+  }
+  .yidin-th {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--yidin-fg-3);
+  }
+  .yidin-th.yivi-col { color: var(--yidin-primary); }
+  .yidin-table-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    border-bottom: 1px solid var(--yidin-neutral-xl);
+    transition: background 0.12s;
+  }
+  .yidin-table-row:last-child { border-bottom: none; }
+  .yidin-table-row:hover { background: #FAFAF9; }
+  .yidin-table-row.hidden { display: none; }
+  .yidin-td {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--yidin-fg-1);
+  }
+  .yidin-td.feature-col {
+    border-right: 1px solid var(--yidin-neutral-xl);
+  }
+  .yidin-td.yivi-col {
+    background: #FDFBFA;
+    border-right: 1px solid var(--yidin-neutral-xl);
+  }
+  .yidin-td.idin-col {
+    color: var(--yidin-fg-3);
+  }
+  .yidin-theme-tag {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yidin-neutral);
+    margin-bottom: 3px;
+  }
+  .yidin-cell-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .yidin-cell-icon { flex-shrink: 0; margin-top: 1px; }
+
+  /* ── NUMBERED KEY POINTS ── */
+  .yidin-keypoints { list-style: none; padding: 0; margin: 0; }
+  .yidin-keypoint {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    padding: 28px 0;
+    border-top: 1px solid var(--yidin-neutral-xl);
+    align-items: start;
+  }
+  .yidin-keypoint-num {
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--yidin-primary);
+    line-height: 1;
+    padding-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .yidin-keypoint-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+    margin-bottom: 8px;
+  }
+  .yidin-keypoint-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--yidin-fg-3);
+  }
+
+  /* ── SIDEBYSIDE / LOGIN DEMO ── */
+  .yidin-sidebyside-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--yidin-fg-3);
+    margin-bottom: 40px;
+  }
+  .yidin-sidebyside-text p { margin-bottom: 1em; }
+  .yidin-sidebyside-text strong { color: var(--yidin-fg-1); }
+  .yidin-demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: start;
+    background: var(--yidin-bg-tertiary);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .yidin-demo-meta-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yidin-primary);
+    margin-bottom: 10px;
+  }
+  .yidin-demo-meta-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+    margin-bottom: 12px;
+  }
+  .yidin-demo-meta-hint {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--yidin-fg-3);
+  }
+
+  /* Mock browser */
+  .yidin-browser {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--yidin-neutral-xl);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    overflow: hidden;
+  }
+  .yidin-browser-chrome {
+    background: #F3F2F1;
+    border-bottom: 1px solid var(--yidin-neutral-xl);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .yidin-browser-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .yidin-browser-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .yidin-browser-dot.red { background: #FF5F56; }
+  .yidin-browser-dot.yellow { background: #FFBD2E; }
+  .yidin-browser-dot.green { background: #27C93F; }
+  .yidin-browser-url {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--yidin-neutral-xl);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--yidin-neutral-d);
+    font-family: 'Courier New', monospace;
+  }
+  .yidin-browser-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Demo states */
+  .yidin-demo-state { display: none; flex-direction: column; flex: 1; }
+  .yidin-demo-state.active { display: flex; }
+
+  .yidin-demo-site-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+    margin-bottom: 6px;
+  }
+  .yidin-demo-site-hint {
+    font-size: 12px;
+    color: var(--yidin-fg-3);
+    margin-bottom: 24px;
+  }
+  .yidin-idp-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--yidin-neutral-l);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yidin-fg-1);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    font-family: inherit;
+    margin-bottom: 10px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .yidin-idp-btn:hover {
+    border-color: var(--yidin-primary);
+    box-shadow: 0 0 0 3px rgba(186,51,84,0.08);
+  }
+  .yidin-idp-btn.idin { border-color: var(--yidin-secondary); }
+  .yidin-idp-btn.idin:hover { box-shadow: 0 0 0 3px rgba(72,71,71,0.08); }
+
+  /* Bank list */
+  .yidin-bank-list { list-style: none; padding: 0; margin: 0 0 16px; }
+  .yidin-bank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+    margin-bottom: 4px;
+  }
+  .yidin-bank-item:hover { background: #F5F3F1; }
+  .yidin-bank-item.unsupported { opacity: 0.65; }
+  .yidin-bank-name { font-size: 14px; font-weight: 500; }
+  .yidin-bank-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .yidin-bank-badge.ok { background: rgba(0,151,58,0.1); color: var(--yidin-success); }
+  .yidin-bank-badge.no { background: rgba(189,25,25,0.1); color: var(--yidin-error); }
+  .yidin-back-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: var(--yidin-fg-3);
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .yidin-back-btn:hover { color: var(--yidin-fg-1); }
+
+  /* Spinner */
+  .yidin-spinner-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 20px;
+  }
+  .yidin-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--yidin-neutral-xl);
+    border-top-color: var(--yidin-secondary);
+    border-radius: 50%;
+    animation: yidin-spin 0.8s linear infinite;
+  }
+  @keyframes yidin-spin { to { transform: rotate(360deg); } }
+  .yidin-spinner-text {
+    font-size: 14px;
+    color: var(--yidin-fg-3);
+  }
+
+  /* Error state */
+  .yidin-error-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 14px;
+    text-align: center;
+  }
+  .yidin-error-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+  }
+  .yidin-error-body {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--yidin-fg-3);
+    max-width: 260px;
+  }
+
+  /* Yivi QR */
+  .yidin-qr-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 16px;
+    text-align: center;
+  }
+  .yidin-qr {
+    width: 120px;
+    height: 120px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    padding: 8px;
+    background: #fff;
+    border: 2px solid var(--yidin-fg-1);
+    border-radius: 8px;
+  }
+  .yidin-qr-cell {
+    border-radius: 1px;
+    background: var(--yidin-neutral-xl);
+    transition: background 0.3s;
+  }
+  .yidin-qr-cell.filled { background: var(--yidin-fg-1); }
+  .yidin-qr-hint {
+    font-size: 13px;
+    color: var(--yidin-fg-3);
+  }
+
+  /* Yivi attributes */
+  .yidin-attr-list { list-style: none; padding: 0; margin: 0 0 20px; }
+  .yidin-attr-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--yidin-neutral-xl);
+    font-size: 13.5px;
+  }
+  .yidin-attr-item:last-child { border-bottom: none; }
+  .yidin-attr-check {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--yidin-primary);
+    border-radius: 4px;
+    background: var(--yidin-primary);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .yidin-attr-source {
+    font-size: 11px;
+    color: var(--yidin-neutral);
+    margin-left: auto;
+  }
+
+  /* Success */
+  .yidin-success-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 16px;
+    text-align: center;
+  }
+  .yidin-success-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(0,151,58,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .yidin-success-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--yidin-fg-1);
+  }
+  .yidin-success-body {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--yidin-fg-3);
+    max-width: 260px;
+  }
+
+  /* Demo buttons */
+  .yidin-demo-btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .yidin-btn-primary {
+    flex: 1;
+    padding: 10px 16px;
+    background: var(--yidin-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .yidin-btn-primary:hover { opacity: 0.88; }
+  .yidin-btn-ghost {
+    flex: 1;
+    padding: 10px 16px;
+    background: none;
+    color: var(--yidin-fg-3);
+    border: 1px solid var(--yidin-neutral-l);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .yidin-btn-ghost:hover { border-color: var(--yidin-fg-1); color: var(--yidin-fg-1); }
+  .yidin-btn-reset {
+    padding: 10px 20px;
+    background: var(--yidin-secondary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .yidin-btn-reset:hover { opacity: 0.88; }
+
+  /* ── CONCLUSION ── */
+  .yidin-conclusion-box {
+    padding: 28px 32px;
+    background: #FAFAFA;
+    border-radius: 16px;
+    border: 1px solid var(--yidin-neutral-xl);
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--yidin-fg-3);
+  }
+  .yidin-conclusion-box p { margin-bottom: 1em; }
+  .yidin-conclusion-box p:last-child { margin-bottom: 0; }
+  .yidin-conclusion-box strong { color: var(--yidin-fg-1); }
+  .yidin-conclusion-box a { color: var(--yidin-primary); }
+
+  /* ── CONTACT ── */
+  .yidin-contact-section {
+    background: var(--yidin-bg-tertiary);
+    border-radius: 20px;
+    padding: 40px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .yidin-contact-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--yidin-fg-3);
+  }
+  .yidin-contact-body p { margin-bottom: 0.8em; }
+  .yidin-contact-body p:last-child { margin-bottom: 0; }
+  .yidin-contact-body a { color: var(--yidin-primary); }
+  .yidin-contact-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 180px;
+  }
+  .yidin-cta-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--yidin-primary);
+    color: #fff;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.15s;
+  }
+  .yidin-cta-primary:hover { opacity: 0.88; }
+  .yidin-cta-ghost {
+    display: inline-block;
+    padding: 12px 24px;
+    background: transparent;
+    color: var(--yidin-fg-1);
+    border: 1.5px solid var(--yidin-neutral-l);
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: border-color 0.15s;
+  }
+  .yidin-cta-ghost:hover { border-color: var(--yidin-fg-1); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .yidin-main-wrap {
+      grid-template-columns: 1fr;
+    }
+    .yidin-toc { display: none; }
+    .yidin-verdict-grid { grid-template-columns: 1fr; }
+    .yidin-statband { grid-template-columns: 1fr; }
+    .yidin-stat + .yidin-stat { border-left: none; border-top: 1px solid var(--yidin-neutral-xl); }
+    .yidin-demo-grid { grid-template-columns: 1fr; }
+    .yidin-contact-section { grid-template-columns: 1fr; }
+    .yidin-table-head, .yidin-table-row {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+    .yidin-hero-title { font-size: 48px; }
+  }
+  @media (max-width: 640px) {
+    .yidin-table-head, .yidin-table-row {
+      grid-template-columns: 1fr;
+    }
+    .yidin-td.yivi-col, .yidin-td.feature-col {
+      border-right: none;
+    }
+    .yidin-td.feature-col { background: #F5F3F1; }
+    .yidin-td.idin-col { border-top: 1px solid var(--yidin-neutral-xl); }
+  }
+</style>
+
+<div class="yidin-page">
+
+  <!-- ── HERO ── -->
+  <section class="yidin-hero">
+    <div class="yidin-hero-inner">
+      <!-- Breadcrumbs -->
+      <nav class="yidin-breadcrumb" aria-label="breadcrumb">
+        <a href="{{ relLangURL "" }}">{{ if eq $.Lang "en" }}Home{{ else }}Home{{ end }}</a>
+        <span class="yidin-breadcrumb-sep">›</span>
+        <a href="{{ relLangURL "voor-organisaties" }}">{{ if eq $.Lang "en" }}For organisations{{ else }}Voor organisaties{{ end }}</a>
+        <span class="yidin-breadcrumb-sep">›</span>
+        <span>Yivi vs iDIN</span>
+      </nav>
+
+      <!-- Eyebrow -->
+      <p class="yidin-eyebrow">
+        {{ if eq $.Lang "en" }}Comparison · digital identity{{ else }}Vergelijking · digitale identiteit{{ end }}
+      </p>
+
+      <!-- Giant title -->
+      <h1 class="yidin-hero-title">Yivi <em>vs</em> iDIN</h1>
+
+      <!-- Lede -->
+      <p class="yidin-hero-lede">{{ $content.text }}</p>
+
+      <!-- Verdict cards -->
+      <p class="yidin-inshort-label">{{ if eq $.Lang "en" }}In short{{ else }}In het kort{{ end }}</p>
+      <div class="yidin-verdict-grid">
+        <!-- Yivi card -->
+        <div class="yidin-verdict-card yivi">
+          <div class="yidin-verdict-header">
+            <img src="/img/yivi_logo.webp" alt="Yivi" style="height:28px;width:auto;object-fit:contain;" />
+            <span class="yidin-verdict-name">Yivi</span>
+          </div>
+          <p class="yidin-verdict-body">
+            {{ if eq $.Lang "en" }}Open source. Decentralised. Dutch foundation. Selective data sharing, address data straight from the BRP, interoperable with eIDAS 2.0.{{ else }}Open-source. Decentraal. Nederlandse stichting. Selectieve gegevensdeling, adresdata rechtstreeks uit het BRP, interoperabel met eIDAS 2.0.{{ end }}
+          </p>
+        </div>
+        <!-- iDIN card -->
+        <div class="yidin-verdict-card">
+          <div class="yidin-verdict-header">
+            <img src="/img/idin-logo.svg" alt="iDIN" style="height:28px;width:auto;object-fit:contain;" />
+            <span class="yidin-verdict-name">iDIN</span>
+          </div>
+          <p class="yidin-verdict-body">
+            {{ if eq $.Lang "en" }}Acquired by Belgian Itsme. Built on legacy iDEAL infrastructure, BigTech hosting, fixed attribute set, drop-off up to 30%.{{ else }}Overgenomen door Belgisch Itsme. Gebaseerd op verouderde iDEAL-infrastructuur, BigTech-hosting, vaste set attributen, uitval tot 30%.{{ end }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STAT BAND ── -->
+  <div class="yidin-statband-wrap">
+    <div class="yidin-statband">
+      <div class="yidin-stat">
+        <div class="yidin-stat-num negative">{{ if eq $.Lang "en" }}up to 30%{{ else }}tot 30%{{ end }}</div>
+        <div class="yidin-stat-label">{{ if eq $.Lang "en" }}drop-off in iDIN due to unreachable banks or technical issues{{ else }}uitval bij iDIN door onbereikbare banken of techniek{{ end }}</div>
+      </div>
+      <div class="yidin-stat">
+        <div class="yidin-stat-num">{{ if eq $.Lang "en" }}17 M{{ else }}17 mln{{ end }}</div>
+        <div class="yidin-stat-label">{{ if eq $.Lang "en" }}DigiD users can use Yivi immediately{{ else }}DigiD-gebruikers kunnen Yivi direct gebruiken{{ end }}</div>
+      </div>
+      <div class="yidin-stat">
+        <div class="yidin-stat-num">35+</div>
+        <div class="yidin-stat-label">{{ if eq $.Lang "en" }}countries whose passport and ID card are recognised by Yivi{{ else }}landen waarvan paspoort en ID-kaart door Yivi worden herkend{{ end }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN GRID ── -->
+  <div class="yidin-main-wrap">
+
+    <!-- LEFT: Sticky TOC -->
+    <aside class="yidin-toc" aria-label="{{ if eq $.Lang "en" }}Table of contents{{ else }}Inhoudsopgave{{ end }}">
+      <span class="yidin-toc-label">{{ if eq $.Lang "en" }}On this page{{ else }}Op deze pagina{{ end }}</span>
+      <ul class="yidin-toc-list" id="yidin-toc">
+        <li><a href="#sec-compare" class="active">{{ if eq $.Lang "en" }}Comparison{{ else }}Vergelijking{{ end }}</a></li>
+        <li><a href="#sec-keypoints">{{ if eq $.Lang "en" }}Key points{{ else }}Aandachtspunten{{ end }}</a></li>
+        <li><a href="#sec-sidebyside">{{ if eq $.Lang "en" }}Side by side{{ else }}Naast elkaar{{ end }}</a></li>
+        <li><a href="#sec-conclusion">{{ if eq $.Lang "en" }}Conclusion{{ else }}Conclusie{{ end }}</a></li>
+        <li><a href="#sec-contact">Contact</a></li>
+      </ul>
+    </aside>
+
+    <!-- RIGHT: Main content -->
+    <div class="yidin-main-content">
+
+      <!-- ── SECTION 1: Comparison ── -->
+      <section class="yidin-section" id="sec-compare">
+        <p class="yidin-sec-eyebrow">{{ if eq $.Lang "en" }}01 — Comparison{{ else }}01 — Vergelijking{{ end }}</p>
+        <h2 class="yidin-sec-h2">{{ if eq $.Lang "en" }}Comparison{{ else }}Vergelijking{{ end }}</h2>
+        <p class="yidin-sec-lede">
+          {{ if eq $.Lang "en" }}Thirteen attributes where Yivi and iDIN differ. Filter by theme to focus on a specific aspect.{{ else }}Dertien kenmerken waar Yivi en iDIN van elkaar verschillen. Filter op thema om een specifiek aspect te bekijken.{{ end }}
+        </p>
+
+        <!-- Filter pills -->
+        <div class="yidin-pills" id="yidin-pills">
+          <button class="yidin-pill active" data-filter="all">
+            {{ if eq $.Lang "en" }}All{{ else }}Alles{{ end }}
+            <span class="yidin-pill-badge">13</span>
+          </button>
+          <button class="yidin-pill" data-filter="privacy">
+            {{ if eq $.Lang "en" }}Privacy{{ else }}Privacy{{ end }}
+            <span class="yidin-pill-badge">2</span>
+          </button>
+          <button class="yidin-pill" data-filter="sovereignty">
+            {{ if eq $.Lang "en" }}Sovereignty{{ else }}Autonomie{{ end }}
+            <span class="yidin-pill-badge">3</span>
+          </button>
+          <button class="yidin-pill" data-filter="reach">
+            {{ if eq $.Lang "en" }}Reach{{ else }}Bereik{{ end }}
+            <span class="yidin-pill-badge">3</span>
+          </button>
+          <button class="yidin-pill" data-filter="tech">
+            {{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}
+            <span class="yidin-pill-badge">4</span>
+          </button>
+          <button class="yidin-pill" data-filter="cost">
+            {{ if eq $.Lang "en" }}Cost{{ else }}Kosten{{ end }}
+            <span class="yidin-pill-badge">1</span>
+          </button>
+        </div>
+
+        <!-- Comparison table -->
+        <div class="yidin-table" id="yidin-table">
+          <div class="yidin-table-head">
+            <div class="yidin-th">{{ if eq $.Lang "en" }}Feature{{ else }}Kenmerk{{ end }}</div>
+            <div class="yidin-th yivi-col">Yivi</div>
+            <div class="yidin-th">iDIN</div>
+          </div>
+
+          <!-- Row 1: Privacy -->
+          <div class="yidin-table-row" data-theme="privacy">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">Privacy</span>
+              {{ if eq $.Lang "en" }}Privacy{{ else }}Privacy{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}High — user decides which attributes to share.{{ else }}Hoog — gebruiker bepaalt welke attributen gedeeld worden.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Limited — bank shares a fixed attribute set.{{ else }}Beperkt — bank deelt een vaste set attributen.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 2: Digital sovereignty -->
+          <div class="yidin-table-row" data-theme="sovereignty">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Sovereignty{{ else }}Autonomie{{ end }}</span>
+              {{ if eq $.Lang "en" }}Digital sovereignty{{ else }}Digitale autonomie{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Yes — Dutch foundation, open source.{{ else }}Ja — Nederlandse stichting, open source.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}No — acquired by the Belgian company Itsme.{{ else }}Nee — overgenomen door Belgisch bedrijf Itsme.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 3: Hosting -->
+          <div class="yidin-table-row" data-theme="sovereignty">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Sovereignty{{ else }}Autonomie{{ end }}</span>
+              {{ if eq $.Lang "en" }}Hosting{{ else }}Hosting{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Decentralised — the customer decides. Yivi itself runs on Scaleway and TransIP (EU).{{ else }}Decentraal — klant bepaalt. Yivi zelf host bij Scaleway en TransIP (EU).{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}BigTech — many banks run on Microsoft Azure.{{ else }}BigTech — veel banken draaien op Microsoft Azure.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 4: Open source -->
+          <div class="yidin-table-row" data-theme="sovereignty">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Sovereignty{{ else }}Autonomie{{ end }}</span>
+              {{ if eq $.Lang "en" }}Open source{{ else }}Open source{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Yes{{ else }}Ja{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}No{{ else }}Nee{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 5: Address data -->
+          <div class="yidin-table-row" data-theme="privacy">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">Privacy</span>
+              {{ if eq $.Lang "en" }}Address data{{ else }}Adresgegevens{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Reliable — straight from the BRP (population register).{{ else }}Betrouwbaar — rechtstreeks uit BRP (bevolkingsregister).{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Unreliable — banks often hold outdated addresses.{{ else }}Onbetrouwbaar — banken hebben vaak verouderde adresdata.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 6: Cost -->
+          <div class="yidin-table-row" data-theme="cost">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Cost{{ else }}Kosten{{ end }}</span>
+              {{ if eq $.Lang "en" }}Cost{{ else }}Kosten{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Based on volume — always lower than iDIN.{{ else }}Afhankelijk van afname — altijd lager dan iDIN.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}High — depends on the provider.{{ else }}Hoog — afhankelijk van aanbieder.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 7: Availability -->
+          <div class="yidin-table-row" data-theme="reach">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Reach{{ else }}Bereik{{ end }}</span>
+              {{ if eq $.Lang "en" }}Availability{{ else }}Beschikbaarheid{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}17 million DigiD users can use Yivi.{{ else }}17 miljoen DigiD-gebruikers kunnen Yivi gebruiken.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Limited — Knab, Triodos, Revolut and others unsupported.{{ else }}Beperkt — o.a. Knab, Triodos, Revolut niet ondersteund.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 8: Drop-off rate -->
+          <div class="yidin-table-row" data-theme="reach">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Reach{{ else }}Bereik{{ end }}</span>
+              {{ if eq $.Lang "en" }}Drop-off rate{{ else }}Uitvalpercentage{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Low{{ else }}Laag{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}High — up to 30% fails due to bank or technical issues.{{ else }}Hoog — tot 30% valt buiten gebruik door bank of techniek.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 9: Technology -->
+          <div class="yidin-table-row" data-theme="tech">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}</span>
+              {{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Modern — OpenID Connect / SAML, OpenID4VP, IRMA.{{ else }}Modern — OpenID Connect / SAML, OpenID4VP, IRMA.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Built on legacy iDEAL infrastructure; via intermediaries.{{ else }}Gebouwd op verouderde iDEAL-infrastructuur; via intermediairs.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 10: Cookies required -->
+          <div class="yidin-table-row" data-theme="tech">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}</span>
+              {{ if eq $.Lang "en" }}Cookies required{{ else }}Cookies vereist{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}No{{ else }}Nee{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Yes — cookies required for session handling.{{ else }}Ja — vereist cookies voor sessiebeheer.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 11: Identity assurance -->
+          <div class="yidin-table-row" data-theme="tech">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}</span>
+              {{ if eq $.Lang "en" }}Identity assurance{{ else }}Identiteitsniveau{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}DigiD (High, Substantial, Medium).{{ else }}DigiD (Hoog, Substantieel, Midden).{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Depends on the bank.{{ else }}Afhankelijk van de bank.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 12: International reach -->
+          <div class="yidin-table-row" data-theme="reach">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Reach{{ else }}Bereik{{ end }}</span>
+              {{ if eq $.Lang "en" }}International reach{{ else }}Internationaal{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Yes — supports passports and ID cards from 35+ countries.{{ else }}Ja — ondersteunt paspoorten en ID-kaarten van 35+ landen.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}No — Dutch bank customers only.{{ else }}Nee — alleen Nederlandse bankklanten.{{ end }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 13: Future-proof -->
+          <div class="yidin-table-row" data-theme="tech">
+            <div class="yidin-td feature-col">
+              <span class="yidin-theme-tag">{{ if eq $.Lang "en" }}Technology{{ else }}Techniek{{ end }}</span>
+              {{ if eq $.Lang "en" }}Future-proof{{ else }}Toekomstbestendig{{ end }}
+            </div>
+            <div class="yidin-td yivi-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00973A" opacity="0.12"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#00973A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Yes — interoperable with eIDAS 2.0.{{ else }}Ja — interoperabel met eIDAS 2.0.{{ end }}
+              </span>
+            </div>
+            <div class="yidin-td idin-col">
+              <span class="yidin-cell-inner">
+                <span class="yidin-cell-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BD1919" opacity="0.12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#BD1919" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                {{ if eq $.Lang "en" }}Uncertain.{{ else }}Onzeker.{{ end }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="yidin-divider">
+
+      <!-- ── SECTION 2: Key Points ── -->
+      <section class="yidin-section" id="sec-keypoints">
+        <p class="yidin-sec-eyebrow">{{ if eq $.Lang "en" }}02 — Key points{{ else }}02 — Aandachtspunten{{ end }}</p>
+        <h2 class="yidin-sec-h2">{{ if eq $.Lang "en" }}Key considerations{{ else }}Belangrijkste aandachtspunten{{ end }}</h2>
+        <p class="yidin-sec-lede">
+          {{ if eq $.Lang "en" }}Eight observations where Yivi and iDIN fundamentally differ.{{ else }}Acht observaties waar Yivi en iDIN fundamenteel verschillen.{{ end }}
+        </p>
+
+        <ol class="yidin-keypoints">
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">01</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Digital sovereignty{{ else }}Digitale autonomie{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}Since 2024 iDIN has been acquired by the Belgian Itsme — control over Dutch digital identity is now in foreign hands. Yivi is run by a Dutch foundation and is fully open source.{{ else }}iDIN is sinds 2024 overgenomen door het Belgische Itsme — controle over Nederlandse digitale identiteit is daarmee in buitenlandse handen. Yivi wordt beheerd door een Nederlandse stichting en is volledig open source.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">02</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Decentralised hosting without BigTech{{ else }}Decentrale hosting zonder BigTech{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}With Yivi the customer decides where infrastructure runs. What Yivi itself hosts, runs on European datacentres (Scaleway, TransIP). iDIN and Itsme use BigTech infrastructure like Microsoft Azure.{{ else }}Bij Yivi bepaalt de klant waar de infrastructuur draait. Wat Yivi zelf host draait op Europese datacenters (Scaleway, TransIP). iDIN en Itsme gebruiken BigTech-infrastructuur zoals Microsoft Azure.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">03</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Unreliable address data with iDIN{{ else }}Onbetrouwbare adresgegevens bij iDIN{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}Banks often hold outdated address data because customers no longer report changes. Yivi pulls addresses directly from the BRP — the official source, always up to date.{{ else }}Banken hebben vaak verouderde adresdata omdat klanten wijzigingen niet meer doorgeven. Yivi haalt adresgegevens rechtstreeks uit het BRP — de officiële bron, altijd actueel.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">04</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Selective data disclosure{{ else }}Selectieve dataoverdracht{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}Yivi only shares the attributes a specific transaction needs. iDIN always sends a fixed attribute set, regardless of context.{{ else }}Yivi deelt alleen die gegevens die nodig zijn voor een specifieke transactie. iDIN stuurt altijd een vaste set attributen, ongeacht de context.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">05</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}International reach{{ else }}Internationale reikwijdte{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}Yivi supports passports and ID cards from over 35 countries — usable for international users. iDIN is limited to Dutch bank customers.{{ else }}Yivi ondersteunt paspoorten en ID-kaarten van meer dan 35 landen — ook inzetbaar voor internationale gebruikers. iDIN is beperkt tot Nederlandse bankklanten.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">06</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Limited coverage{{ else }}Beperkte dekking{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}iDIN works only with a selected group of banks. Customers of Knab, Triodos, Revolut and other non-participating banks cannot use iDIN — drop-off up to 30%.{{ else }}iDIN werkt alleen met een selecte groep banken. Klanten van Knab, Triodos, Revolut en andere niet-aangesloten banken kunnen iDIN niet gebruiken — uitvalpercentage tot 30%.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">07</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Technical friction{{ else }}Technische hindernissen{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}iDIN requires working cookie infrastructure for session handling. Users with strict browsers, ad blockers or privacy plug-ins encounter errors.{{ else }}iDIN vereist een werkende cookie-infrastructuur voor sessiebeheer. Gebruikers met strenge browsers, adblockers of privacyplug-ins ervaren foutmeldingen.{{ end }}</div>
+            </div>
+          </li>
+          <li class="yidin-keypoint">
+            <span class="yidin-keypoint-num">08</span>
+            <div>
+              <div class="yidin-keypoint-title">{{ if eq $.Lang "en" }}Regulation is changing the playing field{{ else }}Regelgeving verandert het speelveld{{ end }}</div>
+              <div class="yidin-keypoint-body">{{ if eq $.Lang "en" }}With the arrival of eIDAS 2.0 and the Dutch Digital Government Act (WDO), banks must accept ID wallets on their platforms. That puts pressure on the iDIN model.{{ else }}Met de komst van eIDAS 2.0 en de Wet Digitale Overheid (WDO) zijn banken verplicht ID-wallets toe te laten op hun platformen. Dat zet druk op het iDIN-model.{{ end }}</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <hr class="yidin-divider">
+
+      <!-- ── SECTION 3: Side by Side ── -->
+      <section class="yidin-section" id="sec-sidebyside">
+        <p class="yidin-sec-eyebrow">{{ if eq $.Lang "en" }}03 — Side by side{{ else }}03 — Naast elkaar{{ end }}</p>
+        <h2 class="yidin-sec-h2">{{ if eq $.Lang "en" }}Use them side by side{{ else }}Naast elkaar te gebruiken{{ end }}</h2>
+
+        <div class="yidin-sidebyside-text">
+          {{ (index (index $content.sections 1) "section").content | markdownify }}
+        </div>
+
+        <!-- Login demo -->
+        <div class="yidin-demo-grid">
+          <div>
+            <p class="yidin-demo-meta-eyebrow">{{ if eq $.Lang "en" }}Try it yourself{{ else }}Probeer het zelf{{ end }}</p>
+            <h3 class="yidin-demo-meta-title">{{ if eq $.Lang "en" }}Experience the difference{{ else }}Ervaar het verschil{{ end }}</h3>
+            <p class="yidin-demo-meta-hint">{{ if eq $.Lang "en" }}Click either button to try the real login flow. The iDIN demo shows what bank-based identification looks like; the Yivi demo shows privacy-first, selective data sharing.{{ else }}Klik op een knop om de echte inlogflow te ervaren. De iDIN-demo toont hoe bank-gebaseerde identificatie werkt; de Yivi-demo laat privacy-first, selectief gegevens delen zien.{{ end }}</p>
+          </div>
+          <div class="yidin-browser">
+            <div class="yidin-browser-chrome">
+              <div class="yidin-browser-dots">
+                <div class="yidin-browser-dot red"></div>
+                <div class="yidin-browser-dot yellow"></div>
+                <div class="yidin-browser-dot green"></div>
+              </div>
+              <div class="yidin-browser-url">mijn.voorbeeld.nl/inloggen</div>
+            </div>
+            <div class="yidin-browser-body">
+              <div class="yidin-demo-site-title">{{ if eq $.Lang "en" }}Log in to your account{{ else }}Log in op uw account{{ end }}</div>
+              <div class="yidin-demo-site-hint">{{ if eq $.Lang "en" }}Choose your preferred method:{{ else }}Kies uw inlogmethode:{{ end }}</div>
+              <a class="yidin-idp-btn" href="https://demo.idin.nl" target="_blank" rel="noopener">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;flex-shrink:0;"><img src="/img/idin-logo.svg" alt="iDIN" style="height:20px;width:auto;" /></span>
+                {{ if eq $.Lang "en" }}Log in with iDIN{{ else }}Inloggen met iDIN{{ end }}
+              </a>
+              <a class="yidin-idp-btn" href="https://demos.yivi.app" target="_blank" rel="noopener" style="border-color: var(--yidin-primary);">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;flex-shrink:0;"><img src="/img/yivi_logo.webp" alt="Yivi" style="height:20px;width:auto;" /></span>
+                {{ if eq $.Lang "en" }}Log in with Yivi{{ else }}Inloggen met Yivi{{ end }}
+              </a>
+            </div><!-- /.yidin-browser-body -->
+          </div><!-- /.yidin-browser -->
+        </div><!-- /.yidin-demo-grid -->
+      </section>
+
+      <hr class="yidin-divider">
+
+      <!-- ── SECTION 4: Conclusion ── -->
+      <section class="yidin-section" id="sec-conclusion">
+        <p class="yidin-sec-eyebrow">{{ if eq $.Lang "en" }}04 — Conclusion{{ else }}04 — Conclusie{{ end }}</p>
+        <h2 class="yidin-sec-h2">{{ if eq $.Lang "en" }}Conclusion{{ else }}Conclusie{{ end }}</h2>
+        <div class="yidin-conclusion-box">
+          {{ (index (index $content.sections 3) "section").content | markdownify }}
+        </div>
+      </section>
+
+      <hr class="yidin-divider">
+
+      <!-- ── SECTION 5: Contact ── -->
+      <section class="yidin-section" id="sec-contact">
+        <p class="yidin-sec-eyebrow">05 — Contact</p>
+        <h2 class="yidin-sec-h2">Contact</h2>
+        <div class="yidin-contact-section">
+          <div class="yidin-contact-body">
+            {{ (index (index $content.sections 4) "section").content | markdownify }}
+          </div>
+          <div class="yidin-contact-ctas">
+            <a href="{{ relLangURL "contact" }}" class="yidin-cta-primary">
+              {{ if eq $.Lang "en" }}Get in touch{{ else }}Neem contact op{{ end }}
+            </a>
+            <a href="https://docs.yivi.app" class="yidin-cta-ghost" target="_blank" rel="noopener">
+              {{ if eq $.Lang "en" }}Read the documentation{{ else }}Bekijk de documentatie{{ end }}
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.main content -->
+  </div><!-- /.yidin-main-wrap -->
+</div><!-- /.yidin-page -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Filter pills ── */
+  var pills = document.querySelectorAll('#yidin-pills .yidin-pill');
+  var rows  = document.querySelectorAll('#yidin-table .yidin-table-row');
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var filter = pill.getAttribute('data-filter');
+      pills.forEach(function (p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      rows.forEach(function (row) {
+        if (filter === 'all' || row.getAttribute('data-theme') === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  /* ── TOC active tracking ── */
+  var sections = document.querySelectorAll('#sec-compare, #sec-keypoints, #sec-sidebyside, #sec-conclusion, #sec-contact');
+  var tocLinks = document.querySelectorAll('#yidin-toc a');
+
+  function setActive(id) {
+    tocLinks.forEach(function (link) {
+      if (link.getAttribute('href') === '#' + id) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        setActive(entry.target.id);
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(function (sec) { observer.observe(sec); });
+
+  /* Smooth scroll on TOC click */
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var targetId = link.getAttribute('href').slice(1);
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActive(targetId);
+      }
+    });
+  });
+
+})();
+</script>
+
+{{ end }}

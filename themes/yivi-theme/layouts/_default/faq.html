@@ -1,0 +1,169 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/faq" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params }}{{ end }}{{ end }}
+
+{{ $content := $pagecontent }}
+
+<style>
+  .faq-search-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .faq-search {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--yivi-fg-1);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .faq-search:focus {
+    border-color: var(--yivi-primary);
+    box-shadow: 0 0 0 3px rgba(186, 51, 84, 0.1);
+  }
+  .faq-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--yivi-fg-3);
+    pointer-events: none;
+  }
+  .faq-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--yivi-neutral-extra-light);
+    background: #fff;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    padding: 20px 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--yivi-fg-1);
+    transition: background 0.15s;
+  }
+  .faq-question:hover { background: var(--yivi-bg-tertiary, #EAF3F9); }
+  .faq-chevron {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--yivi-primary);
+    transition: transform 0.3s ease;
+  }
+  .faq-item:has(.wrapper.is-open) .faq-chevron { transform: rotate(180deg); }
+  .faq-answer { padding: 0 28px 24px; }
+  .faq-no-results {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--yivi-fg-3);
+    font-size: 1rem;
+    border: 1px solid var(--yivi-neutral-extra-light);
+    border-radius: 14px;
+    background: #fff;
+  }
+  mark.faq-highlight {
+    background: rgba(186, 51, 84, 0.15);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+</style>
+
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-users"}} · {{i18n "faq"}}</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <p class="products-lede">{{i18n "faq-subtitle"}}</p>
+  </div>
+</section>
+
+<!-- ── FAQ ACCORDION ── -->
+<section>
+  <div class="container-col" style="max-width: 860px;">
+    <!-- Search -->
+    <div class="faq-search-wrap">
+      <svg class="faq-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="faq-search" type="search" class="faq-search" placeholder="{{i18n "faq-search-placeholder"}}" autocomplete="off" />
+    </div>
+
+    <!-- List -->
+    <ul class="faq-list accordion" id="faq-list">
+      {{range $content.list_of_QA}}
+      <li class="faq-item accordion-item">
+        <button type="button" class="faq-question">
+          <span>{{.qa.question}}</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="wrapper">
+          <div class="overflow-hidden">
+            <div class="faq-answer container-markdown">
+              {{.qa.answer | markdownify}}
+            </div>
+          </div>
+        </div>
+      </li>
+      {{end}}
+    </ul>
+
+    <p class="faq-no-results" id="faq-no-results">{{i18n "faq-no-results"}}</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const search = document.getElementById('faq-search');
+  const list = document.getElementById('faq-list');
+  const noResults = document.getElementById('faq-no-results');
+  const items = Array.from(list.querySelectorAll('.faq-item'));
+
+  search.addEventListener('input', function () {
+    const q = this.value.trim().toLowerCase();
+    let visible = 0;
+
+    items.forEach(function (item) {
+      const questionEl = item.querySelector('.faq-question span');
+      const answerEl = item.querySelector('.faq-answer');
+      const questionText = questionEl.textContent.toLowerCase();
+      const answerText = answerEl.textContent.toLowerCase();
+      const match = !q || questionText.includes(q) || answerText.includes(q);
+
+      item.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    list.style.display = visible === 0 ? 'none' : '';
+    noResults.style.display = visible === 0 ? '' : 'none';
+  });
+})();
+</script>
+
+{{ end }}

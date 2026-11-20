@@ -1,0 +1,60 @@
+{{- $nl := eq .Page.Language.Lang "nl" -}}
+{{- $red := "#e12747" -}}{{- $blue := "#9cc8e6" -}}{{- $orange := "#f5a300" -}}{{- $grey := "#c8c8c8" -}}{{- $dark := "#9a9a9a" -}}
+{{- $card := printf `<rect x="0" y="0" width="86" height="52" rx="6" fill="#fff" stroke="%s" stroke-width="1.2"/><rect x="9" y="9" width="15" height="10" rx="2" fill="%s"/><rect x="9" y="31" width="44" height="4" rx="2" fill="#e3e3e3"/><rect x="9" y="39" width="30" height="4" rx="2" fill="#e3e3e3"/>` $dark $orange -}}
+{{- $rows := "" -}}
+{{- range $i, $w := slice 46 40 50 38 46 42 -}}
+  {{- $y := add 24 (mul $i 17) -}}
+  {{- $rows = printf `%s<circle cx="38" cy="%d" r="3.5" fill="%s"/><rect x="48" y="%d" width="%d" height="4" rx="2" fill="#e3e3e3"/><rect x="104" y="%d" width="14" height="4" rx="1" fill="%s"/>` $rows $y $grey (sub $y 2) $w (sub $y 2) $dark -}}
+{{- end -}}
+{{- $cat := "" -}}
+{{- range $i, $c := slice $red $red $blue $orange -}}
+  {{- $y := add 20 (mul $i 15) -}}
+  {{- $cat = printf `%s<circle cx="38" cy="%d" r="3.5" fill="%s"/><rect x="48" y="%d" width="44" height="4" rx="2" fill="#e3e3e3"/><rect x="104" y="%d" width="14" height="4" rx="1" fill="%s"/>` $cat $y $c (sub $y 2) (sub $y 2) $c -}}
+{{- end -}}
+{{- $legend := cond $nl (slice "Inkomen" "Wonen" "Toeslagen") (slice "Income" "Housing" "Allowances") -}}
+{{- range $i, $c := slice $red $blue $orange -}}
+  {{- $y := add 90 (mul $i 14) -}}
+  {{- $cat = printf `%s<circle cx="38" cy="%d" r="3.5" fill="%s"/><text x="47" y="%d" font-size="12" fill="#333" font-family="opensans_regular, sans-serif">%s</text>` $cat $y $c (add $y 3) (index $legend $i) -}}
+{{- end -}}
+{{- $chip := `<rect x="%d" y="%d" width="54" height="24" rx="4" fill="%s"/><rect x="%d" y="%d" width="24" height="3" rx="1.5" fill="#fff"/><rect x="%d" y="%d" width="16" height="3" rx="1.5" fill="#fff"/>` -}}
+{{- $phone := printf `<rect x="48" y="6" width="64" height="124" rx="10" fill="#fff" stroke="#222" stroke-width="2"/><rect x="70" y="11" width="20" height="3" rx="1.5" fill="#222"/>%s%s%s`
+  (printf $chip 53 24 $red 59 31 59 37) (printf $chip 53 54 $blue 59 61 59 67) (printf $chip 53 84 $orange 59 91 59 97) -}}
+{{- $gov := printf `<g fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"><path d="M64 34 80 24l16 10Z"/><path d="M64 37h32M64 58h32M62 62h36"/><path d="M68 40v15M75 40v15M85 40v15M92 40v15"/></g><rect x="26" y="86" width="50" height="28" rx="3" fill="%s"/><rect x="33" y="94" width="24" height="3" rx="1.5" fill="#fff"/><rect x="33" y="100" width="16" height="3" rx="1.5" fill="#fff"/><rect x="86" y="86" width="50" height="28" rx="3" fill="none" stroke="%s" stroke-dasharray="3 3"/>` $red $dark -}}
+{{- $steps := slice
+  (dict "svg" (printf `<g transform="translate(23 17)">%s</g><g transform="translate(37 43)">%s</g><g transform="translate(51 69)">%s</g>` $card $card $card)
+        "t" (cond $nl "Bankrekeningen" "Bank accounts") "d" (cond $nl "Eén of meer rekeningen, gekoppeld via PSD2" "One or more accounts, connected through PSD2"))
+  (dict "svg" (printf `<rect x="26" y="8" width="108" height="122" fill="#fff" stroke="#ddd"/>%s` $rows)
+        "t" (cond $nl "Transacties" "Transactions") "d" (cond $nl "Twaalf maanden aan transacties ophalen" "Retrieve twelve months of transactions"))
+  (dict "svg" (printf `<rect x="26" y="6" width="108" height="126" fill="#fff" stroke="#ddd"/>%s` $cat)
+        "t" (cond $nl "Categorisatie" "Categorisation") "d" (cond $nl "Elke transactie krijgt een categorie" "Every transaction gets a category"))
+  (dict "svg" $phone
+        "t" (cond $nl "Yivi app" "Yivi app") "d" (cond $nl "De uitkomst staat als kaartjes bij de inwoner" "The result is stored as cards with the resident"))
+  (dict "svg" $gov
+        "t" (cond $nl "Gemeente" "Municipality") "d" (cond $nl "Ontvangt alleen de gekozen kaartjes" "Receives only the chosen cards"))
+-}}
+<style>
+.psd2-flow-wrap{position:relative;left:50%;width:min(1100px,calc(100vw - 32px));transform:translateX(-50%);margin:2.5rem 0}
+.psd2-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:2rem;row-gap:1.5rem}
+.psd2-flow .step{margin:0;padding:0;min-width:0}
+.psd2-flow .panel{position:relative}
+.psd2-flow .chev{position:absolute;top:50%;left:-1rem;transform:translate(-50%,-50%)}
+.psd2-flow .t{margin-top:0.8rem;font-family:'opensans_bold',sans-serif;font-size:1rem;line-height:1.3;color:#111}
+.psd2-flow .d{margin-top:0.15rem;font-size:0.9rem;line-height:1.45;color:#333}
+@media (max-width:760px){.psd2-flow{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.psd2-flow .chev{display:none}}
+</style>
+<figure class="psd2-flow-wrap" role="group" aria-label="{{ cond $nl "Van bankrekening tot gemeente in vijf stappen" "From bank account to municipality in five steps" }}">
+  <div class="psd2-flow" role="list">
+    {{- range $i, $s := $steps }}
+    <div class="step" role="listitem">
+      <div class="panel">
+        {{- if gt $i 0 }}
+        <svg class="chev" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1.5 7.5 7 2 12.5" fill="none" stroke="{{ $red }}" stroke-width="3"/></svg>
+        {{- end }}
+        <svg viewBox="0 0 160 138" aria-hidden="true" style="display:block; width:100%; height:auto; background:#f3f3f3;">{{ $s.svg | safeHTML }}</svg>
+      </div>
+      <div class="t"><span style="color:{{ $red }};">{{ add $i 1 }}</span>&nbsp; {{ $s.t }}</div>
+      <div class="d">{{ $s.d }}</div>
+    </div>
+    {{- end }}
+  </div>
+</figure>

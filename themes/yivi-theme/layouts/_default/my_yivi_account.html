@@ -1,0 +1,90 @@
+{{ define "main" }}
+
+{{ $pagecontent := .Params }}
+{{ with site.GetPage "/my_yivi_account" }}{{ range first 1 .Pages }}{{ $pagecontent = .Params.sections }}{{ end }}{{ end }}
+
+{{ $content := $pagecontent.my_yivi }}
+{{ if eq $content.visibility true }}
+<!-- ── HERO ── -->
+<section class="products-hero">
+  <div class="products-hero-inner">
+    <div class="yivi-eyebrow" style="color: var(--yivi-primary)">{{i18n "for-users"}} · My Yivi</div>
+    <h1 class="products-title">{{$content.title}}</h1>
+    <div class="products-lede">{{$content.content | markdownify}}</div>
+    {{if eq .Lang "en"}}
+    <a href="https://my.yivi.app/" target="_blank" class="yvi-btn yvi-btn--primary" style="margin-top: 8px;">{{i18n "Login"}}</a>
+    {{else}}
+    <a href="https://my.yivi.app/{{.Lang}}" target="_blank" class="yvi-btn yvi-btn--primary" style="margin-top: 8px;">{{i18n "Login"}}</a>
+    {{end}}
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.privacy_and_security }}
+{{ if eq $content.visibility true }}
+<!-- ── PRIVACY & SECURITY ── -->
+<section class="bg-beige-light">
+  <div class="container-row">
+    <img src="{{$content.image}}" alt="{{$content.imageAltText}}" class="rounded-lg" style="max-height: 460px; object-fit: cover;" />
+    <div class="grid gap-4 h-fit">
+      <h2>{{$content.title}}</h2>
+      <div class="container-markdown">{{$content.content | markdownify}}</div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $content = $pagecontent.change_or_block }}
+{{ if eq $content.visibility true }}
+<!-- ── CHANGE OR BLOCK ── -->
+<style>
+  .change-block-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+  @media (max-width: 768px) {
+    .change-block-grid { grid-template-columns: 1fr; }
+  }
+  .change-block-card {
+    background: var(--yivi-bg-tertiary, #EAF3F9);
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .change-block-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--yivi-fg-1);
+  }
+  .change-block-card p {
+    font-size: 0.95rem;
+    color: var(--yivi-fg-3);
+    margin: 0;
+  }
+</style>
+<section>
+  <div class="container-col">
+    <h2>{{$content.title}}</h2>
+    <div class="change-block-grid">
+      {{range $content.list}}
+      <div class="change-block-card">
+        <h3>{{.item.title}}</h3>
+        <div>{{.item.content | markdownify}}</div>
+      </div>
+      {{end}}
+    </div>
+    {{if eq .Lang "en"}}
+    <a href="https://my.yivi.app/" target="_blank" class="button">{{i18n "Login"}}</a>
+    {{else}}
+    <a href="https://my.yivi.app/{{.Lang}}" target="_blank" class="button">{{i18n "Login"}}</a>
+    {{end}}
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

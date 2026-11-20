@@ -1,0 +1,11 @@
+{{- $quote := .Get "quote" -}}
+{{- $label := .Get "label" -}}
+<aside style="background:#eae5e2; border-radius:12px; padding:1.85rem 2rem; margin:2rem 0;">
+{{- with $label }}
+  <div style="font-family:'opensans_bold',sans-serif; text-transform:uppercase; letter-spacing:0.08em; font-size:0.72rem; color:#e12747; margin:0 0 0.85rem;">{{ . }}</div>
+{{- end }}
+{{- with $quote }}
+  <p style="font-family:'opensans_bold',sans-serif; font-size:1.3rem; line-height:1.4; color:#e12747; margin:0 0 1rem;">&ldquo;{{ . }}&rdquo;</p>
+{{- end }}
+  {{ .Inner | markdownify }}
+</aside>
