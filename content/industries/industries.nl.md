@@ -19,7 +19,7 @@ sections:
         - Identificatie van personen in de keten (aannemers, bewoners)
         - Koppeling aansluitingen en bewoners
         - Verhogen van datakwaliteit bij netbeheerders zonder oversharing
-        - Self sovereign identity in de keten.
+        - Self sovereign identity in de keten
     insurance:
       title: Verzekeringen
       image: /img/insurance.webp
@@ -30,8 +30,8 @@ sections:
         **Toepassingen:**
         - Privacyvriendelijke klantonboarding in het niet-BSN-domein
         - Gebruik van self-sovereign identity in plaats van iDIN
-        - Attesteren van schadavrije jaren, groenekaart, etc. 
-        - Verhoging van datakwaliteit door juiste bron data.
+        - Attesteren van schadevrije jaren, groene kaart, etc. 
+        - Verhoging van datakwaliteit door juiste bron data
     government:
       title: Gemeentelijke Overheid
       image: /img/nijmegen.jpg
