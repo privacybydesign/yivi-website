@@ -1,0 +1,19 @@
+{{- /* An uncropped image floated to the right of the text, with an optional caption. Stacks and centres on small screens. */ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $caption := .Get "caption" -}}
+{{- $width := .Get "width" | default "260px" -}}
+<style>
+  .side-figure { float: right; width: {{ $width | safeCSS }}; max-width: 45%; margin: 0.25rem 0 1.25rem 2rem; }
+  .side-figure img { width: 100%; height: auto; max-height: none; object-fit: contain; filter: none; display: block; margin: 0; }
+  .side-figure ~ table, .side-figure ~ h2, .side-figure ~ hr { clear: both; }
+  @media (max-width: 640px) {
+    .side-figure { float: none; max-width: 100%; margin: 1.5rem auto; }
+  }
+</style>
+<figure class="side-figure">
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{- with $caption }}
+  <figcaption style="font-size:0.85rem; color:#5b5b5b; margin-top:0.6rem; line-height:1.5; text-align:center;">{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
