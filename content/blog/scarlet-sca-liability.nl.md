@@ -4,7 +4,7 @@ date: 2026-11-23
 draft: false
 author: "Yivi Team"
 description: "Vanaf eind 2027 moeten banken EUDI wallets accepteren voor sterke cliëntauthenticatie. De bank blijft aansprakelijk tegenover de klant, maar heeft geen controle meer over de app die de authenticatie uitvoert. We leggen uit wat SCARLET is, op welke fraudemaatregelen banken het zicht verliezen en waarom aansprakelijkheid de kern van de discussie is."
-featured_image: "/img/blog/eudi-header.svg"
+featured_image: "/img/blog/scarlet-banner.png"
 tags: ["EUDI Wallet", "SCARLET", "SCA", "PSD2", "PSR", "betalingsverkeer", "banken", "aansprakelijkheid", "fraudepreventie", "eIDAS 2.0", "wallet provider", "Yivi"]
 ---
 
