@@ -11,14 +11,14 @@ enableRobotsTXT = true
 
 [languages]
   [languages.nl]
-    languageCode = 'nl-NL'
-    languageDirection = 'ltr'
-    languageName = 'Nederlands'
+    locale = 'nl-NL'
+    direction = 'ltr'
+    label = 'Nederlands'
     weight = 1
   [languages.en]
-    languageCode = 'en-US'
-    languageDirection = 'ltr'
-    languageName = 'English'
+    locale = 'en-US'
+    direction = 'ltr'
+    label = 'English'
     weight = 2
 [markup]
   [markup.goldmark]
@@ -74,9 +74,9 @@ enableRobotsTXT = true
         title = true
     [markup.goldmark.renderHooks]
       [markup.goldmark.renderHooks.image]
-        enableDefault = false
+        useEmbedded = 'never'
       [markup.goldmark.renderHooks.link]
-        enableDefault = false
+        useEmbedded = 'never'
     [markup.goldmark.renderer]
       hardWraps = true
       unsafe = false
