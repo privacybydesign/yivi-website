@@ -137,4 +137,4 @@ For organizations, this presents a unique opportunity: strong identity verificat
 Would you like to explore the possibilities of international identity proofing for your organization? Feel free to contact us—we are happy to discuss the options.
 
 ---
-*Want to learn more about integrating passport verification into your organization? [Contact us](/contact) to explore the possibilities.*
+*Want to learn more about integrating passport verification into your organization? [Contact us](/en/contact) to explore the possibilities.*

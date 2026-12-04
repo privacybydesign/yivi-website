@@ -71,7 +71,7 @@ sections:
         gekoppeld is aan de telefoon van de gebruiker. Bij elke actie waarbij een PIN-code gebruikt wordt (bijvoorbeeld bij het ontgrendelen van de Yivi-app, het bevestigen van een transactie en bij het goedkeuren van het delen van gegevens) raadpleegt de Yivi-app de Keyshare server.
         Het raadplegen van de Keyshare server vindt alleen plaats om de controle van de PIN-code mogelijk te maken, omdat dit hiervoor noodzakelijk is. De Keyshare server maakt zelf geen deel uit van de transacties. De Yivi ziet niet met wie er een transactie is opgezet en/of wat de inhoud van de transactie is. Daarnaast is Yivi niet in staat om de PIN-code te lezen of te openen.
 
-        Indien je in de Yivi-app een e-mailadres hebt opgegeven, dan wordt dit e-mailadres opgeslagen door Yivi. Meer details over hoe Yivi met je persoonsgegevens omgaat kun je vinden in de toepasselijke Yivi Privacyverklaring (https://yivi.app/privacy/).
+        Indien je in de Yivi-app een e-mailadres hebt opgegeven, dan wordt dit e-mailadres opgeslagen door Yivi. Meer details over hoe Yivi met je persoonsgegevens omgaat kun je vinden in de toepasselijke [Yivi Privacyverklaring](/privacy/).
         Als je de Yivi-app verwijdert van je apparaat, worden alle daarin opgeslagen attributen permanent gewist.
   - condition:
       title: 9. Intellectueel eigendom en gebruiksbeperkingen

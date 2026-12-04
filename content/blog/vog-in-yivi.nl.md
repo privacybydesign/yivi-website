@@ -71,4 +71,4 @@ Ben je een organisatie die veel met VOG's werkt en wil je de VOG-controle inbouw
 - **Justis over de VOG:** [justis.nl](https://www.justis.nl/producten/verklaring-omtrent-het-gedrag)
 - **Gezichtsverificatie in Yivi:** [Lees onze blog](/blog/face-verification-international-identity/)
 - **Internationale digitale identiteit met Yivi:** [yivi.app/international_digital_identity](/international_digital_identity/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

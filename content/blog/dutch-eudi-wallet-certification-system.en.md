@@ -145,7 +145,7 @@ Alongside the building we are going through the schemes requirement by requireme
 
 ## Let's work together
 
-Nobody has to do this alone. Every organisation that goes for certification faces the same requirements, the same architecture and the same open questions, and Yivi is open source. If your organisation wants to cooperate, for instance by sharing wallet provider knowledge or software such as the WSCA and WSCD components, feel free to [reach out](https://yivi.app/contact/). We are happy to compare notes.
+Nobody has to do this alone. Every organisation that goes for certification faces the same requirements, the same architecture and the same open questions, and Yivi is open source. If your organisation wants to cooperate, for instance by sharing wallet provider knowledge or software such as the WSCA and WSCD components, feel free to [reach out](/en/contact/). We are happy to compare notes.
 
 ---
 
@@ -154,5 +154,5 @@ Nobody has to do this alone. Every organisation that goes for certification face
 - **Explore the certification system:** [Dutch EUDI Wallet certification on docs.yivi.app](https://docs.yivi.app/edi-stelsel-certification)
 - **Search every requirement:** [Requirement search](https://docs.yivi.app/edi-stelsel-certification/requirements)
 - **The numbers for a wallet provider:** [What the schemes mean for a wallet provider](https://docs.yivi.app/blog/dutch-eudi-certification-schemes)
-- **Yivi and the EUDI Wallet:** [Yivi takes a major step toward EUDI Wallet compatibility](/blog/yivi-eudi-wallet-compatibility/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Yivi and the EUDI Wallet:** [Yivi takes a major step toward EUDI Wallet compatibility](/en/blog/yivi-eudi-wallet-compatibility/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

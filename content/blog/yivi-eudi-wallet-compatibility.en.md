@@ -48,6 +48,6 @@ By supporting DIIPv5, Yivi chooses interoperability over lock-in. Your users kee
 
 - **Update the Yivi app**: the new release with DIIPv5 support is in the app store, available on iOS and Android.
 - **Understand what Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **For developers**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **For developers**: [yivi.app/for_developers](/en/for_developers/)
 - **More about DIIPv5**: [fidescommunity.github.io/DIIP](https://fidescommunity.github.io/DIIP/)
-- **Get in touch**: questions about implementing Yivi with OpenID4VP? [Contact us](https://yivi.app/contact/)
+- **Get in touch**: questions about implementing Yivi with OpenID4VP? [Contact us](/en/contact/)

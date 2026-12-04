@@ -97,8 +97,8 @@ And as Luciënne Middelhof rightly writes: personal contact remains just as impo
 - **Data minimisation.** The municipality sees only the categories the scheme asks for, never individual transactions.
 - **No central storage.** The bank data is deleted after the calculation. The cards live only on the resident's phone.
 - **Guaranteed authenticity.** Every card is signed by the issuer. It cannot be changed without invalidating the signature.
-- **The resident in control.** For every request, the resident sees who wants to know what, and decides whether to share. That matches the data minimisation required by [eIDAS 2.0](/blog/eidas-2-voor-gemeenten/).
+- **The resident in control.** For every request, the resident sees who wants to know what, and decides whether to share. That matches the data minimisation required by [eIDAS 2.0](/en/blog/eidas-2-voor-gemeenten/).
 
 ## Get started
 
-Divosa asks municipalities how many bank statements and supporting documents they request each year, and which of them could eventually be dropped. We think that for most bank statements the answer is: all of them. Do you work at a municipality, a financial guardianship office or a debt counselling organisation and would you like to try this in practice with us? [Get in touch](/contact).
+Divosa asks municipalities how many bank statements and supporting documents they request each year, and which of them could eventually be dropped. We think that for most bank statements the answer is: all of them. Do you work at a municipality, a financial guardianship office or a debt counselling organisation and would you like to try this in practice with us? [Get in touch](/en/contact).

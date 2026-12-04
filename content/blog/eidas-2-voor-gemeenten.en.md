@@ -153,7 +153,7 @@ Concretely, and without waiting for the last detail:
 
 That last point is no side issue. eIDAS 2.0 shifts control to the citizen: they decide which attributes are shared, with whom, and for how long. Techniques such as **selective disclosure**, sharing only "over 18" instead of your full date of birth, make it possible to provide services with a minimum of personal data.
 
-That is exactly the philosophy on which [Yivi](https://yivi.app) is built: open source, privacy by design, and data sharing the user holds in their own hands. For municipalities now thinking about their role in the wallet era, that is a useful benchmark: the regulation prescribes not only *that* you accept and provide data, but invites you to do so in a way that maximally respects residents' privacy.
+That is exactly the philosophy on which [Yivi](/en/) is built: open source, privacy by design, and data sharing the user holds in their own hands. For municipalities now thinking about their role in the wallet era, that is a useful benchmark: the regulation prescribes not only *that* you accept and provide data, but invites you to do so in a way that maximally respects residents' privacy.
 
 ---
 

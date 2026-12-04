@@ -53,6 +53,6 @@ For anyone building general-purpose, public-interest, or citizen-facing identity
 ## Learn more or get started
 
 - **Understand what Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **For developers**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **For developers**: [yivi.app/for_developers](/en/for_developers/)
 - **Download the Yivi app**: available on iOS and Android
-- **Get in touch**: questions about implementing Yivi? [Contact us](https://yivi.app/contact/)
+- **Get in touch**: questions about implementing Yivi? [Contact us](/en/contact/)

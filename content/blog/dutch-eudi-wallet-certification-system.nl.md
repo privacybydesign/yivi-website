@@ -145,7 +145,7 @@ Naast het bouwen lopen we de schema's eis voor eis door. Om dat makkelijker te m
 
 ## Samen optrekken
 
-Niemand hoeft dit alleen te doen. Elke organisatie die voor certificering gaat, heeft te maken met dezelfde eisen, dezelfde architectuur en dezelfde open vragen, en Yivi is open source. Wil jouw organisatie samenwerken, bijvoorbeeld door kennis of software voor de wallet provider te delen, zoals de WSCA en WSCD componenten? [Neem dan gerust contact op](https://yivi.app/contact/). We wisselen graag ervaringen uit.
+Niemand hoeft dit alleen te doen. Elke organisatie die voor certificering gaat, heeft te maken met dezelfde eisen, dezelfde architectuur en dezelfde open vragen, en Yivi is open source. Wil jouw organisatie samenwerken, bijvoorbeeld door kennis of software voor de wallet provider te delen, zoals de WSCA en WSCD componenten? [Neem dan gerust contact op](/contact/). We wisselen graag ervaringen uit.
 
 ---
 
@@ -155,4 +155,4 @@ Niemand hoeft dit alleen te doen. Elke organisatie die voor certificering gaat, 
 - **Doorzoek alle eisen:** [Zoeken in de eisen](https://docs.yivi.app/edi-stelsel-certification/requirements)
 - **De cijfers voor een wallet provider:** [Wat de schema's betekenen voor een wallet provider](https://docs.yivi.app/blog/dutch-eudi-certification-schemes)
 - **Yivi en de EUDI Wallet:** [Yivi zet grote stap in EUDI wallet compatibiliteit](/blog/yivi-eudi-wallet-compatibility/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

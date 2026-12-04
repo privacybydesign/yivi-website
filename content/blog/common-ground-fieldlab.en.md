@@ -128,5 +128,5 @@ Both projects are being carried out within the Common Ground FieldLab. Are you a
 - **Common Ground FieldLab:** [commonground.nl](https://commonground.nl/)
 - **PostGuard (open source encryption):** [postguard.eu](https://postguard.eu)
 - **Learn more about Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Yivi and PostGuard:** [Read our blog on secure file sharing](/blog/postguard/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Yivi and PostGuard:** [Read our blog on secure file sharing](/en/blog/postguard/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

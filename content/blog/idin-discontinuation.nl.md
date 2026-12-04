@@ -189,10 +189,10 @@ Het einde van iDIN is een einde. Maar eindes creëren ruimte voor nieuwe begin. 
 
 ## Meer informatie en betrokken raken
 
-- **Vergelijk Yivi en iDIN in detail**: [yivi.app/yivi_vs_idin](https://yivi.app/yivi_vs_idin/)
+- **Vergelijk Yivi en iDIN in detail**: [yivi.app/yivi_vs_idin](/yivi_vs_idin/)
 - **Begrijp wat Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **Voor ontwikkelaars**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **Voor ontwikkelaars**: [yivi.app/for_developers](/for_developers/)
 - **Download de Yivi-app**: Beschikbaar op iOS en Android
-- **Neem contact op**: Vragen over het implementeren van Yivi? [Neem contact op](https://yivi.app/contact/)
+- **Neem contact op**: Vragen over het implementeren van Yivi? [Neem contact op](/contact/)
 
 De toekomst van digitale identiteit wordt nu beslist. Wees onderdeel van die beslissing.

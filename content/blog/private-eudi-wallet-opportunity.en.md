@@ -175,7 +175,7 @@ The technical foundation exists. The economic case is clear. The only remaining 
 ## Learn more
 
 - **Understand Yivi's approach:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Trust framework stacking:** [Read our blog on business and trust models](/blog/business-and-trust-models/)
+- **Trust framework stacking:** [Read our blog on business and trust models](/en/blog/business-and-trust-models/)
 - **Digital resilience and wallets:** [Digitaal Noodpakket — Bart Jacobs on ibestuur.nl](https://ibestuur.nl/digitale-weerbaarheid/digitale-veiligheid/digitaal-noodpakket)
-- **For developers:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **For developers:** [yivi.app/for_developers](/en/for_developers/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

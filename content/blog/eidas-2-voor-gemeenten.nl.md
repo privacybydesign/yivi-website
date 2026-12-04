@@ -154,7 +154,7 @@ Concreet en zonder te wachten op het laatste detail:
 
 Dat laatste punt is geen bijzaak. eIDAS 2.0 verplaatst de regie naar de burger: die bepaalt welke attributen worden gedeeld, met wie en voor hoe lang. Technieken als **selective disclosure**, alleen "ouder dan 18" delen in plaats van je volledige geboortedatum, maken het mogelijk om diensten te verlenen met een minimum aan persoonsgegevens.
 
-Dat is precies de filosofie waarop [Yivi](https://yivi.app) is gebouwd: open source, privacy by design en gegevensdeling die de gebruiker zelf in handen heeft. Voor gemeenten die nu nadenken over hun rol in het wallet-tijdperk is dat een nuttig ijkpunt: de verordening schrijft niet alleen voor *dat* je gegevens accepteert en verstrekt, maar nodigt uit om dat te doen op een manier die de privacy van inwoners maximaal respecteert.
+Dat is precies de filosofie waarop [Yivi](/) is gebouwd: open source, privacy by design en gegevensdeling die de gebruiker zelf in handen heeft. Voor gemeenten die nu nadenken over hun rol in het wallet-tijdperk is dat een nuttig ijkpunt: de verordening schrijft niet alleen voor *dat* je gegevens accepteert en verstrekt, maar nodigt uit om dat te doen op een manier die de privacy van inwoners maximaal respecteert.
 
 ---
 

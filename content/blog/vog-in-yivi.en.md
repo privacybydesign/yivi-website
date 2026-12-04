@@ -54,11 +54,11 @@ For the holder the change is just as big. Someone volunteering at two clubs, or 
 
 ## Privacy stays front and centre
 
-A VOG contains sensitive information, which is exactly why it fits the way Yivi handles data. The uploaded PDF is not stored and is removed once the card has been issued. The card lives only on the holder's device, not in a central database. The holder decides per session what to share: a sports club that only needs to know whether aspect 84 was assessed does not have to see which other aspects are on the VOG. The recipient must be registered as a verifier in advance and can only request the data it has been approved for, in line with the data minimisation that [eIDAS 2.0](/blog/eidas-2-voor-gemeenten/) requires.
+A VOG contains sensitive information, which is exactly why it fits the way Yivi handles data. The uploaded PDF is not stored and is removed once the card has been issued. The card lives only on the holder's device, not in a central database. The holder decides per session what to share: a sports club that only needs to know whether aspect 84 was assessed does not have to see which other aspects are on the VOG. The recipient must be registered as a verifier in advance and can only request the data it has been approved for, in line with the data minimisation that [eIDAS 2.0](/en/blog/eidas-2-voor-gemeenten/) requires.
 
 ## Try it yourself
 
-Do you have a digital VOG from Justis? Go to [vog.yivi.app](https://vog.yivi.app), upload the PDF and prove your identity with the Yivi app. No identity data in Yivi yet? First load your [passport, ID card or driving licence](/international_digital_identity/), or retrieve your BRP personal data.
+Do you have a digital VOG from Justis? Go to [vog.yivi.app](https://vog.yivi.app), upload the PDF and prove your identity with the Yivi app. No identity data in Yivi yet? First load your [passport, ID card or driving licence](/en/international_digital_identity/), or retrieve your BRP personal data.
 
 Are you an organisation that handles many VOGs and wants to build the VOG check into its own process? Get in touch with our team at **support@yivi.app**.
 
@@ -69,6 +69,6 @@ Are you an organisation that handles many VOGs and wants to build the VOG check 
 - **Add your VOG to Yivi:** [vog.yivi.app](https://vog.yivi.app)
 - **Machiel Tesser, De VOG is geen documentprobleem. Het is een tussenruimteprobleem (Dutch):** [Read the article on LinkedIn](https://www.linkedin.com/pulse/de-vog-geen-documentprobleem-het-een-machiel-tesser-svjce/)
 - **Justis on the certificate of conduct:** [justis.nl](https://www.justis.nl/en/products/certificate-of-conduct)
-- **Face verification in Yivi:** [Read our blog](/blog/face-verification-international-identity/)
-- **International digital identity with Yivi:** [yivi.app/international_digital_identity](/international_digital_identity/)
-- **Contact us:** [yivi.app/contact](https://yivi.app/contact/)
+- **Face verification in Yivi:** [Read our blog](/en/blog/face-verification-international-identity/)
+- **International digital identity with Yivi:** [yivi.app/international_digital_identity](/en/international_digital_identity/)
+- **Contact us:** [yivi.app/contact](/en/contact/)

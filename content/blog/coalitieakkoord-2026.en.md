@@ -20,7 +20,7 @@ The agreement does not ask for arbitrary age checks — it asks for **privacy-fr
 
 - **ID upload systems** require users to hand over a copy of their identity document to a commercial party at every verification. Reading an identity document is not the problem in itself — the problem arises when you have to surrender your full ID to every social media platform, every gambling site and every online service. This creates dozens of copies of your identity data at as many parties, each a potential target for data breaches. A full ID upload is not necessary for age verification: disclosing a derived attribute such as "older than 15" should be sufficient.
 - **Facial age estimation (AI-based)** analyzes a user's face to estimate their age. This requires biometric data processing and is inherently inaccurate and discriminatory.
-- **Digital identity via payment instruments**, such as iDIN, ties age verification to the user's banking relationship. This has multiple problems: iDIN is [end-of-life](/blog/idin-discontinuation/) and being phased out, far from all banks are connected — not even all Dutch banks, let alone foreign ones, and you do not want to involve the bank in every age check on a social media platform or gambling site — that creates an unnecessary dependency and a trail of verification moments at the bank.
+- **Digital identity via payment instruments**, such as iDIN, ties age verification to the user's banking relationship. This has multiple problems: iDIN is [end-of-life](/en/blog/idin-discontinuation/) and being phased out, far from all banks are connected — not even all Dutch banks, let alone foreign ones, and you do not want to involve the bank in every age check on a social media platform or gambling site — that creates an unnecessary dependency and a trail of verification moments at the bank.
 - **Foreign solutions** place control over Dutch citizen data with parties outside our jurisdiction.
 
 None of these methods are privacy-friendly. Yet that is exactly what the coalition agreement demands.
@@ -102,7 +102,7 @@ Yivi can deliver on:
 - **The Authenticity Crisis:** B. Jacobs, *Computer Law & Security Review* 53, 2024. [doi.org](https://doi.org/10.1016/j.clsr.2024.105962)
 - **Yivi age verification demo:** [demos.yivi.app](https://casino-demo.yivi.app/)
 - **What is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Yivi and the EUDI wallet:** [Read our blog on private EUDI wallet ecosystems](/blog/private-eudi-wallet-opportunity/)
-- **Business and trust models:** [Read our blog on trust models](/blog/business-and-trust-models/)
-- **For developers:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Yivi and the EUDI wallet:** [Read our blog on private EUDI wallet ecosystems](/en/blog/private-eudi-wallet-opportunity/)
+- **Business and trust models:** [Read our blog on trust models](/en/blog/business-and-trust-models/)
+- **For developers:** [yivi.app/for_developers](/en/for_developers/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

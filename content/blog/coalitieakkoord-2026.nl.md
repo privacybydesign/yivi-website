@@ -104,5 +104,5 @@ Yivi kan leveren op:
 - **Wat is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
 - **Yivi en de EUDI wallet:** [Lees onze blog over private EUDI wallet ecosystemen](/blog/private-eudi-wallet-opportunity/)
 - **Business- en vertrouwensmodellen:** [Lees onze blog over trust models](/blog/business-and-trust-models/)
-- **Voor ontwikkelaars:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Voor ontwikkelaars:** [yivi.app/for_developers](/for_developers/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

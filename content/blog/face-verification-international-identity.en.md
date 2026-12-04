@@ -28,10 +28,10 @@ That fifth step is new, and it is the one that makes the entire flow trustworthy
 
 Face verification works across the document types Yivi already supports:
 
-- **Passports and ID cards** from every country that follows the [ICAO specification (Doc Series 9303)](/international_digital_identity/), provided the issuing country is present in the Dutch or German government masterlists. In practice this means virtually every international passport with a chip works, because the biometric passport standard is the same the world over, from across the entire European Union to Australia, China, Japan, Morocco, Thailand, Ukraine, the United Kingdom, the United States and beyond.
+- **Passports and ID cards** from every country that follows the [ICAO specification (Doc Series 9303)](/en/international_digital_identity/), provided the issuing country is present in the Dutch or German government masterlists. In practice this means virtually every international passport with a chip works, because the biometric passport standard is the same the world over, from across the entire European Union to Australia, China, Japan, Morocco, Thailand, Ukraine, the United Kingdom, the United States and beyond.
 - **Dutch driver's licenses**, which are fully supported today. We are exploring support for driver's licenses from other countries as well.
 
-For the full, up to date overview of supported countries and document types, see our [international digital identity page](/international_digital_identity/).
+For the full, up to date overview of supported countries and document types, see our [international digital identity page](/en/international_digital_identity/).
 
 ## Why this matters
 
@@ -47,20 +47,20 @@ For organizations that rely on Yivi for onboarding or identity checks, face veri
 Adding a face scan to the flow does not change what Yivi stands for. The face verification itself runs on our own cluster, hosted on European servers in the Netherlands, not on infrastructure of a third party outside the EU. Nothing is persisted: your face scan is processed only to confirm the match with your document, and then immediately discarded. The credentials that result from it still follow Yivi's dual-protocol approach:
 
 - **IRMA/Idemix credentials** for maximum privacy, using zero-knowledge proofs so you can, for example, prove you are over 18 without revealing your exact date of birth.
-- **OpenID4VP with SD-JWT VC credentials** for broad interoperability, aligned with the direction Europe has set with [eIDAS 2.0](/blog/private-eudi-wallet-opportunity/).
+- **OpenID4VP with SD-JWT VC credentials** for broad interoperability, aligned with the direction Europe has set with [eIDAS 2.0](/en/blog/private-eudi-wallet-opportunity/).
 
 Face verification strengthens the assurance behind a credential. It does not weaken the data minimization principles that Yivi is built on. You still decide what you share, and with whom.
 
 ## Try it yourself
 
-Face verification is live today for anyone adding a passport, ID card, or Dutch driver's license to their Yivi wallet. If you want to see the full country and document coverage, visit our [international digital identity page](/international_digital_identity/). If you are an organization exploring high-assurance onboarding or cross-border identity verification with Yivi, reach out to our team at **support@yivi.app**.
+Face verification is live today for anyone adding a passport, ID card, or Dutch driver's license to their Yivi wallet. If you want to see the full country and document coverage, visit our [international digital identity page](/en/international_digital_identity/). If you are an organization exploring high-assurance onboarding or cross-border identity verification with Yivi, reach out to our team at **support@yivi.app**.
 
 ---
 
 ## Further reading
 
-- **International digital identity with Yivi:** [yivi.app/international_digital_identity](/international_digital_identity/)
-- **Yivi passport credentials, call for testing and feedback:** [Read our blog](/blog/passport/)
-- **Yivi and the private EUDI wallet:** [Read our blog](/blog/private-eudi-wallet-opportunity/)
+- **International digital identity with Yivi:** [yivi.app/international_digital_identity](/en/international_digital_identity/)
+- **Yivi passport credentials, call for testing and feedback:** [Read our blog](/en/blog/passport/)
+- **Yivi and the private EUDI wallet:** [Read our blog](/en/blog/private-eudi-wallet-opportunity/)
 - **What is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

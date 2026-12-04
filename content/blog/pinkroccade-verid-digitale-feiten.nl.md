@@ -87,5 +87,5 @@ Gemeenten die nu instappen, bouwen niet op een propriëtair systeem dat later ve
 
 - **Meer over Yivi:** [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
 - **Common Ground FieldLab:** [Lees onze blog over de FieldLab-projecten](/blog/common-ground-fieldlab/)
-- **Voor ontwikkelaars:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Neem contact op:** vragen over het implementeren van Yivi? [yivi.app/contact](https://yivi.app/contact/)
+- **Voor ontwikkelaars:** [yivi.app/for_developers](/for_developers/)
+- **Neem contact op:** vragen over het implementeren van Yivi? [yivi.app/contact](/contact/)
