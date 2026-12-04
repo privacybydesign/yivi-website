@@ -54,7 +54,7 @@ The DEZI pilot adds to the growing evidence that Yivi's approach to digital iden
 - **Reliability:** Scores of 9/10 for stability in a demanding healthcare setting
 - **User control:** Healthcare workers authenticate using credentials they control
 
-This is the same technology that powers [privacy-friendly age verification](/blog/coalitieakkoord-2026/), [secure email with PostGuard](/blog/postguard/), and identity solutions across sectors.
+This is the same technology that powers [privacy-friendly age verification](/en/blog/coalitieakkoord-2026/), [secure email with PostGuard](/en/blog/postguard/), and identity solutions across sectors.
 
 ## EUDI-wallets and the future of DEZI
 
@@ -78,5 +78,5 @@ Yivi is ready to be part of that future.
 
 - **DEZI pilot results:** [dezi.nl](https://www.dezi.nl/actueel/nieuws/2026/01/21/positieve-resultaten-dezi-pilot-ambulancediensten)
 - **What is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Yivi for healthcare:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Yivi for healthcare:** [yivi.app/for_developers](/en/for_developers/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

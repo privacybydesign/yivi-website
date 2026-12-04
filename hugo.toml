@@ -1,6 +1,6 @@
 baseURL = 'https://yivi.app/'
 title = 'Yivi'
-theme = "yivi-theme"
+theme = ["hugo-redirect", "yivi-theme"]
 defaultContentLanguage = 'nl'
 defaultContentLanguageInSubdir = false
 pluralizeListTitles = false

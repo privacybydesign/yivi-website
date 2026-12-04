@@ -57,7 +57,7 @@ The border municipalities are not the only thing ready to go. Two more concrete 
 
 When someone dies, the next of kin face an avalanche of administration. Banks, notaries, and insurers all ask for proof of death. Until now, that has meant repeatedly collecting a paper certificate from the municipality and forwarding it to each party.
 
-In the new approach, the Civil Affairs department (Burgerzaken) issues a digital death certificate directly to the next of kin's Yivi wallet. That person can then share the certificate themselves, at the moment they choose, with banks, notaries, or other institutions. Directly, reliably, without any intermediary step. This is being tested in the pilot with gemeente Nijmegen, within the [Common Ground FieldLab](/blog/common-ground-fieldlab/).
+In the new approach, the Civil Affairs department (Burgerzaken) issues a digital death certificate directly to the next of kin's Yivi wallet. That person can then share the certificate themselves, at the moment they choose, with banks, notaries, or other institutions. Directly, reliably, without any intermediary step. This is being tested in the pilot with gemeente Nijmegen, within the [Common Ground FieldLab](/en/blog/common-ground-fieldlab/).
 
 ### Verified financial data for benefit applications
 
@@ -86,6 +86,6 @@ Municipalities that join now are not building on a proprietary system that will 
 ## Learn more or get started
 
 - **Learn what Yivi is:** [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **Common Ground FieldLab:** [Read our blog about the FieldLab projects](/blog/common-ground-fieldlab/)
-- **For developers:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Get in touch:** questions about implementing Yivi? [yivi.app/contact](https://yivi.app/contact/)
+- **Common Ground FieldLab:** [Read our blog about the FieldLab projects](/en/blog/common-ground-fieldlab/)
+- **For developers:** [yivi.app/for_developers](/en/for_developers/)
+- **Get in touch:** questions about implementing Yivi? [yivi.app/contact](/en/contact/)

@@ -63,4 +63,4 @@ Gezichtsverificatie staat vandaag live voor iedereen die een paspoort, ID-kaart 
 - **Yivi paspoort credentials, oproep voor testen en feedback:** [Lees onze blog](/blog/passport/)
 - **Yivi en de private EUDI-wallet:** [Lees onze blog](/blog/private-eudi-wallet-opportunity/)
 - **Wat is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

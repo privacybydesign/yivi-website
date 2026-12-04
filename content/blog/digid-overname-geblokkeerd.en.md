@@ -10,7 +10,7 @@ tags: ["DigiD", "Solvinity", "Kyndryl", "digital sovereignty", "eIDAS 2.0", "EUD
 
 On 25 May 2026, State Secretary Aerdts (Economic Affairs) made a decision that IT professionals across the Netherlands had been anticipating for months: the [American takeover of Solvinity by Kyndryl has been prohibited](https://nos.nl/artikel/2615885-staatssecretaris-verbiedt-amerikaanse-overname-solvinity-bedrijf-achter-digid). Solvinity manages the infrastructure on which DigiD, MijnOverheid and Digipoort run. The Bureau Toetsing Investeringen (BTI) concluded that the takeover posed a risk to the public interest, and the state secretary invoked the Undesirable Control of Telecommunications Act (Wozt) to block the sale.
 
-We are glad about this. Critical national infrastructure for authentication should not fall under the jurisdiction of a country whose legislation (think of the CLOUD Act) enables access to data or the blocking of services. Keeping DigiD on European, and preferably Dutch, infrastructure is exactly the outcome that fits the digital sovereignty ambitions also set out in the [2026-2030 coalition agreement](/blog/coalitieakkoord-2026/).
+We are glad about this. Critical national infrastructure for authentication should not fall under the jurisdiction of a country whose legislation (think of the CLOUD Act) enables access to data or the blocking of services. Keeping DigiD on European, and preferably Dutch, infrastructure is exactly the outcome that fits the digital sovereignty ambitions also set out in the [2026-2030 coalition agreement](/en/blog/coalitieakkoord-2026/).
 
 ## A justified decision, but not a solution
 
@@ -24,13 +24,13 @@ That's the crux. As long as citizens' identity depends on a single centralised s
 
 We see a real risk. Now that the takeover is off the table, organisations' urgency to look at alternatives alongside DigiD could fade away. "It turned out fine, didn't it?" Yivi as an alternative to DigiD may consequently become less in demand, while the problem that sparked the debate is still exactly as large.
 
-We prefer to flip the reasoning around. The Solvinity episode is not an incident that has been resolved, but an **eye-opener** that shows how fragile a centralised monoculture is. Organisations that want to reduce their dependency on a single identity system would do well to work on alternatives precisely now, in relative calm and not under crisis pressure. [Yivi is already running in production](/blog/yivi-digid-alternative/), among others at the Municipality of Nijmegen, and proves that data minimisation and citizen control are not a distant dream.
+We prefer to flip the reasoning around. The Solvinity episode is not an incident that has been resolved, but an **eye-opener** that shows how fragile a centralised monoculture is. Organisations that want to reduce their dependency on a single identity system would do well to work on alternatives precisely now, in relative calm and not under crisis pressure. [Yivi is already running in production](/en/blog/yivi-digid-alternative/), among others at the Municipality of Nijmegen, and proves that data minimisation and citizen control are not a distant dream.
 
 ## We believe in evolution, not replacement
 
 To be clear: our point is not that DigiD should disappear. DigiD works, is widely trusted, and is the obvious way for millions of Dutch citizens to log in. We don't believe in a hard break, but in an **evolution**: from a centralised login method to a wallet model in which users carry their own data and decide for themselves what they share.
 
-That is exactly the direction Europe set out with eIDAS 2.0 and the [EUDI wallet](/blog/private-eudi-wallet-opportunity/). In that model the identity layer is no longer a single central honeypot, but a decentralised whole in which no single takeover, supplier switch or outage can bring down the entire system. Yivi offers that wallet technology, including zero-knowledge proofs for maximum privacy, today.
+That is exactly the direction Europe set out with eIDAS 2.0 and the [EUDI wallet](/en/blog/private-eudi-wallet-opportunity/). In that model the identity layer is no longer a single central honeypot, but a decentralised whole in which no single takeover, supplier switch or outage can bring down the entire system. Yivi offers that wallet technology, including zero-knowledge proofs for maximum privacy, today.
 
 ## The real showstopper: the absence of legal frameworks
 
@@ -54,8 +54,8 @@ Our call to organisations: don't use this breathing space to sit back, but to bu
 
 - **Tweakers: Five future scenarios for DigiD:** [tweakers.net](https://tweakers.net/reviews/14810/vijf-toekomstscenarios-voor-digid-hoster-solvinity-nu-amerikaanse-koop-niet-mag.html)
 - **NOS: State secretary prohibits American takeover of Solvinity:** [nos.nl](https://nos.nl/artikel/2615885-staatssecretaris-verbiedt-amerikaanse-overname-solvinity-bedrijf-achter-digid)
-- **Why Yivi is a proven alternative to DigiD:** [Read our blog](/blog/yivi-digid-alternative/)
-- **Yivi and the private EUDI wallet:** [Read our blog](/blog/private-eudi-wallet-opportunity/)
-- **The 2026 coalition agreement and digital sovereignty:** [Read our blog](/blog/coalitieakkoord-2026/)
+- **Why Yivi is a proven alternative to DigiD:** [Read our blog](/en/blog/yivi-digid-alternative/)
+- **Yivi and the private EUDI wallet:** [Read our blog](/en/blog/private-eudi-wallet-opportunity/)
+- **The 2026 coalition agreement and digital sovereignty:** [Read our blog](/en/blog/coalitieakkoord-2026/)
 - **What is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

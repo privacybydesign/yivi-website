@@ -215,7 +215,7 @@ Geen van beide is een reden om te wachten. Een mogelijk uitstel is geen plan, wa
 
 **Als u walletaanbieder bent:** meld u vóór 11 december 2026 aan voor de MSG, en reageer op de consultatie. De [oproep voor kandidaten](https://www.europeanpaymentscouncil.eu/news-insights/news/epc-launches-call-candidates-scarlet-multi-stakeholder-group) staat op de website van de EPC.
 
-Werkt u bij een bank aan betalingsverkeer of fraude en wilt u sparren over wat een wallet u wel en niet kan bieden, [neem dan contact op](https://yivi.app/contact/). We zoeken het liever nu samen uit dan in een geschil in 2028.
+Werkt u bij een bank aan betalingsverkeer of fraude en wilt u sparren over wat een wallet u wel en niet kan bieden, [neem dan contact op](/contact/). We zoeken het liever nu samen uit dan in een geschil in 2028.
 
 ---
 
@@ -231,4 +231,4 @@ Werkt u bij een bank aan betalingsverkeer of fraude en wilt u sparren over wat e
 - **De acceptatieplicht:** [Verordening (EU) 2024/1183, artikelen 5a en 5f](https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1183)
 - **Wat de certificering van een wallet dekt:** [Het Nederlandse certificeringsstelsel voor EUDI wallets](/blog/dutch-eudi-wallet-certification-system/)
 - **Yivi en de EUDI Wallet:** [Yivi zet grote stap in EUDI wallet compatibiliteit](/blog/yivi-eudi-wallet-compatibility/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

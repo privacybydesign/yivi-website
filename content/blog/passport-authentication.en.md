@@ -123,4 +123,4 @@ The cryptographic security of e-passports, combined with Yivi's rigorous verific
 
 ---
 
-*Want to learn more about integrating passport verification into your organization? [Contact us](/contact) to discuss the possibilities.*
+*Want to learn more about integrating passport verification into your organization? [Contact us](/en/contact) to discuss the possibilities.*

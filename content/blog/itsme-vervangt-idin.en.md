@@ -78,11 +78,11 @@ The question isn't whether iDIN will have a successor. It already does. The ques
 
 ## Learn more or get started
 
-- **Compare Yivi and iDIN in detail**: [yivi.app/yivi_vs_idin](https://yivi.app/yivi_vs_idin/)
-- **Read our earlier analysis on the end of iDIN**: [The end of iDIN](https://yivi.app/en/blog/idin-discontinuation/)
+- **Compare Yivi and iDIN in detail**: [yivi.app/yivi_vs_idin](/en/yivi_vs_idin/)
+- **Read our earlier analysis on the end of iDIN**: [The end of iDIN](/en/blog/idin-discontinuation/)
 - **Understand what Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **For developers**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **For developers**: [yivi.app/for_developers](/en/for_developers/)
 - **Download the Yivi app**: available on iOS and Android
-- **Get in touch**: questions about implementing Yivi? [Contact us](https://yivi.app/contact/)
+- **Get in touch**: questions about implementing Yivi? [Contact us](/en/contact/)
 
 iDIN's successor is now at the door. Let's not open the first door we see, but the right one.

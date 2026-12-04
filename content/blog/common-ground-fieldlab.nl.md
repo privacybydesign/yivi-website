@@ -129,4 +129,4 @@ Beide projecten worden uitgevoerd binnen het Common Ground FieldLab. Bent u geme
 - **PostGuard (open source encryptie):** [postguard.eu](https://postguard.eu)
 - **Meer over Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
 - **Yivi en PostGuard:** [Lees onze blog over veilige bestandsdeling](/blog/postguard/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

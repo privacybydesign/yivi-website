@@ -189,10 +189,10 @@ The end of iDIN is an ending. But endings create space for new beginnings. Let's
 
 ## Learn more and get involved
 
-- **Compare Yivi and iDIN in detail**: [yivi.app/yivi_vs_idin](https://yivi.app/yivi_vs_idin/)
+- **Compare Yivi and iDIN in detail**: [yivi.app/yivi_vs_idin](/en/yivi_vs_idin/)
 - **Understand what Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **For developers**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **For developers**: [yivi.app/for_developers](/en/for_developers/)
 - **Download the Yivi app**: Available on iOS and Android
-- **Get in touch**: Questions about implementing Yivi? [Contact us](https://yivi.app/contact/)
+- **Get in touch**: Questions about implementing Yivi? [Contact us](/en/contact/)
 
 The future of digital identity is being decided right now. Be part of that decision.

@@ -177,5 +177,5 @@ De technische basis bestaat. De economische onderbouwing is helder. De enige res
 - **Yivi's aanpak begrijpen:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
 - **Trust framework stacking:** [Lees onze blog over business- en trust-modellen](/blog/business-and-trust-models/)
 - **Digitale weerbaarheid en wallets:** [Digitaal Noodpakket — Bart Jacobs op ibestuur.nl](https://ibestuur.nl/digitale-weerbaarheid/digitale-veiligheid/digitaal-noodpakket)
-- **Voor ontwikkelaars:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Voor ontwikkelaars:** [yivi.app/for_developers](/for_developers/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

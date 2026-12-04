@@ -67,7 +67,7 @@ sections:
 
         The Keyshare server is accessed only for PIN verification and is not involved in transactions. Yivi cannot read or access your PIN.
 
-        If you provide an email in the app, Yivi stores it. For more details on how your data is handled, refer to the Yivi Privacy Statement (https://yivi.app/privacy/).
+        If you provide an email in the app, Yivi stores it. For more details on how your data is handled, refer to the [Yivi Privacy Statement](/privacy/).
 
         When you delete the app, all stored attributes are permanently erased.
   - condition:

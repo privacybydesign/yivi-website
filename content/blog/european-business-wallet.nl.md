@@ -97,6 +97,6 @@ Een paar highlights uit het prototype:
 ## Meer weten of aan de slag
 
 - **Begrijp wat Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **Voor ontwikkelaars**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **Voor ontwikkelaars**: [yivi.app/for_developers](/for_developers/)
 - **Download de Yivi-app**: beschikbaar voor iOS en Android
-- **Neem contact op**: vragen over het implementeren van Yivi? [Contact](https://yivi.app/contact/)
+- **Neem contact op**: vragen over het implementeren van Yivi? [Contact](/contact/)

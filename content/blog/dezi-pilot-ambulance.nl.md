@@ -78,5 +78,5 @@ Yivi is klaar om deel uit te maken van die toekomst.
 
 - **DEZI-pilot resultaten:** [dezi.nl](https://www.dezi.nl/actueel/nieuws/2026/01/21/positieve-resultaten-dezi-pilot-ambulancediensten)
 - **Wat is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Yivi voor de zorg:** [yivi.app/for_developers](https://yivi.app/for_developers/)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Yivi voor de zorg:** [yivi.app/for_developers](/for_developers/)
+- **Neem contact op:** [yivi.app/contact](/contact/)

@@ -118,7 +118,7 @@ Three points stand out.
 
 **The moment of approval moves.** The warning that a customer is on the phone, the extra question for an unusual payee, the cooling-off timer: these work because the bank owns the screen on which the customer says yes. With a wallet the customer says yes somewhere else. The bank can still add friction before and after, in its own channel, but not in the approval itself.
 
-**Certification is not fraud prevention.** EUDI wallets are certified at assurance level high, and as we [described last week](/blog/dutch-eudi-wallet-certification-system/) that is a heavy regime. But it certifies that the wallet resists attackers and that the provider controls its processes. It says little about a customer who is talked into approving a payment by a fake bank employee. That was never the wallet's job. It has been the bank's job, and the bank did it in its app.
+**Certification is not fraud prevention.** EUDI wallets are certified at assurance level high, and as we [described last week](/en/blog/dutch-eudi-wallet-certification-system/) that is a heavy regime. But it certifies that the wallet resists attackers and that the provider controls its processes. It says little about a customer who is talked into approving a payment by a fake bank employee. That was never the wallet's job. It has been the bank's job, and the bank did it in its app.
 
 So the bank's position is this: it must accept an authentication tool it cannot see into, it loses part of its fraud controls, and under PSD2 it refunds the customer first. Under the PSR this gets heavier. That is why a common rulebook is needed, and why liability is not a chapter of SCARLET but the heart of it.
 
@@ -215,7 +215,7 @@ Neither point is a reason to wait. A possible delay is not a plan, wallets from 
 
 **If you are a wallet provider:** apply for the MSG before 11 December 2026, and respond to the consultation. The [call for candidates](https://www.europeanpaymentscouncil.eu/news-insights/news/epc-launches-call-candidates-scarlet-multi-stakeholder-group) is on the EPC website.
 
-If you work on payments or fraud at a bank and want to compare notes on what a wallet can and cannot give you, [get in touch](https://yivi.app/contact/). We would rather find out together now than in a dispute in 2028.
+If you work on payments or fraud at a bank and want to compare notes on what a wallet can and cannot give you, [get in touch](/en/contact/). We would rather find out together now than in a dispute in 2028.
 
 ---
 
@@ -229,6 +229,6 @@ If you work on payments or fraud at a bank and want to compare notes on what a w
 - **The PSR:** [final compromise texts (A&L Goodbody)](https://www.algoodbody.com/insights-publications/psd-3-psr-final-compromise-texts-published) and [what the new rules mean (Freshfields)](https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/psd3-psr-what-the-eus-new-payments-rules-mean-for-your-business-102mrom)
 - **Coverage and analysis:** [The Paypers](https://thepaypers.com/fraud-and-fincrime/news/epc-to-develop-scarlet-scheme-for-eu-digital-identity-wallets), [Biometric Update](https://www.biometricupdate.com/202610/european-payments-council-launches-scarlet-framework-for-eudi-wallet-payments), [The Quantum Space](https://thequantumspace.org/2026/10/27/europes-digital-identity-wallet-is-entering-the-payments-business/), [RegReporting Desk](https://regreportingdesk.com/epc-scarlet-eudi-wallet-sca-acceptance-psps-eidas-2/), [FinanceX Magazine](https://www.financexmagazine.com/post/eu-digital-identity-wallets-get-a-payments-rulebook-ahead-of-eidas-2-0)
 - **The acceptance obligation:** [Regulation (EU) 2024/1183, Articles 5a and 5f](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1183)
-- **What certification of a wallet covers:** [The Dutch certification system for EUDI wallets](/blog/dutch-eudi-wallet-certification-system/)
-- **Yivi and the EUDI Wallet:** [Yivi takes a major step toward EUDI Wallet compatibility](/blog/yivi-eudi-wallet-compatibility/)
-- **Get in touch:** [yivi.app/contact](https://yivi.app/contact/)
+- **What certification of a wallet covers:** [The Dutch certification system for EUDI wallets](/en/blog/dutch-eudi-wallet-certification-system/)
+- **Yivi and the EUDI Wallet:** [Yivi takes a major step toward EUDI Wallet compatibility](/en/blog/yivi-eudi-wallet-compatibility/)
+- **Get in touch:** [yivi.app/contact](/en/contact/)

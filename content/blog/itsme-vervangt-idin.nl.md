@@ -78,11 +78,11 @@ De vraag is niet of er een opvolger van iDIN komt. Die is er al. De vraag is of 
 
 ## Meer weten of zelf aan de slag?
 
-- **Vergelijk Yivi en iDIN in detail**: [yivi.app/yivi_vs_idin](https://yivi.app/yivi_vs_idin/)
-- **Lees onze eerdere analyse over het einde van iDIN**: [Het einde van iDIN](https://yivi.app/blog/idin-discontinuation/)
+- **Vergelijk Yivi en iDIN in detail**: [yivi.app/yivi_vs_idin](/yivi_vs_idin/)
+- **Lees onze eerdere analyse over het einde van iDIN**: [Het einde van iDIN](/blog/idin-discontinuation/)
 - **Begrijp wat Yivi is**: [docs.yivi.app/what-is-yivi](https://docs.yivi.app/what-is-yivi)
-- **Voor ontwikkelaars**: [yivi.app/for_developers](https://yivi.app/for_developers/)
+- **Voor ontwikkelaars**: [yivi.app/for_developers](/for_developers/)
 - **Download de Yivi-app**: beschikbaar op iOS en Android
-- **Neem contact op**: vragen over het implementeren van Yivi? [Neem contact op](https://yivi.app/contact/)
+- **Neem contact op**: vragen over het implementeren van Yivi? [Neem contact op](/contact/)
 
 De opvolger van iDIN staat nu voor de deur. Laten we niet de eerste de beste deur openen, maar de juiste.

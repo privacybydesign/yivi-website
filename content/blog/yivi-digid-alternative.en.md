@@ -65,7 +65,7 @@ If Nijmegen can do it, so can other municipalities and organizations. The techno
 
 ---
 
-*Interested in implementing Yivi for your organization? Visit our [documentation](https://irma.app/docs/) or [contact us](/contact) to learn more.*
+*Interested in implementing Yivi for your organization? Visit our [documentation](https://irma.app/docs/) or [contact us](/en/contact) to learn more.*
 
 ## Sources
 

@@ -58,4 +58,4 @@ Onze oproep aan organisaties: gebruik deze adempauze niet om achterover te leune
 - **Yivi en de private EUDI-wallet:** [Lees onze blog](/blog/private-eudi-wallet-opportunity/)
 - **Coalitieakkoord 2026 en digitale soevereiniteit:** [Lees onze blog](/blog/coalitieakkoord-2026/)
 - **Wat is Yivi:** [docs.yivi.app](https://docs.yivi.app/what-is-yivi)
-- **Neem contact op:** [yivi.app/contact](https://yivi.app/contact/)
+- **Neem contact op:** [yivi.app/contact](/contact/)
