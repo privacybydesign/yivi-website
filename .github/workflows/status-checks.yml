@@ -28,6 +28,31 @@ jobs:
       scripts: build
       ignore-scripts: true
 
+  build:
+    name: Build Hugo
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'    # Keep version same to workflow in node-checks.yml
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: 'latest'
+          extended: true  # needed for SCSS/Sass
+          
+      - name: Build Hugo site
+        run: hugo --minify
+
   dependency-review:
     if: github.event_name == 'pull_request'
     uses: privacybydesign/github-workflows/.github/workflows/dependency-review.yml@v1
@@ -43,7 +68,7 @@ jobs:
   passed:
     name: Status checks passed
     if: always()
-    needs: [node, dependency-review, workflow-lint]
+    needs: [node, build, dependency-review, workflow-lint]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
