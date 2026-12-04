@@ -25,7 +25,6 @@ jobs:
     permissions:
       contents: read
     with:
-      working-directory: frontend
       scripts: build
       ignore-scripts: true
 
