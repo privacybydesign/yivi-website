@@ -4,7 +4,7 @@ date: 2025-10-03T10:00:00+00:00
 draft: false
 author: "Dibran Mulder"
 description: "Europa scherpt cybersecurity- en privacywetgeving aan met DORA, NIS2, CRA en eIDAS. In dit artikel lees je hoe organisaties met Yivi kunnen voldoen aan deze eisen en tegelijkertijd privacyvriendelijke digitale identiteit mogelijk maken."
-featured_image: "/img/blog/cyberlaws.png"
+featured_image: "/img/blog/cyberlaws.webp"
 tags: ["DORA", "NIS2", "CRA", "digitale identiteit", "privacy", "compliance", "Yivi"]
 ---
 
